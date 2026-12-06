@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f221c809677845361217d8301a57df1db7d79e180fa7a7a5b793e4c4d8c51ceb",
+  "claims": [
+    {
+      "id": "claim_5928f456a51042e684ea6c21ff008719",
+      "statement": "scripts/dump_gset.py converts a Postgres polygon query into the flat .gset format (GSET magic header, per-geometry ring offsets, per-ring vertex offsets, FP64 vertices) with a companion OUT.gset.ids file, and normalizes ring orientation to shells CCW / holes CW because the GPU area kernels rely on it.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/dump_gset.py#L1-L11",
+          "version": "repo-lines-v1:sha256:bbb15c68e37e079e87ecc4cfdff7160054365643a5efa617e0cf502e10a5ba3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ODJjYmRiNGM4YjA3NTE4YmY0ODZjNTg5OTBmYzM5MTc4M2FhMjBhOTE2YmZiMjdhZDIxMWViMWQ1YzM2NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2YTdhOTM2ZTIyNDRkY2RmMTEzODM2ZjFiOTIyZDUwYTg5ZGRkOGU3NTM4OGE3ZGY3NjFmYmI5NDM0M2U4YWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3ODAxM2Y4M2RkYWE0ZjljMWMyYzI5OTg4NzA5ODI4MWUwOTkwMzliZTlmZWRjMGY4ZDBjODM5NmU0OWUzYTQifQ"
+        },
+        {
+          "resource": "repo://scripts/dump_gset.py#L108-L122",
+          "version": "repo-lines-v1:sha256:ca45cc84c7ae45292b6e1c40ed092aa88ed6080209fb0ee0bf30547058323a5a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkMjhlMjBlZWRjOTg4YzZmMDdiOTkwYTQxYTAzMTRlMDFiYWE2NDMyMDczMDFhOTJmNWViZDkyMDc2ZjYwZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2ZGExYmJhZGFiMDlkOWIyODQwM2MxYzliNDUzZjc5NDkyNzY5OGQzNmEyNWJkN2Q1MDUwZTYzZTE1MTBiZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNmE3ZmZlZWQxYWY4M2NlZDgzNzA1NDk0OWUwYjJmZGYwZTU2OGZlM2Q0YzJlMjBjMjI5ZWMwYTk3MDdjYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6043b531b0c64b7a9735af9187a22afe",
+      "statement": "dump_gset.py decides ring orientation from a signed area computed relative to the ring's first vertex (absolute lon/lat products cancel catastrophically for sliver rings) and falls back to exact rational arithmetic when the float result is too small to trust the sign; unparseable geometries and rings shorter than 4 vertices are skipped.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/dump_gset.py#L60-L77",
+          "version": "repo-lines-v1:sha256:2ca70cb5435c60621e232f1104a6491bae4bd9ca52d399234e6e96a7f12b2af2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmYTcwNjgyYjMxMWI5NTFjY2U1ZGE2NWU4YTJkZjM1NjJlOTQ5ODczMWFmYzQ2OGY0ZWM5YjFjZDYxYjAzN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2NTU3YzA5YTJjYjFiYzE0ODQzN2MwMWNkMTY4YTBkZWEwNGM4NDc5NWIzNmQ5MGY5MzQ0ZDE1MTIwYmUzMzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzMmI2YWJlODFkYjc4NTYwN2JmNTkxNTIzYmI0OTZlYzJiOTQxZmZmYmJjNjlkODQ5YjRlNTU4Y2I4OGMwYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0ODAzYTgxMTY3MmZhMmUxYzE2NDg0OGVlZWI5MjE0Y2FjYTc2OGNiNjIwNWIyNmMzYmE5MzhiNTI0YTlhZWUifQ"
+        },
+        {
+          "resource": "repo://scripts/dump_gset.py#L93-L110",
+          "version": "repo-lines-v1:sha256:227f6bcc31cefb74f827f4fdc69291b3bc5fa8b0306f7e4e72c9203846ff6b77:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjOGMxN2FlMWYzNjkzZWNkZjVkM2E3ODY1ZDVlYzg1YzBhZTA0NTI0ZjFkNGNjYmNiMzNjYWI0YzM4ZjQzZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiN2ZkMmU5ZGJhM2E3ZDc4YzFiYjU3Njk0Y2JhZThjZjAzM2Y5NDhjODViYTE2OTAwZDQ4NmUzYmNiNjg0MmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiZTJkNGFhNTJiMzhiNTMzMDUzM2VmMWMxODgwMjNmYjhlMzU3ZGNjZWVmOGNlMjc0MTNhOGUzYTNiZmFmNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzZjZiYzg4NjJjNjFkZDFlYzc0OWZhZDlkOGM5NGQwNGE2ZTZjYWVmOWE3MjE5YTAwZmE3OTk1OWUwZmJkNGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c55732c642e45618521bab19f59f6ae",
+      "statement": "scripts/dump_pset.py converts a Postgres point query into the flat .pset format (PSET header plus FP64 xy array) using st_x/st_y so only 2D coordinates survive, with ids in OUT.pset.ids.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/dump_pset.py#L1-L22",
+          "version": "repo-lines-v1:sha256:def9946dc09f8c5bc6691ac55e94b4cdc5b8fabad51782f7beeff35990a5cbc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ODJjYmRiNGM4YjA3NTE4YmY0ODZjNTg5OTBmYzM5MTc4M2FhMjBhOTE2YmZiMjdhZDIxMWViMWQ1YzM2NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNmE3ZmZlZWQxYWY4M2NlZDgzNzA1NDk0OWUwYjJmZGYwZTU2OGZlM2Q0YzJlMjBjMjI5ZWMwYTk3MDdjYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2d6e99950a247778829291f2ce9dfc1",
+      "statement": "Ground-truth CSVs are generated from PostGIS by three scripts: truth.sh (single-connection, single-core baseline for one county layer with \\timing), truth_sharded.sh (N concurrent connections hash-sharded by abs(hashtext(landrecid)) % N, doubling as N-core timing), and truth_sql.sh (general N-shard template requiring {i}/{n} placeholders and (a_id, b_id, isect, area) output, with CONN selecting the server).",
+      "evidence": [
+        {
+          "resource": "repo://scripts/truth.sh#L1-L15",
+          "version": "repo-lines-v1:sha256:b16e866ae420261f298f2779bbe3a09b2999793d838365da4b5a85c1727c014b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExM2ExM2MzN2FkMDc3NTVlOWI2ODljNjhmNGM3YmY5NjI2MzkxMzkyZGJlMzNhYjk5Y2ZkZmNiZGViODg5NjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/truth_sharded.sh#L1-L17",
+          "version": "repo-lines-v1:sha256:d1466f1661ef9666756e4aac569b95d9ed693048f7109864eb862f3368a51a0c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxZTBhMWZlZWJiZTk5ZmZmZTg1MGQ5NDU2YjRlN2UwN2M2ZGU3NTYyNDY1ZDEzYzI2YWM0NjNlOGM4Mzg3ODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/truth_sql.sh#L1-L20",
+          "version": "repo-lines-v1:sha256:f2c8ee91eec906f665e1eb00b80b620bb40a32da1ce4adf61bb70b2eb2b15dbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNDZmM2VkOWE2OWNmYWQ0YTY0NGNkNmJjZTRiOWRkYWMzNmJhNWY1MmMwN2MwYzNhZDhjMmIyOTc4ZjdhNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bcbd4fa63c4745ce85dd6f5abfc8bade",
+      "statement": "Distance and buffer ground truths are built from st_dwithin(a.geom::geography, b.geom::geography, d) and, for buffers, a table of st_buffer(geom::geography, -1)::geometry with a GiST index joined by st_intersects.",
+      "evidence": [
+        {
+          "resource": "repo://docs/technical-details.md#L450-L458",
+          "version": "repo-lines-v1:sha256:da60bcd86ce89cb710b56d607fe6d1ba592eca506dce610300bcc3982b3ed35f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQ2NTRlMTZkMzQyNzYxOWRkOTQyMDE1ZDU3YzRiMWY5ODcxMjJhYmQyMDg5MzU5MjdjNDZiNzQ2YjliNTY4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NiM2M2OGQwNDBhYzRjMGMzNTJjYWNhOWY2ZjlhMWYwNmM0MDkxZjQ0ZWUyOTRiN2M1Y2I0NDAwOTUyYzYyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTY3NDQ5MDg2ODIyMjQyNWM3NzQxY2Q4ZDdmYWM0MTFlOWM1OWZhM2EwMWJmM2I3YjJmODExNWIxZmJmZTU0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFlYTA5YjA3MDg3ZTVmYWYyMzcyNTM4OGI5MzJjNTI5OWUxMTc3OTYxNjU4Y2Y1MjE1MzQ5MDY5OTY3ZTU4MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_53d6199044324d828ea93e68c76d6864",
+      "statement": "Truth CSVs identify the joined row by its ctid (sid), so ground truth is only stable against an unchanged table; scripts/rewrite_partitions.sh performs VACUUM FULL + ANALYZE rewrites of leaf partitions (largest first, P at a time, lock_timeout retry passes) which change physical rows and thus require regenerating truths.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/rewrite_partitions.sh#L1-L10",
+          "version": "repo-lines-v1:sha256:13fe2e0ec76fad73aa7ad8033372f1dd51b67ccd59bb89e9629ccf5bd895de91:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4MGQ2YzEwZDgwMmZhNjA4MWE2ZjFhYzcyMjI3NDY1MjBkMWQ1YWRjYjJjMzFmYzA1Nzk1NmMyMmU1ZGUzMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhY2JlYzg1NDVlN2ZkYWYxNDNiZmNlNTU1MzAyN2Q5MjRmYWMyNmQwNWZiMThiMTc2MTVkNTdhNWM2ZTcyMjUifQ"
+        },
+        {
+          "resource": "repo://scripts/truth_sql.sh#L14-L18",
+          "version": "repo-lines-v1:sha256:1ac521bf7b9464ff88782e0a55bd0e546fc4fcb45de2db4ea8d40570e51275da:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDExN2ZhMDA2YmE5MjA4NTAwYjI5MzBjZTY5Y2JkZTQzNmM2NDdhZmE5MTdjYjczOTZhOWJjOTExMWE0NmRkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZjYjUzYjFlMjc4MTkxYjViZmY2ODgwNDNjNGFiZmM2YWZlMWU4MTUzMzcxZDcwYzBlMTVmNTY2NmNhYjgwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWJhMjNmNmZmYzIwNmNhMDA5NmU1ODUxYjU4NmFkYzE4OGRiMjZhZGY0OGNlNjQzNTRkODQzMTE0Mzc2NjlkNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzcwOGMzZjY1NGUxNTRhNGY5MTM1NzRhNWVhYWIyYzI1NDMzOWE1Nzc3ZmNiM2Q5MWIyMGU1ZjdkNzcwMDI3YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0762c233b4e642c79894f4b80aeb01e4",
+      "statement": "engine/harness.cu compiles via scripts/build_engine.sh into build/harness, a standalone driver over .gset/.pset files that links the header-only engine (engine.cuh, buffer.cuh, subdivide.h, dedup.h) without the daemon or Postgres and accepts --area/--out/--reps/--subdiv/--dedup/--cluster/--relate/--dwithin/--erode flags.",
+      "evidence": [
+        {
+          "resource": "repo://engine/harness.cu#L1-L7",
+          "version": "repo-lines-v1:sha256:872d61b261d080fd5028e61432ed0a2f8f945402b36d598df2b6c84746096f6e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg4NDc1YWEyNTQ5MzIwYTY3MDlhYzY2MmQxYTYzMDVjMGY5YTJmOTRhMjg1Njc0Mjg5NjZmN2MyZDYyYjQ4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJkZDZhODQwMGQzZWNmNzU0YmQ3OTNhOGI2MjRmZmUyMjFmODQwM2FlZWVmOWI1ZDcxZDE5MTJjMDFjNTU1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODMyMDc1ZDI4MzM0NTZjODFjNjJjYWRiYTAxYTM3ODFjY2Q3YTUxODhmNzEwNmYyZjcyY2FlYzU1NzQ0MmQwNiJ9"
+        },
+        {
+          "resource": "repo://engine/harness.cu#L213-L256",
+          "version": "repo-lines-v1:sha256:4e7e36307a745acf30d5a60d5ae41adc3b72da28cd602bec451b28bde2a5f499:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3MGY1M2QzZDZlM2Q5Y2I3NjhkYzExNjY3YTZjMWZlMmU5MmMxOTNhNjUyNTUzMmU1MzBkNDQ2ZTk2N2NkZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/build_engine.sh#L1-L6",
+          "version": "repo-lines-v1:sha256:94173e2e3487a6f6706c3c60a618b26ab5ec357bade7676997ac0e0d75cb2814:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ5NWZjMDRhODBjOTUyZjQ5Y2U0MTg4NjI3YzUzYjBmYmU4YzQ0MDQxYjk1MmQ1OTJhY2QxZGU5OTg2MTQ2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTAxODIzZGIxNTcwYWVkZGY2NDg4MWFjZjhhYTllMzlhZWY3ZjRmYTUzNzg0NDg3ODk1MjNkMWQxNjY0MzE2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8209b9355a344c8aa0c49939f0cc17f9",
+      "statement": "The harness's Side structure prepares each join side for the GPU with optional dedup then optional subdivision, and expands results back to original rows through the dedup membership table, emitting mirrored (b, a) rows with transposed DE-9IM matrices for self-joins so the output CSV matches PostGIS per-row results.",
+      "evidence": [
+        {
+          "resource": "repo://engine/harness.cu#L15-L31",
+          "version": "repo-lines-v1:sha256:c82204b30510e0e5cea7e1ddebb9dbaf8a04488743a677344492951e27d75177:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2MDYyMWU4MTdiMzgwNTJjYWZmYmE0YmEwNGQwOTk3ZTllNzJjYzVmYjAyOGUxMmZmZjZmZGU1ZDYwYTAxZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzYWM4Njk2YThmYzM2MDYzODhmN2EyODhlOTNhMjk2NWI4NTdlNzdmYWJjMzgwYmFkNGE5YTE5NWE2ZTAzYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljNDNkYTQyMjJkNTcxYWM1YzY0MDk2NGIwOGNkNDkxZDgxNWRkNjdmZTZmMzMyYzk3MzJiY2ExZjJkMzIxYzcifQ"
+        },
+        {
+          "resource": "repo://engine/harness.cu#L64-L76",
+          "version": "repo-lines-v1:sha256:a56af14f1ce8efe6d63c87811127b8cc69d5a6246510a722c6835f3fbc9621b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2YmZiMjJmMjhmNjBjYmM5NmVmNmEwYTZlZWJmNDVjNzI1MmM1Zjg0YjVjMDI0NTgxMGRiZGUyYWI1OWIxYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNjBmMjBiYjk1Y2M0N2M2NTFlNGNkMmYxN2I3ZGRkMWVmOTA0N2Q0YzE4ZTBlNmJhZmViNzUwZWFiNTIzZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxN2I5YWFhNzRmMjE3ODMyODhmOGUwMDkzNWQwOWZhNDZkODc4MWJhNzI1OWRlZWM3MWY3NDRlMjliMTQxOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0ZWM4ZGVmN2RhNTFhMTU2Y2NlYjlhMDM1MjA2OWNiZDYyM2E4MjMwZjlmYzQzNDg0Y2RlNmIwY2QyYTg4ZWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f17860f5dfb4aa0b01fb48b23e69a27",
+      "statement": "The harness reads engine-tuning environment knobs BATCH_Q (batch size), MAX_PAIRS (output cap), NO_AGG (raw piece pairs) and NO_UPPER (disable lower-triangular self-join), and its --reps loop plus per-stage timing lines (traverse/refine/compact/d2h, candidate/hit counts) serve as the engine microbenchmark output.",
+      "evidence": [
+        {
+          "resource": "repo://engine/harness.cu#L51-L56",
+          "version": "repo-lines-v1:sha256:07b212b2002f41a00bb4593c6af9f510b79c4a2adb906bc5904f24068f34af4d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWMxYjA5NGE2NDNlYjRkNjMxMmM3MzRjMWJkNzdiNWUwZjE2N2VjODkxNGNlMjcyODA3N2EwMzIyYTcwZGE3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY1NGJmZGYxMWE4OWRkZTRlM2QwMDMxNTM2NWYyOGY5MzZiZjUxNGIxMWI2YWY5ZWZjY2NkNjJmZDhmYTUzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2FkMjJiNTI3NWVkYmFiYjRlZGYxNzZmMmY4YzJiZTA0NThjMzYyNGRkMjM4MGFjN2I4MmJhZDYxOTQ5MzFiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODU2YTU3ZjQ4NThkMjZlMDEwZWM3NmFmMzFlMGJkYWU2ZGU1YzQ1Y2E0YzYzMDgwZThlZmQyN2Y0MjY2NWJmOCJ9"
+        },
+        {
+          "resource": "repo://engine/harness.cu#L77-L82",
+          "version": "repo-lines-v1:sha256:5ba93d82c16d7e74a27f247461276399148fb2893d0450b9c1c4ce2980d374a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEzODcwNTczN2U5ZjQzZDYzM2EwNDk3NGJmMTA1NDc4OTNmZTc5NTQzMDRjNTJjODAzNWJiYWNiYjk4YWVmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGNiNTRiZTZlZjM5YmQ0ZjM0N2I1MTRjODUxMmJkNWFlMTNmZGNmNDMzM2FiZDYyMDFlNThiZDNhMzA3ZDBhZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTQ3ZTFlODBjNWQ1YzNkNTEyNmEyZTRkYjcwOTRmZjBmNWViYWJlYWZmNTFiMTFmMWRlOThkNTkwN2QzNmEwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2I2ZGRiMmFiMjBiMTYyYWIzZGVhZDdhNmU0ZmFkMGE5NjkwNmJmN2VkZjc1MDMxNDBjNTRjM2JlMGFlNWQxYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb054b86b5e84bedb86d0871c64bd298",
+      "statement": "scripts/compare.py joins truth and GPU CSVs on landrecid|sid keys and reports missed(FN)/extra(FP) counts, area-sum relative error, per-pair area error statistics converted to m^2 using the LAT environment variable, with SELFJOIN=1 restricting to landrecid < sid rows for canonical unordered-pair comparison.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/compare.py#L1-L29",
+          "version": "repo-lines-v1:sha256:659fcfa9dbb69695491a694eb03cb8bc24ea3e00a2cb203b7c058b4b110b041c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ODJjYmRiNGM4YjA3NTE4YmY0ODZjNTg5OTBmYzM5MTc4M2FhMjBhOTE2YmZiMjdhZDIxMWViMWQ1YzM2NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NDM0NDA0NjFmODljNGM0MjA1ZGRlNzNhMjFkNmE3YzllMTJjNjk2NGQxODZmZjMxNTgxYjVhYmRkMzU0NjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4YWQ5ZjE5OTY4Zjk1NGMzY2FlNGY2OTk5Njg1ZWQ3N2RhZWE1MGMyNTlhYTNlZjZjZWNjMmUxZjk4ZGQwNTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9401c5ed9046499ab8146f69f7c8de78",
+      "statement": "scripts/compare_relate.py outer-merges truth and GPU relate CSVs on (landrecid, sid), reports missed/extra/relate_mismatch counts and rates, and on mismatch prints the top truth-vs-gpu matrix pairs and writes offending rows to <gpu.csv>.mismatch.csv.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/compare_relate.py#L1-L15",
+          "version": "repo-lines-v1:sha256:f068c3356bee14017f8af102bc866b11eccd431fd209d07f3da2c82c3eb39635:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ODJjYmRiNGM4YjA3NTE4YmY0ODZjNTg5OTBmYzM5MTc4M2FhMjBhOTE2YmZiMjdhZDIxMWViMWQ1YzM2NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYTcwYjQwNzYxNzI3YmM3MzhiMjUzODgzM2JiOTM3MGIwMTE2OTg4ZWQyZDg2YzVjMGQyZGY0NjJmYjZiODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c853662ad8a9445c895a058b6fd137ae",
+      "statement": "scripts/validate.sh runs the full GPU-vs-PostGIS matrix through four helpers — check (compare.py with FN/FP and area-error scraping), cluster (inline pandas partition-equality check on --cluster --dedup --subdiv 256 output), pairs (pair-set-only comparison for dwithin/erode truths), relate (compare_relate.py) — covering intersects+area, subdivision, dedup, clustering, DE-9IM, dwithin, eroded intersects, point-in-polygon, and self-join cases; the 'quick' argument stops after the Johnson County (19103) block before the LA (06037) cases.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/validate.sh#L1-L67",
+          "version": "repo-lines-v1:sha256:a9e8d2e8d81820a32806ba1234f6030cf5f017b54ffd6dc6b0ad51ba9331bbad:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0OTVmYjM5MDYwYjM3Yjg4MjdhMzczOTc0M2UwMDliZTRjNDdhYjhiNzNhOTc2ZjlmYjZjMGNkYzk2Njk2YmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_187dc2ee1be041e486a2ebf0c9470904",
+      "statement": "Expected validation results are 0 missed(FN) and 0 extra(FP) pairs for pair checks and identical cluster partitions, except the documented LA parcels x parcels dwithin case where PostGIS reports 21 extra pairs 7-12 m apart that the GPU, _ST_DWithinUncached and UTM distance all reject (a PostGIS cached-path bug), noted in a comment in validate.sh.",
+      "evidence": [
+        {
+          "resource": "repo://docs/technical-details.md#L140-L146",
+          "version": "repo-lines-v1:sha256:3ea02dd3526783cde20cb91232fbaf5d2920fb7d928d24f0aba256a685aaefdf:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE0YmU3ZjNhODJiN2FmNDc2YjE1OTY2NzA3ZmJlMjAwMjU1ZTRhNGQ5OGZhYzljNTUwNDU3NGMxMDk2OGU3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzI5YjFiMTc1MTFjZTNkY2JlZGIwNTM1MTY1OTdjYTIzZjU4ZjNjNWYzY2EwYWVlYjNiMGZiMzEwOTFmZmRiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTM5ODdlOTczYTVlZjY5MGNjOGU0NWUxOTZmMjBhYWUxNWU4NmU5NTBkMTc0NmIxMjE0NzEzMWQ3OWM4MTBkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmE5ODZlOTcxNmExYmZlYmMyZTVlMTk1ZDEwNmQ4MzkzZDUzZTkwNWZhYzY5YjhjMjM4ZmIwYzgyNGI3Nzk2YiJ9"
+        },
+        {
+          "resource": "repo://scripts/validate.sh#L54-L56",
+          "version": "repo-lines-v1:sha256:3182050114aec2d853fb913106f331a3d661a24ff5f4ad4097952d65302c5470:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY4OTFlYTcxYWQzYTQ1MmZlNzU4ZDc4MWUyZjQ0YTM4NmY0YWMzZjBmN2I3MTI3MTE1Y2Q0MjU5OWM4NjhlNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBhMDcxZTYyNGYyMDZiYTFjNzUzOTQ2ZWJiNWQ0ZjIxNGI5MzY5YmQwMzAwZjI2ZjEwMzk5MTE1MDk3ODViMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGMwYzhjZWZiOGY4NWQxNWNkMzU2NzQ3MzIzZDZjOTU3ZjMwYjRjMmI1OTE1N2I1ZWMxODQ5NTA3ZDFmZTNlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWI2ZmI2ZjE2MzhkNzliOTg0NWNiZWE4MGUwMjg3NTdlMGU5Y2RhMzI5MjVlZTlkYWJkZGY4ZTI4ZjU2YzJlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e26e2db6b3674c93b97df023f6567e51",
+      "statement": "scripts/bench_postgis.sh measures PostGIS scaling for a county sample in two modes: in-SQL parallel query at increasing max_parallel_workers_per_gather (with enable_seqscan=off) and N concurrent hash-sharded connections, emitting one CSV row per configuration including area sums.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/bench_postgis.sh#L1-L36",
+          "version": "repo-lines-v1:sha256:45dd6df264011380cfdef97a2700ffc94c1c3611d61e7948f9f294062acc6ae4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMTdmYTAwNmJhOTIwODUwMGIyOTMwY2U2OWNiZGU0MzZjNjQ3YWZhOTE3Y2I3Mzk2YTliYzkxMTFhNDZkZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ece6c27aeb1f4dda9ee6198d613e115b",
+      "statement": "scripts/bench_amortized.py measures end-to-end benchmark times including the one-time layer load: it loads named benchmark layers (b_parcels_*, b_counties, b_soils_*, b_addr_06037) into a running gpujoind through build/gsp_cat.next using GSP_TOKEN, runs each workload in stats mode, prints a Markdown table of Load/Query/Load+query versus recorded PostGIS reference times, and drops layers unless --keep.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/bench_amortized.py#L1-L73",
+          "version": "repo-lines-v1:sha256:3d367ec99c3d1149d89b74594b6ab666feaaa8c13eb15ededb6cb312ec8cfe0c:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ODJjYmRiNGM4YjA3NTE4YmY0ODZjNTg5OTBmYzM5MTc4M2FhMjBhOTE2YmZiMjdhZDIxMWViMWQ1YzM2NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZmEyZWEyNTI4ODIwNjUxMTJhMmY0MzAzMjRlYjg4NmFjY2EyODRkNWZjMGRkNmI3ZGY3N2MxZmM4MjhlY2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4885f4a74d84cedb99f424cb063c564",
+      "statement": "tools/gsp_cat.c builds into a raw protocol client that connects to the daemon socket, sends one request (GSP_MAGIC, op, token, args), drains the framed result stream, and prints rows/bytes/time with Mrows/s and MB/s throughput plus the JSON stats frame; it is the transport bench_amortized.py uses.",
+      "evidence": [
+        {
+          "resource": "repo://tools/gsp_cat.c#L1-L42",
+          "version": "repo-lines-v1:sha256:e7ab0284537871cb2971d450adac5ce375f0ec516b5b0e09316175959988925f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwM2Q3NzAwOTVlZWIxYzk4NWIxZTU3NzcxOTM1YWEzYWE5ZTYyNzBkNTQ5ZjI4NDgzNDk2YTNjNDAxYmVlMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_32ac61e97231481690e26e1bc4895cb0",
+      "statement": "Validation pass/fail expectations are not golden files: validate.sh prints metrics for human judgment, with the canonical results in the Results section of docs/technical-details.md and accepted divergences (GEOS buffer simplification/snap-rounding, ST_DWithin great-circle handling, sub-ulp DE-9IM disagreements) catalogued in its Known limitations section.",
+      "evidence": [
+        {
+          "resource": "repo://docs/technical-details.md#L459-L485",
+          "version": "repo-lines-v1:sha256:96133d6e50536cf8abe586bc6a08470241d2b5cb6c9a9bf62f768d36ff484369:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzYzQ0YWE1YWIzZDk5ZTUzNzcxZDg5ZDA4NTBhNDc3OTUzYjUzZGJlMjU1MzMwNDQzNzA4ODQwZjVlNzE2NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhM2I3ODIyYTI4MzY0MTRlYjZlN2Q2NWUyMDc4YzI2OTZmNzAzNmFmMWI5Nzk5Y2M3NjM0OTc5Y2FmNjgyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://docs/technical-details.md#L82-L88",
+          "version": "repo-lines-v1:sha256:dabd7270dadc1343c466053afe22e0967fdb8978e1bcc2ab21e7db29d326be61:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg2YmZjMTNhMjU5NDE0ODc3MGRiYjJjNjk5MTFmNTg5ZjhkN2Q1N2NjYjQ5MzQ4NDk0ZDYyZTY0ZmI3M2Q2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWI3MDc3NWRiNWVmMjFkZmJkMmM1ZTBiZDVmZDVhMmE5NDcxYzdjODRhNjk0ZDZkNDlhZDg3NmM3M2RhYTQzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjUwNDdlZTQ3MDMyYWMzYWEzOTI4OWU0MzVlYzY3NTdmOTM5M2YzZTZiMTZmMmE5ZDEwMzIxM2FlOWRiMjRiZiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T13:53:57.766Z"
+  }
+}

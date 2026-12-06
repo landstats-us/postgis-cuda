@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:facec63baa629c92d31c1886c7b459ee86d9733b17ea0c72fc15deba7a341fb5",
+  "claims": [
+    {
+      "id": "claim_a7dd1aeccc7b436b8cf3e8f0d3d97921",
+      "statement": "The GSET on-disk format is little-endian: u32 magic 'GSET', u32 version, u64 n/nr/nv counts, then u64 gro[n+1] (geometry→first ring), u64 rvo[nr+1] (ring→first vertex, rings closed first==last), f64 xy[nv*2] absolute coordinates, with row ids in a side file OUT.gset.ids; load_gset in engine/gset.h validates the magic and counts and reads exactly this layout.",
+      "evidence": [
+        {
+          "resource": "repo://engine/gset.h#L5-L31",
+          "version": "repo-lines-v1:sha256:241855020ab05a8d659c5298cb792d8f40a8bf3f0589112a0af9f9cf0f6a948a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1OWQ1NzhmMzBlMDBiMGVjZDNlMzAwOGFmYjAwOThiZTgyYzZkNTdkODc1YTk1MDY1ODM3ODBmZjRiMjQzMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwMTg5MmJlZTAwNzc1NjY4ZjY5MDZlZjgxMGZlNmI2NDZhNWEzNGNmM2ZjZDVhYjYzMjc4NzQ3MmVjODhmOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4MDJkYWM4ZTU5Y2UwMGZlMWVhYWM5ZWExYTIxNWFkMzI4Y2NlZmFjYTM3MzQ0NWQ3YWE3YjU0MTkyNjVlMzkifQ"
+        },
+        {
+          "resource": "repo://scripts/dump_gset.py#L1-L12",
+          "version": "repo-lines-v1:sha256:b42446caabf9237a8211073419b879389e76eea47ab103a4eef23f6bc2ab862e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ODJjYmRiNGM4YjA3NTE4YmY0ODZjNTg5OTBmYzM5MTc4M2FhMjBhOTE2YmZiMjdhZDIxMWViMWQ1YzM2NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5ZGU4NjFmMTQ0NWY5M2FlODA0ZDM0N2NkMmY1ODM5ZDkwOTQxMTYyNjY4MmQ5NzJiZjdlNTM4ZjViMGQ2MWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzZTM5ZDExYTY2YjBjY2MxOWE2OTQyMTMzNDQwOWQzM2RmNjRiM2VmNWVhODg4NDE2ZWYwNTY5Zjk3MjM1NDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c90404fa876946f489f1d0431626f851",
+      "statement": "The PSET point format is u32 magic 'PSET', u32 version, u64 n, f64 xy[n*2] with ids in OUT.pset.ids; it is written by scripts/dump_pset.py and loaded by load_pset in engine/gset.h into HostPoints, and engine/harness.cu selects points×polygons mode when argv[1] ends in .pset.",
+      "evidence": [
+        {
+          "resource": "repo://engine/gset.h#L34-L45",
+          "version": "repo-lines-v1:sha256:6ce21f946fc4a659add7a74c74e7f17013c1fa59022074327f44e3acb2b361a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjOTkxMDZmYzdjYjE2MzUwMTAyYjk3MDFlNmI4YWQzYjYzOTA5NjI3YjliZGY5MjBmYjRlN2QwMTI4OTk3OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNjkyMjJmOWVmY2VlOTk0NmNlYmE4MTgxODIyOTgwMTY1MzEwMjI3YjM0Nzc4YTQ3YjlkZjAyZGVlYjJlYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://engine/harness.cu#L242-L247",
+          "version": "repo-lines-v1:sha256:0eb46fa780efe03d358d66e8de320f4849ecb3587d5fcf55001d2c89523e6c75:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzcyOWViMmFkYzgxYmEyYzU0YTc5ZjVmMDNmNTJlYTcwMzE5NTdlZjE4OTVjZDU0N2VmMjYzYzIyMDhjYjcwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGE3NGJlYmY4ZmEwZDk1N2ZkZTk5MTQxZDIyNmZjNzVkNGExOTAyNzkxNWJlYjM3YzUwMzU3ZjYxMzMxMjZkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQ0N2FmMGE2OGZlNWU1ZTllYzQ3NjFiM2E0NDQ5NzNlZmJkYzRhNmE1Yjc5ZDY2OTZlOTgzNjE2ODQzMTBlMiJ9"
+        },
+        {
+          "resource": "repo://scripts/dump_pset.py#L1-L4",
+          "version": "repo-lines-v1:sha256:7d83e8dc5468c0890052a040d1ce9b415381991dd5f04e51bb9d5f36c5d1120e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY4MmNiZGI0YzhiMDc1MThiZjQ4NmM1ODk5MGZjMzkxNzgzYWEyMGE5MTZiZmIyN2FkMjExZWIxZDVjMzY0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWEzNmY0ODc0NmQxZDI2Y2M2OTE0NjlhYzE5MDgwZDcwNTU3ZmE1NTU3MWExODA5Y2RmMzU0YzJjZjgzNDU0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODlmZmRlYjBjYmU3ODI3NDY4OTRmM2U2ZDE3OTIyZjg3NDZkNWUyOGQ3NDZjNWYyNWRlMjRjODg4ZGE1YzMzNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c59e022d1e844849b06c6d3fe16f7672",
+      "statement": "Both export paths normalize ring orientation (shells CCW, holes CW) because the engine's area kernels rely on it; dump_gset.py computes signed area relative to the ring's first vertex (absolute lon/lat products cancel catastrophically for sliver rings) with an exact Fraction fallback, and daemon/loader.h uses a compensated Neumaier-summation ring_area2 with fma error accumulation accurate enough for ~1e-14 deg^2 sliver rings.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/loader.h#L52-L66",
+          "version": "repo-lines-v1:sha256:6b72e3996c19c1bb5ea80b0b11867131672d8fac914f0b118bf78d73ba94af96:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3OTIwMDI4MDU2ZmQ1ZDdlYjQ0MDFhNzNmMmNjMGU2ZjczZDQ4ODYxMmNkNmU2ZTFlNDMyNjc2ZTY4ZDg2YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjM2JhYjAzYzBlM2Q4MDg4MDgyYTVlNWVkYjI5ODI1YTk1MTVmNWExNjA5N2Y5ODc4NmM1OTcxODIyZTUzNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkYTZlYzkzMGM0ZGEyY2M2ZmIxMDkxYmNiMjRiYjI0YzBkNzk3NWM5MWY1OWU3NDYzZGRmMjhhY2UwMGEzOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlNTEyNGQ5NzVkODk0ZjUyZWNkNjVkYjEwY2QyMDY5NTc2NjZkY2EyMGVhNTc0NzBhN2U3NTU1MzI2ZDdhOTMifQ"
+        },
+        {
+          "resource": "repo://daemon/loader.h#L96-L104",
+          "version": "repo-lines-v1:sha256:70907949f70c293ceb5c92c7fa579c422e5b947f79909a05ab87b98612d3ec6e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE0MWE1ODkwMWExMDI3NzAyYjMxMDgxZmIwMWY5MzZlMzIyNzY4YmNkMjk5MTg3YTIwYzVhYWFkN2EyOWI1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA3NDU2NzM4MzllNTAxOTIyMjE1YzgzYzhmM2VlZGFhNGZhM2ZjNjc1MjExNTcyZGFiYWU2ZGUxYmEzMTViZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzY2MzlkYjI4ODMxM2RlM2ZmY2I4NjFlZWM3MWFkNGQyZGEyMmJjNDJiYWEyMWZiMzcyY2M1NWI4MDg4MDNlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmVhOTRiZjI3NTcyMjE2MzE4YTM3NDA2MTFjN2VmZGQ2MzNiYmJmYzc3MTQ1OGI1Y2IxYTRkM2M1NzA5ZDRiYiJ9"
+        },
+        {
+          "resource": "repo://scripts/dump_gset.py#L60-L71",
+          "version": "repo-lines-v1:sha256:66a8651876b4b7cf4955c409f578d1749d1bc81fbb57c462c93ae2244e49a93b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmYTcwNjgyYjMxMWI5NTFjY2U1ZGE2NWU4YTJkZjM1NjJlOTQ5ODczMWFmYzQ2OGY0ZWM5YjFjZDYxYjAzN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTRiNzM4NGIxYWQ2NzBjNWEzMDk2ZmQ4NjAyZjFhOTZjZjFlOTFlMWZhMjRlM2FiZGQwZjBkNzE4MzEwZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzMmI2YWJlODFkYjc4NTYwN2JmNTkxNTIzYmI0OTZlYzJiOTQxZmZmYmJjNjlkODQ5YjRlNTU4Y2I4OGMwYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxMzFjNGU5MDM4MGJlNDc4ZTNjMGNlZjNmMDE0N2I1YTZlYTY2NDk3NzQ3NjQyOTIzOGIyZmRlYmI4NmIzYzgifQ"
+        },
+        {
+          "resource": "repo://scripts/dump_gset.py#L9-L11",
+          "version": "repo-lines-v1:sha256:940dfec318319fb1d6a44bfd132bcc97297965de734d9332178253e718dd4d39:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY2YjhkZTQ4ZjI3MWNmOTJlYWRkY2JiMzE2NDNiYjFkZWM4YzlhNTk3ZmRiODI1N2M2MTc3NWQ2MjJlMjQ0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZhN2E5MzZlMjI0NGRjZGYxMTM4MzZmMWI5MjJkNTBhODlkZGQ4ZTc1Mzg4YTdkZjc2MWZiYjk0MzQzZThhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTQ4MmU3OTcxMzIzZTVmOGM3YWM4ZDIzZGU3ZGFjNmJmN2VhZDAyZTcwZjlhZTA4ZWRjNzVhMWJiODAzMTAyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjc4MDEzZjgzZGRhYTRmOWMxYzJjMjk5ODg3MDk4MjgxZTA5OTAzOWJlOWZlZGMwZjhkMGM4Mzk2ZTQ5ZTNhNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c0389ccb6de492fa0648da2873a78dc",
+      "statement": "daemon/loader.h stores row ids in IdStore — all id text packed into one std::string buf plus a u64 offset vector accessed via data(i)/len(i) — explicitly because 157M uuids as std::string would cost ~12 GB of heap overhead; the HostSet in engine/gset.h uses a std::vector<std::string> instead, which is fine for file-based harness input.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/loader.h#L11-L22",
+          "version": "repo-lines-v1:sha256:b8bb7e00559b9972a6da484d402017cf2d7f6a9fb58ac372ce4cdb7a07d2e99a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMzgwZTdjN2VhNzg5MDIzOTIwZDNiMTdhNTg1YmQ1NmRlODNhNWY5NjkzY2YzMTFlOTEzM2EzYTA4ZDAxYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhZmNkMTU5MzA2YWU2YTA2Y2NhZjU0MjBiZjNhNTUzNGNiN2RmNjE2MzdkYjhmY2Q5NjNhZGU5NmU0OTQxMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NWZkYzBlZDQ0NDk2ZWMwYzhhZTEwZDNhNTA4ZGQzZDE2MzJmYmRhYWRjNzc5ZDkzMTA3YzgxYTkyNGJkOWIifQ"
+        },
+        {
+          "resource": "repo://engine/gset.h#L5-L12",
+          "version": "repo-lines-v1:sha256:3817c23003eded22a98b0988f3fd35b9e9bc800647bddc5a2685cc8d82ef6770:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU5ZDU3OGYzMGUwMGIwZWNkM2UzMDA4YWZiMDA5OGJlODJjNmQ1N2Q4NzVhOTUwNjU4Mzc4MGZmNGIyNDMyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDAxODkyYmVlMDA3NzU2NjhmNjkwNmVmODEwZmU2YjY0NmE1YTM0Y2YzZmNkNWFiNjMyNzg3NDcyZWM4OGY4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjJlODUwOTRiMGJiYjA4YjZhMjFmZGNmYTMxZjUyYjc5ZTNlMmY3ZDY1M2Y1NGM1YTM4NDIxMmY2MjlkNDdhOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b13b05026a5e42279f61cd89ca2182cd",
+      "statement": "DSet stores coordinates as v − origin per geometry; by Sterbenz's lemma (o_b − o_a) + (v − o_b) == v − o_a exactly, so vertices shared by neighbouring polygons stay bit-identical in every pair frame, making the FP64 orient() predicate exact for collinear/shared inputs (needed for exact touch tests). make_pv builds a per-pair view by shifting each geometry's origin by o − ref.",
+      "evidence": [
+        {
+          "resource": "repo://engine/engine.cuh#L12-L17",
+          "version": "repo-lines-v1:sha256:f4be042566b291098bddfe1d6317e1acee2a08240dcfdac23fb601fbf7c611df:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmJhNjk2NmE4NzIxOWYzYWE1NTA2MTcwOWU4NTFjMGQ2Yjc3YmJkODkyN2I4OGIzZjQzNzU1OWM3ZjhiNDQwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDFkYjQ2MzcyOTY0ZGU0YWMwZDIwZDQ3MWZkNzUxZjQ3NzYzMzI3OTgzZGQyZDQyN2UyNGQ3Y2Q4ZGQzNDg3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmYwZmRlOTk2YTgwOWM2ZTc1NTE3MDI2Zjg3YmQwMDdjMGNkMmM1ZDMyOGMxZmI5NGNlY2ZhNjVjZDBmNDUwMiJ9"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L274-L290",
+          "version": "repo-lines-v1:sha256:1934859227fa8eeea0c8efdbc49716826d2c0e8b6275e8387fffb7b391bdea85:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ZDRmNzE4ZTU5ODMxODQ3OTYwMGY3OWUzNTdkZjU4ZTIxYWQ1MzdjODU5ZmIyZjBjNjI0NDU5Yzg5ZDQ0NTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1ZDgxM2U0ZjRlMTUwODUyZTk4MGQ0YzA5NWMwMjdjMzJlOTcwOTIwN2I4NDAzYTAxMzI5OTRjOGY3OWRiYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyMTI5YzI3MzUyYjQ5NTU0OGIwNzFhZTM0YWI5MDgxMTcyODczNDI4ZjZmODdmNTRiNTgwZTUxNTNjOWFhMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3YWY5OTA0YWFmODAzNDMwOTkwMmM0YTZmZjhlNDg3YjI3OGU4YWRiYzU0NjFkZTg2MzY4ODY0MGFiM2UzZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d01dc89967a40d68674573aba17ef92",
+      "statement": "The BVH is built over conservative float32 bboxes (DSet.bb) that must never exclude real intersections: f_down/f_up round each coordinate outward by one ULP via nextafterf when the float cast moved it inward, so the float box contains the FP64 box; upload_points uses the same rounding for PSetD point boxes.",
+      "evidence": [
+        {
+          "resource": "repo://engine/engine.cuh#L1066-L1075",
+          "version": "repo-lines-v1:sha256:486f1f557459f098a882d5f985f44665c1bcb3bd3e6d2fbbd4dd2d070eaa42cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4MTYwNGE5YWU3OGQ2OWY1ZGVhZmQyZGViMjE4ZDZlYmFlNDI0NjMwNGRhZmM0YTZkMWVlN2ZlYTdhZTA5MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMGQ0NjI4OThlZDY2ZmVkYWU0YzYzODZlMTc3ZDJhNTcxNGYyZmJjZjZlNTVkYWM3ZDRjZTJlNzI4MjZkMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZTA5MmQ0NzA5ZjdlZTQ3NjZmNzNhYWJiMTQ4MGVlYmUxNjA4ZjM2YjRjN2YzMjFjZmMzODJlNGY4Nzg4OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlMGYzOTg2NzcxMzllMzQ2MjRmOTQ5NjY2NmJjNTg2ZjA0Mzc5NjQ4YzJhNjczMDM2MWNiNmY2YWVlODU1YjMifQ"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L34-L36",
+          "version": "repo-lines-v1:sha256:bdfc9b0d2c8bf558c23001370dd35fbb2c370de303c1623821f37ad84c6b1593:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFmYzlhNTliMGViNWFkYzQxZTM2NWM2ZTNjMzVlM2YyZWIzZDAxNTNjYTc4NWQyYTY2M2M0YzJkYjAxZDY1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWM3YWY2YTIyNjIxNGViOWIwODFjNmE1NzJjM2IxNWJlYzkyZDRiODM2MDIwMzY2ZGQ2ZGMzNjRkOGRkOTE1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjcxMTg3YjgxYmFiOTRlNTYxYjQwY2NiNTc3MDQzOWJhNDNkNjIwMjYwZTRjODJiM2Q2YjI5OWQyNjAzMDAxNCJ9"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L60-L61",
+          "version": "repo-lines-v1:sha256:76acf5237c338ab47dd42b723736880aaeb8972578940a6a94da59459e019c4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTAyMmQxNmUxZGE4ZThlM2VjYzIxMGVhNTZlNmI0ZjJiMGQxMGQ2NTA4YzA1NGFjMzI3YTBkNWEyOGJmNWQ3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQzYmI4YTg3NzRlYjcxZDI0Mjc0ZDE5OTEyMTRhYjJkZmNiMmUxYjIwYTgxMzAxMzM1M2U5ODliMWIwOTc5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTY3NjY5MmE5MjMyYTA3NDEzODM1ODhmZTRlNTAzMzMyMzQzM2M0NWEzODg0OWJhZTRhYjc3NmUwYTU5YjBhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDhjNGM0YzFmMjI2MGU1ZTNkZTY2ZGYxZGI1ZTZjYWJiYTM1Y2RmNGFlZDMxZDc2OTljNjJhZjU3N2QxMjQ5ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a5f6eee00b484ef083247b14f809a170",
+      "statement": "upload_set enforces hard limits — rings >= 2^32 or geometries >= 2^31 cause it to print 'set too large' and exit(1) — because DSet.n/nr and gro are 32-bit on device, while nv and rvo stay 64-bit because full-table layers exceed 2^32 vertices.",
+      "evidence": [
+        {
+          "resource": "repo://engine/engine.cuh#L19-L31",
+          "version": "repo-lines-v1:sha256:bf23253dede0864ddd18180c485ef733324c54e56a53da7f9e34f214a721db03:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNGJiNWQ3Nzg2ZTBjZmI3NTMzMmVmYmM5ODAwOWM1MjA1OGJmZmU1ODJmMDA1MDJiOWEyM2E2ODgwZmFlOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzYTQzYzg2ZGZlNDQwZWY5NGM3ZTk0MTBkMDMzMTIzOGYyNjQ3MzA4ZTkyY2M1ZWE4Nzk5ZDdjODkwOWNkMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExY2IzN2QwYzc1MjZjN2I1MmMyMzY4MjA1N2ZmNjVkMjA2NWU5MjA1NzcwYzlhNGU3NGViNzE5ZjQ4NGU1OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNmYxMDhkZTE1ZmFmYWZjZTQyZTYyNTU5NTczNzM0MGNiNjE3NmIzYTkzMWE1NzE1ZDFiZWFkY2QyZjk0ZTQifQ"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L42-L43",
+          "version": "repo-lines-v1:sha256:780c700b1f662885008ae4c4bba442c9a83c0eecaacf3018533442e3fb44d114:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmM2MGYxYmJjZDRhNzA1MjRiMDhiMTI3ODNkOGMzY2YyMDI2NmRhOTQzMGQyY2ViNzE5ZjE3Y2RhZDBlNmU2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWY4NDc1YzQwZmM3MDkzY2U1Y2MwYzE4Mjk1NDE4Yzg0ZGNmOTg4YWE4ZjE0OWU3ZWYxNDA3YTJlZWRlZjAzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYThiOWQxNjkzZDg5YmY5ZDMzYmFmYTgzOTllYmNmNzBkZWEwODJkMjU3ZGY4MGYyZTE5NTY4ZmIyMGU3MDRlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzNhNTUzMzgxNGM0NmQ3ODI5ZGExN2YwODhhYjIzOGE5NGU1YTg5ZjhiNzc3OTY2NzEwNmQyN2M5NGRhMzA4NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_57e08fd834944c49852f3a4beb189961",
+      "statement": "subdivide.h splits geometries with more than maxv vertices by recursive Sutherland-Hodgman clipping at bbox midpoints (depth cap 24); pieces partition the polygon so area and intersects aggregate over piece pairs, provided synthetic (cut-created) edges are ignored by boundary tests. Each vertex carries a syn bit (SubRing.syn → DSet.synb bitmap) marking edges created by subdivision; collect_edges, probe_vertex, and k_pip_pairs skip or specially handle synthetic edges and cut endpoints.",
+      "evidence": [
+        {
+          "resource": "repo://engine/engine.cuh#L27-L29",
+          "version": "repo-lines-v1:sha256:6c2df62363dc7e7e99daced4d46873067968c0c4e0b562592215537194d1b6e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjlmODFjOWRmOGU1Mzc4N2JiNDU3Mzg5ZGM4MTc1ZTI0ZTA2NjY0Y2JhNDA3N2RlZTdiMDRmYmJlOGRlNDFjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc4MzE1ZmI5MzVjMDE1MWRiY2Y3NzA2YzRjOTlkNTdmMGNmOTYwMGJiZjA4NTU1YmY3NTJkZmRhNjk1NzViMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmFjZWU2ZTBmMjNhMmQxMWY1MzMzOWQxNjg5ZjcyZTMwNWM1NTQ2OTg4NTk4ZmNiNTBkYjI3OTVmNzNmZTc3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDk2YTRlMjZlMjY5ZTZkZmY3Y2E3MzYzOTAxMDU2Njc5NjI1Yzk1M2QxMDk4NDJjZGM0NjcxOTIzZjU1YjMxZiJ9"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L325-L333",
+          "version": "repo-lines-v1:sha256:d2dfd34e4bfdec153efd1f75bb294349de1a9d99a097732d1555a1c2b146d284:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRhMmVkOWZmYzZiZTg5MjczMzYxNDYwM2M4NmUxMzg2MzA2OGE0NjMwMTk0MmViNzEwYzNjNzdhYjVkZGY0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJiYzdhOTU2ZDFlYzBkNGZiNmIwNmI2Yjg1YzdkYzEzNjI2ZjViOWQ2ZGViYjNiZmExZTE2OTY1ZDFkZThhMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzM5YjI1NWE3YTc1Y2EyOTlmN2Y2YTM4YzBiNjE2NWRlNTNjNGFkNzNlYThhZjkwZTMxOWViNWQyOTliMjZkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmM5OGEwODg4NWI3MjcyZmQ4NDNiMTU2ZGU5NWM5M2VhOGM0ZDYxZjg4MWQ3MTMwMmI5OGNjMmI4NTFiMjFhNiJ9"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L88-L92",
+          "version": "repo-lines-v1:sha256:36cbf489e20cbf4c16c0346f89f5931950f035c46253246d44566c82eb934b9e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmMwZDQ2Mjg5OGVkNjZmZWRhZTRjNjM4NmUxNzdkMmE1NzE0ZjJmYmNmNmU1NWRhYzdkNGNlMmU3MjgyNmQzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODI5YTI1MTQzNDA0OWZiMjY5YTg0OGYyNDI4YTYzY2NjNWY5N2FjOGY4MjAzYTIxMDNjMDExN2QzZGEzYzY1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2QwNmRiODA1MDlkNTg4M2Y3MjIxODYxYmZiM2FiMWRhMWZkZDIwZTkxMmI4Y2I2MDA1NjRhODc5ODg4ODEwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmUzMWQxNDE5YWQzN2JkNWI4MTY4YmFmMWIyZDZmMDA3MzE4YjEyNGEwNWFmNDQ4M2NkYzc1YmRmMGNlMjljYyJ9"
+        },
+        {
+          "resource": "repo://engine/subdivide.h#L1-L14",
+          "version": "repo-lines-v1:sha256:d329d0ada07ff8e78773bd46c9f3e71ebf7ef78134ad58099da80a2068fa1702:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzYWRmMTA2ZDk1Yjg5MzRmNjkwOTQzZjI5MjEzMDhiOTBiZTViNzY2YzRjOGJhMjUwYzc5MmRlNTY0MDAyMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYTVlNGUyNmQwODFhOWIyNGRjN2U5MjA1ZDM3NTQ5OTUxNjRhNzcyZTZhZjNjOTdmMmY0NmVmYmI0YjcwMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhZTYzNTNiZDljMDE1YmNlODRmMTk3ZTlmN2I5NTQyYzEwZjcxNDNjNzY0OWU3MzJjYTEyMWNlMjJjODQ5M2MifQ"
+        },
+        {
+          "resource": "repo://engine/subdivide.h#L60-L69",
+          "version": "repo-lines-v1:sha256:1e81f6a05c307e217593ad45f9e2b63ee484a31dabea548079a5176efe4e960d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhY2MzZjhjZWE4MDhkN2I2YzBhYWJiZDY4NzFlMGVkMDM0YWYyNWUwMmUxMTFhMzZhYmM4ZWY3NTUwNmZkNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjNjg1MmI1MGU4ODAyN2Y4OGM5NzU0M2E4MTgyMDEyNmM2ZjY0OWY5ZmM1NTc0YTI1NTdlYmQzYjU3OTQzNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4MDJmMDhlYzg0Y2U1Y2UzYzk3MjYxYTc4Y2RjMDZmY2U1ZjUwNjU2Mjk5ZjcwMTM2MTExYmM1Njc3NmY0NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyYzViNmIwODA3NzUzMGYxMWI3ZTg3NzlmNmUwMjU3OTJiOGVhYWE5NzFmYTZjZjY3ZDBiNzBjYWI1NDM0MjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c1bf39fea0b4fa69a69eedbc8cb5b33",
+      "statement": "DSet.parent maps each subdivided piece to its original geometry (nullptr meaning not subdivided), and DSet.blen holds the real boundary length per parent — computed at upload by summing only edges whose syn bit is clear, grouped by parent — because k_rel_codes derives the DE-9IM 'boundary outside' measure as total length − inside − on, which stays correct across splits since inside/on lengths sum across pieces.",
+      "evidence": [
+        {
+          "resource": "repo://engine/engine.cuh#L26-L30",
+          "version": "repo-lines-v1:sha256:40d66f3d9250b8a9de0eb949cae02fa4607cbb24ad9a32ba41f0864d5421438a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGMyM2YxMjg0YmI2MmRhM2E1YzBmNzJiNmE3YWE2MGYxNmYwZjU3MWFmYzVkYTk1ZjY1ODI3OTc5MGFlNmQzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDU3YTk4N2Y0NzIxM2JkZjMzNDUwYjNiOGVjNjBiYjY2NWRiMDRiNWE2YmEwNmVlNzBiZTE3ODBhZTczM2FlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjcyMTA3MTliZGU2OTIzMTY1OWRiN2I0NjdlOTE2NDdkZTAxZThjYTg3YTUwMGU0MGJjY2RiZTQ3MzAyZTY5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWM3YWY2YTIyNjIxNGViOWIwODFjNmE1NzJjM2IxNWJlYzkyZDRiODM2MDIwMzY2ZGQ2ZGMzNjRkOGRkOTE1OCJ9"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L71-L82",
+          "version": "repo-lines-v1:sha256:b18229ee88bfe861e4c87e2fe2f6d3e871e54fda0213ca24fccd52b706dc15fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3OTQyM2M5ZTMwZDJiMjRjMDBlYzllMGIxOTVjYjlkOTJkZTdmMmRlNjdjOWU0MWRhN2QwNmU5N2E4NzFkYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2MDNjMTUyODg3MzIwMWFmYmRlYmFiMzI4NDc5M2FmNTkwZTkyMTMwYzY1Zjc3N2E2MzU1YzZkYWQ1ZGIzZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyMGYxMjY1MjE5ZTFlZTkwM2ZhZDEyNjgwMTUyMGE5N2E3ODk1MGMyMzg3NTZjMDZhZTE2YmQ2YjNlZTNhYzgifQ"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L845-L861",
+          "version": "repo-lines-v1:sha256:345a8e5c2498245fb8e2eb84d5e1ece33b501f8520aac7599243d4ae892029ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0ODJjZjA4MjhhMmExNGM4YTRlNmUwOWE4ZDQwMzViM2NhZDIxZDZmZTY0YjVmNzk0MjE2MGQ4NTRmMzIyOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMzcyNTBmNDdlMDZkNGFlNWZlNmQ5MDA3ZDAyMDA4N2Q5OTY3ZDMwODY4NmZiODUxZDE0NTE0ODJiMmNjMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0NjA5MjMxYjAwMmQ5YmU3MWQ5YWU5M2ZkYzI4Njc1ZWRiNzI1YmJmN2UyMjI5YzM5YjkxMTI1N2E2OWI5ODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkOGU4Zjg1YTRlZjQ2NTdhYzJkNDYwMDk2ZDc0MWRiYzYzYjYxZjc5N2Y5NzgxZjUwYTQ4NGFlMzNiODE3MzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7eb1cc7e2594a3396b37947870b3272",
+      "statement": "dedup_set removes bit-identical geometries (FNV hash with exact memcmp verification) into a distinct-geometry HostSet plus moff/midx member maps, so a result (ua, ub) on distinct geometries expands to members(ua) × members(ub); it can optionally reorder the distinct set in Morton order of bbox centres for coherent GPU traversal.",
+      "evidence": [
+        {
+          "resource": "repo://engine/dedup.h#L1-L19",
+          "version": "repo-lines-v1:sha256:b350793120085c92523a0c397aff2215e0869745aa4000d5faabe3353eb44d0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzYWRmMTA2ZDk1Yjg5MzRmNjkwOTQzZjI5MjEzMDhiOTBiZTViNzY2YzRjOGJhMjUwYzc5MmRlNTY0MDAyMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNjFlZmE1NGIyNTMzZDlhNmI5OTUzYTY4OGE4Zjg2NmUyN2NiZGMwZGIzMzM5NTJiMTMyZGZiZTNiYTE4YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3YzY0MTJiOGIxM2ZkOWE0OGQ0NGVmNjA0ZTg4NDkwNDE4OWNlNGExYTdlMTRkOGQ4YjBkZTRmZTU5YjRlNzgifQ"
+        },
+        {
+          "resource": "repo://engine/dedup.h#L81-L106",
+          "version": "repo-lines-v1:sha256:2691fbfa7aa9b23439d26e58b8b5899e17024090c8a4cf9a40ffc8730b3b719c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNTYyYjM0MDUxODczZDMxYzhmMzRkYWQ0OTQzNDVhYTNhMjY0NzJkYWQzZGFkOGJhNzllZmZjY2FjNmE4YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmM2IwMTBhY2EwNzVkZDNiN2JjM2M2NWE4MzZkYWE4OTgwZTNiZGY1N2E0ZGYwNDRlZmFlNTI5NjU0MDUyZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyNmY0M2E5MTFjNGI5NmY4MDA5MTFkYTJjMzZiNWI4M2ZjZTYwNmY1MjM3MjhjODkyYTY0N2M1Njg0ZTlhYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjYTdmNzE3ZTA2M2E0NDFmYWM1MTMwMDk2MjQ5MmVlODM2YTFmYTRlMjM1NzE4ZmFkM2ZlNDI5NDQ5Zjg3MWMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T13:53:57.766Z"
+  }
+}

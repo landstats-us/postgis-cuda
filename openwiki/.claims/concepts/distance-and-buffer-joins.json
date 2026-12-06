@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b2dfa84782a00cfcbd4a8a4ec3a42e8ba97821a41c53e4bd357f6f9835c236c9",
+  "claims": [
+    {
+      "id": "claim_b7d0ef6e3f5a439cb9bbfbd587a71716",
+      "statement": "engine/buffer.cuh implements two distance-join modes in meters on lon/lat (EPSG:4326) FP64 data without building buffer polygons: dwithin(A,B,d) ≈ ST_DWithin(A::geography, B::geography, d), and eroded intersects ≈ ST_Intersects(ST_Buffer(A,-ra), ST_Buffer(B,-rb)) over negative buffers.",
+      "evidence": [
+        {
+          "resource": "repo://engine/buffer.cuh#L1-L6",
+          "version": "repo-lines-v1:sha256:43d7c10c108d7be527c8b6cdb29c1d5c825500ebc11324d5bb08eaf19ff09af7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjNhZGYxMDZkOTViODkzNGY2OTA5NDNmMjkyMTMwOGI5MGJlNWI3NjZjNGM4YmEyNTBjNzkyZGU1NjQwMDIwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAxZWFkOTM2YTIyODFkNTNkY2MwNjRiN2UyYTJhYjBkNTNiOTJlZjNlZjdiMzRiNjY4NjczMDA3ODk1Yzg2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTcwYmY2ZDJmZGI5ZjAzNTNkY2ZhMGY2MjExYjdjNzgyOWIzN2E1MDVhYWIwNThiMGEyMDRhMDg5NDM0YjMxNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b3e061e89424ceeb4ee146bb45a29b0",
+      "statement": "The daemon's op_dwithin (GSP_OP_DWITHIN) parses mode 'dwithin' or 'buffer'; in buffer mode both radii must be <= 0 (erosion) or both >= 0 (degraded to dwithin with d = dist_a + dist_b), and opposite-sign buffers are rejected with an error.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/gpujoind.cu#L406-L414",
+          "version": "repo-lines-v1:sha256:6e34592e74e946412db38e123ff1a725276a666b9f5955b74817ffb361bb012f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWVkNGU4MzY5NDI3NGRhY2MyNzNmODZjZjJiYzg4MWU4YjE2OTlmMjM2YjAxNjUxZTQ1YzJhYzMxODZjOGI2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjViYTkzNzMxNjAyMWQ5MWM1OGY3Y2UzZTBjYmE0YmMxMTg1MTJkYTk5MTZiZTViNzdkMTBhY2I1MTgyNGE2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQ4NDZhZWViMWFlMTQ4OWIzZGI2MjA4YjVmZGJlMGM1MjI2OTU0YTk5Yzc0YTg0YjQ4MTg5NTY0MWNkNjY5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjQxMGNhNGY0ZDk1NWIzZWM1NWE5NjRhYzE0Nzk0NjliODhiYTM0MWQxNTU1MWQ1NmFlNzk2YzdmNzAzMWVmNiJ9"
+        },
+        {
+          "resource": "repo://daemon/protocol.h#L22-L24",
+          "version": "repo-lines-v1:sha256:fad83430279325953b4e094b5d084ac48026b3fd1bbb1beb0ba03af338237c0b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjIwMGFiZTlhNTk0NmNiMmZmZjk5YTdlNTM0ZGE1ZDQyMzY3ZGNlYTlhZGNkOTlmOTc5MmUxMzQ4NzU4YmIxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzI4ZjQ1OWY1MDY4MDk0ODZiMGZiNmIwMDlhYjkwOTQ0Y2NmNjI5NWRjMWE2MDViN2E4NjgxODczZDA1NmJlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDUwZmFlOTFiNjNkNzAxOGRiNWQ1OWVlN2ZmNTAzN2VlZTJhMTBkMDVlYWNjZmY3YjUzZGVhZWM0NjNjM2Q4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmZiOWQ0ZDczNTg5ZGVlOGZlODhhM2VjMzJiNjAxYzI3NjUwZmQ0MmJjY2E5YmQxNTI5NTUzNWY4NTY2ZDAwNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c4342cd995ce483e97352a8004c58ead",
+      "statement": "op_dwithin rejects point×point distance joins, swaps a point×polygon query so the polygon side is side A (swapping q.ra/q.rb) while restoring output row order, and rejects a negative buffer on a point side in ERODE mode.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/gpujoind.cu#L415-L420",
+          "version": "repo-lines-v1:sha256:d590606c40de85cbba782f56d8c3f022c11ff1aa7161e268bb66143678ab07dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmJmMDIzMTVlNzg3YjgxY2FjNjgxZTM2Y2Q2ZWU2ZjRlOWZhZjg5ZDZmYTBkODk4NzM3ZTNkYWQ0ZDhkNmNlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRjZGMzOThhNTQ5ZmU5MjUzOWY1OWJhZTAxNTUyNjZlOGE5MTQ5YmZmNDVhNWUwMGQ1OGI3MmUxMDAxN2QwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjc5MzM4ZjdjMzQ4ODAxMGEwMzNkZmFmNTRiNDQ0OGEzOGYxZmQ4MGM3MDc4YTFmYzIzZWJkNTk3OTBlZmQyYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzg0ZWU2NjdiNWQyYWU3NDY4YmVlN2EwM2QxMjBiMWU2Zjg3M2ZhNGRkMDI5ZTMzMTU0NTYwMjM2NjAxMjcyYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7030ae3846f94ee4a16b4ca4bf533774",
+      "statement": "buffer.cuh converts meters to degrees with a local metric frame per window: m_per_deg computes WGS84 meridional (ky) and prime-vertical (kx) radii in meters per degree, and deg_cover yields degree paddings that conservatively cover or shrink d meters over a latitude range, used to widen BVH query boxes and shrink erosion windows.",
+      "evidence": [
+        {
+          "resource": "repo://engine/buffer.cuh#L30-L54",
+          "version": "repo-lines-v1:sha256:81fe7f353243fcd37df89abe5d06d5226ab1c4dd772becd5e79e94770cc42c74:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjNTcxMDJkZDMxNzliMzkzN2I0NDgzZTlhYmU2MDlmNjU2MmI4Yjc1MGI2OWM4YzQwNjA3YTViZWRmYTE3NDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMWJmZmNhZjVlMTdjMDJkMDE5MWU2ZjlkMjg4NDQ1NzcyYWUwNzc2NDJiM2JhNTMyNzM0MTlhNzA2YjMxMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjNDI3MzIzNGE3ZWQyY2I4M2U5OTA2ZmRkOTFhOTdjZDJiZGU1MzQ1OTc1NzZjYjE0YjIwZjYwMTI5MDY3OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiMzVlMzM1MjIzNTcyMDNjYjI0ZjhlZDYzZjg3NGFmNjk3YWUxMzc3YTViNDA3MDAxNzIwYThiMTU2ZmY4ZWMifQ"
+        },
+        {
+          "resource": "repo://engine/buffer.cuh#L901-L906",
+          "version": "repo-lines-v1:sha256:fe954b9515b3d9f0ef6b5956be1ca624079157b3a9920c028840fe4b9eadab80:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmZiZTgwMjY1ZDlmMjM4YzgzMjkyOWViMTk0MTg2YjE1ODk1ZGIwMzlhNzg4NzA4MzZiZjA1MzUyZjdiM2IyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBjZjhhY2NmYmJlNGVlODg4ODlhZDM2MDRhYWE0OWMwN2U0ZWI2MzRjNjMxYjQ0YzMwMDQ1ZmQzZGUxYmU4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRjZjU0ZjVlODUxNDM1MDQwNmVjNmQxMDNhNDAwNTQ0Y2NkMWQwNTMzZmYwZGY0MGE1MGU0YjVjOWQ0NzExZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTg0YWUwMmY2OGY5MDJhOGM0ZTNjYWIyYmMyNWNlMTMyODgyNGEyNzhiZmYwYTYzZTYwYmUzMzM3NWRkZmNhNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d9b45584c494e6fb57ba9af541efa16",
+      "statement": "dw_pair decides dwithin per piece pair by collecting real boundary edges into the window, computing frame-meter segment distances, and re-measuring only pairs inside a geography band around d (frame error plus the L^2·tan(lat)/8R straight-edge vs great-circle gap) with closest points of great-circle edges (a port of PostGIS lwgeodetic.c) plus the WGS84 Vincenty geodesic vincenty_m; if no boundary is within d, containment parity decides.",
+      "evidence": [
+        {
+          "resource": "repo://engine/buffer.cuh#L150-L180",
+          "version": "repo-lines-v1:sha256:7cbcb5b517bad8dfc03f58870d30d0458b4f6439c4fc050451456afc97bcb446:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3MzM1Y2Y0NTg0NjI2ZjcxM2M1NjQxMDY5Y2QwODg0ODgyMGQ5YWI0NzQ4NjYzZDc0NzYwYjJkZGNlMzlmNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxYTQwMTY4Yzc4MWRiMTgwN2FkMzA3ZTI5MTg1MjUzMzM2ZTBkZGFiMzQwMTYxNzdjNjFiZmU5M2NmM2JiYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3YmM3ODI1ZjUyMDMzMjMxYzBmMGVmZGRkNzU2MGViMzI2ODdhZDRmN2UwMDZmZWQ4NjEzMzUxNTkxNDY5MGYifQ"
+        },
+        {
+          "resource": "repo://engine/buffer.cuh#L182-L237",
+          "version": "repo-lines-v1:sha256:39dbb708e1a10517df08371703cc1d28bb0349ed4be914bbd44874fd973dae3d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZjA0OWUzNTI0NDFkNjg4ZmE3NTczZTk5NjJhY2U5NGMyZTVlZjQzMGZhNWY1YjVmZGIyZTFjNWY5YWU5NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5ZjIwM2NhZTdmNTkwY2QzZmQzZWMxN2E1ZTU0YWU0MjgyM2Y3ZGU2M2QyNTI5MDU4ZTgwM2NhMjFjYTBhNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyN2I1ZWNkYTlhZDc2YzNkMTA5ZDE4ZDVhN2I2MTIyZWExNWIxYzkxMDFkNTY5ODIyM2VmOWVlNGM0ZTkwOGQifQ"
+        },
+        {
+          "resource": "repo://engine/buffer.cuh#L66-L88",
+          "version": "repo-lines-v1:sha256:f44cf61663b95caa9e55c8543b017c3246319d0ae44bf77fc6f37506468c2022:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzODg5NmNkZmYxMDA1NzFkYTczMTliNTU0NTY0MDRmNjEzODU2Y2M2NTdiMDM3N2UyOWE4MDM0OGE3NTE3OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5ODQ0YzM2YzIyZTdhOWEwMjI4YjY1NzAwMTRiOTRkMmFiZDlhNmM5OWYwZjlkNzFlOGIyOGY0Mjg0MjdjNzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_495b61c3b53443a2b90abc26a4cd5d3f",
+      "statement": "dwithin treats edges as straight in lon/lat except near the threshold, where it follows PostGIS's great-circle model; the straight-edge difference is sub-millimetre for parcel-length edges (~0.1 mm for a 100 m edge at 34°).",
+      "evidence": [
+        {
+          "resource": "repo://engine/buffer.cuh#L150-L157",
+          "version": "repo-lines-v1:sha256:236a05a137a228a3f440a4367e578d7e4d2fb29c7be7162226d2fd2671790a78:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjczMzVjZjQ1ODQ2MjZmNzEzYzU2NDEwNjljZDA4ODQ4ODIwZDlhYjQ3NDg2NjNkNzQ3NjBiMmRkY2UzOWY1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY1ZmZiOWZmYzc4NThmNjEzY2M5YTgwOGVlNTliYzQzYjc5Y2MxMGFjMDk0NjFmMjFmNTBmODJlYjMxOGI4MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTFhNDAxNjhjNzgxZGIxODA3YWQzMDdlMjkxODUyNTMzMzZlMGRkYWIzNDAxNjE3N2M2MWJmZTkzY2YzYmJiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDI1OTI3NzUwNGJkNjVkNDBiOTVlYTdiOTZiNTVmZGM4ZGVmMGQyODAwMjUyODkxOTgzNmRkNTNhN2U1OTI3NiJ9"
+        },
+        {
+          "resource": "repo://engine/buffer.cuh#L7-L10",
+          "version": "repo-lines-v1:sha256:49c29659ad22ca7b3347a6c2397fe6703106f1b02afcd4ce98d8bd5094bc3f84:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWEzNGIzNjRlYTUzOTcwODA0ZDcyNzRhMWZkZDUyZDQ5ZTVhNjI0ZjliYTQ4ZjY5MzJhOTM3YTRmMjkzYTVjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjIwYjM5OTdiZmViYTkyNzhkODBlNWFmMTBmMjBiMTZiYTUxNTZlOTg3NTI4OWNlYjcyZjY3N2Y2ODA3NzllYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTViMDQ0ODhiZTU5NjAzNDU4ODgxOWQ5MGMwODA1MDg3NWRmZjAyZDQzNjIwZmZhMmFhNzU5ZGNkNjZlODQzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDZiOWY1NjdmMDkwMjRjMzJkNjA4YWQ5MTY2ZjAyM2M0ZDcxNDljOWYyYzE0ODM4YzYzMmI5MGE1YzM0ODEwNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_09fc844384a34434b66a734bd4b7c702",
+      "statement": "The erosion mode models X_A = ST_Buffer(A,-r) as A minus the exclusion set E_A of points within r of A's boundary, decomposed into a two-sided strip per edge, a fillet polygon per reflex vertex, and an exterior disk per convex vertex (in_excl); the eroded boundary lies on 'elements' (edges offset inward by r plus fillet chords, build_elements); X_A and X_B intersect iff eroded boundaries cross outside both exclusion zones or an eroded-boundary vertex lies in the other eroded polygon, all tested in W = shrink(bbox A, ra) ∩ shrink(bbox B, rb).",
+      "evidence": [
+        {
+          "resource": "repo://engine/buffer.cuh#L11-L23",
+          "version": "repo-lines-v1:sha256:3ce72e3109fd2b971c421574574055f24dea017004231b5939c7f8f51517bc2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2OTRjOTc0MzE5NzU2NDVlYzRiM2M1NDY3ZTc1YjBhMzhjNjAxZWJiZDQ0YjdlZTg3Njc4NjQzODI1MGUzMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxN2MxZjg5OTU3ZGI4MzMyOWM2M2M4NTU0Yjc5MTAwYjZiZDAxYmFlMjNmNThlMWRjNDNiNzZhYmY5NTNkZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyMDkyNGYyMjQ5NDU4NzkxOTA4YTU3MWVlOWU2YTM0YjFmY2RkZTQ2MWQ3NDBiZDM1OTY2ZDgzODkxM2IwNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlOTBmZmFlMDhiODc5YWI5YTU0MDAwMjI0OWJiNGMwOTIxN2ZlNmI5MDBmMjJlNzY4MjhiODhkODY3ZTIxNzYifQ"
+        },
+        {
+          "resource": "repo://engine/buffer.cuh#L283-L312",
+          "version": "repo-lines-v1:sha256:9cb2b2eebe02ea6877d5ed7ee780ace276d0ba0c74b29ce475ddafcc70421eb8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMTIzZmEyYWE0MWQxN2I2NjMxZjc4OTE1YzA4MTg5MmNmNjM4NzE3NjgxMTliMTNkOTliOGRlNmVkYmZjODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjNzMzZTcwYTcyZTBjYTRmNWRiMWE2YjM5NTk5YzliMjhkMTBkNTY1OGYzMTFkZmU0YTlkNzMwYjRlZWEyYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwOTBmMDRjYzUzY2E0MjZiODMyNjA2ODU2NjE5ZTM4Mjg5Y2U5YjI4Nzk1ZGQ0OGIyYmIyOWE4N2Q2MzJjYWMifQ"
+        },
+        {
+          "resource": "repo://engine/buffer.cuh#L499-L600",
+          "version": "repo-lines-v1:sha256:43d638e40b9f67afaca24eb4fc853df4414ade09b77251e341604cd0eb126a27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiYzJkNWNmMTU4Mjk1MjQ3Y2JkZmJmMzRjYjc1NThjNGExNzk1NjZiNDY2MjQwZmM0NmZjMjVkZjFkY2ViYmU2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlOGFiZGVhMDNkODA3OTU4MWNlZjRjNDRmNDI4MDc1MmVmZGU3MDE4M2JmNzcwYTJkZTdjYjFlNDJlZThhMTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkNWJkY2E1OWEyODg1MzFhZGNhMmIyZDNjNDI5OWY2OGExNjhkOWI0MzBiMGQ2NTIzNTA1NGM5MDRmNjI3NzAzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0YzJjNWNiMjI0ZDFiYTIwN2JlMDIxMzY1OWRlMGRjZmVmYmY4ZmE2NzkwMTJkZGE5N2ZhNTdlMjQ0MGRhMDMzIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d2c43ac9f8a478d9f67cebacec7aa9e",
+      "statement": "The erosion reproduces GEOS's round-join approximation as GEOS draws it: an inscribed chord fillet with round(angle/(π/16)) segments at every reflex vertex (FILLET_QUANTUM = π/16, 8 quadrant segments), a spike reversal joined by a half circle, classified in prepare_side and tested in in_excl/vertex_excl.",
+      "evidence": [
+        {
+          "resource": "repo://engine/buffer.cuh#L1060-L1082",
+          "version": "repo-lines-v1:sha256:06683d8f883ec5888b6a4cd23a31340aebc48413b39c91e6b68292cb347954d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYTZkOTk0Y2JkODkxZDc0ZDYyYTBlODYyYmQyMDAyZDdmMGYyZjM1YmMzMWNmM2M2N2U4NTBmNWExMTE1MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZDgyYjliNjZlZGNkMDQ0NDUxYzY5MDRhMjJlNDk0NGRkNDhjZWFjOGUxOGQ3MWZkZGQyZjFjMzlmMmM4MzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyZTc3Y2ViNzFkODUzYTRlZTU0MzliYzMwMzAyNjhjMjM3NmZlMWRhNmQyMGZiNjRkMTc5NWY3ZTFlYjJlZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyOGQxOWQ1NjhkN2NiMWJhYjdkMTUzNjc3YjY1OTM0YmIxMWViNzgwYzkxYjU5NGZhMTZhNTgxM2ExNDQ3YmEifQ"
+        },
+        {
+          "resource": "repo://engine/buffer.cuh#L282-L282",
+          "version": "repo-lines-v1:sha256:b798756d8f87a5ec2f83bfb868751d7cef9b82e9a2aaddb4a608f99973f4bedc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc5ODc1NmQ4Zjg3YTVlYzJmODNiZmI4Njg3NTFkN2NlZjliODJlOWEyYWFkZGI0YTYwOGY5OTk3M2Y0YmVkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc5ODc1NmQ4Zjg3YTVlYzJmODNiZmI4Njg3NTFkN2NlZjliODJlOWEyYWFkZGI0YTYwOGY5OTk3M2Y0YmVkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWQ3NTk4NDFhZGJhOThlNjQ2Y2RiYzBhOTI5ODU3ZDA1NTIzMjE3ZDkyZjUwYTVjNTY0ZTg5MzQ3NmVmOWVlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWZjMTU0MzYxODRlYWFmMDQ0NWE1NDQ1ZTU0ODVhMTEyNGRkN2NhMWMzMDY2YmIwZTFmMTg1YTE5NDEyZDc0OSJ9"
+        },
+        {
+          "resource": "repo://engine/buffer.cuh#L411-L438",
+          "version": "repo-lines-v1:sha256:0c01e581050566149f8e3daf714320d3d31290592b26f64cc8a70e3f82cdd702:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzMjRmYjgyNTAwMTJhMDFjM2ZlOWZiMzY1NThiOTNkODJiY2ZjNGVjZTAyOTljNjhjY2JjNTA5ZDhhM2I1OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZmMxOWJiNDdlZDJmYmZjNGRlNDIwZDdlNDZlMWQwYzVmODNiNTVkM2NlMjRiNTljMGNlMDFmZGM5OGNiZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4NzA4YmM3NTMyZTU1NjIzYjM2MWM5MTliZWZlMGNkYmMyNmI0ZGYzOThiMDJjNWQwMjQ0M2YyMmE1Njc4NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwYTU5Yjg3ZjM3NDk2MTQ4NTRiM2E5ZGNjOGM3ZTE0YzViNWU0YjQyODY5MDYzMmI4ZDY2OTExYjI1OGUyZWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_17c749a09b9645029ecb970ba02beb18",
+      "statement": "Geography ST_Buffer runs in the UTM zone _ST_BestSRID picks, where r projected meters are r/k true meters; utm_k emulates that point scale factor per side (standard UTM series, zone from the geometry center longitude, clamped to 59), and returns k = 1 for |lat| > 70 where _ST_BestSRID picks Lambert azimuthal (polar areas are buffered without the projection's distortion).",
+      "evidence": [
+        {
+          "resource": "repo://engine/buffer.cuh#L516-L520",
+          "version": "repo-lines-v1:sha256:064ede984356de418672e2b6bced363a144e03f63bac7040892496b38b4a5056:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWRkYWUwNjE0NGE5ODVkMGQ5ZjE3Y2ZkYTllNTU0MWJmNzA5YzljOGZjYzk4ZjYzMzdiODc0ODA1NWJjZWZjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjliNGMzNDkyMzM5OGNjNDZmOTRlZTYxN2JiNDAwOTQ2ODA1ZjQ1YTQ0MDU5YWE1YTM5M2VkNzJkNmIxMTQ0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTM3YjAwOTI4Y2Q4OTU5ZjhkMzAzMTcxYzYxOTYwMGI0MTc3NzllMzc3YzUzNzFjNGU2ZjU5ZGFkOTE4ZGI2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU0YWYxMTg4YTc4YjU4NDQwM2NlOGNiOTQ0ZDE1NGM1ZDE4MTA4OGUzYTQ2NzUwNTQyY2UwOTBiZTg0ODdiZiJ9"
+        },
+        {
+          "resource": "repo://engine/buffer.cuh#L55-L66",
+          "version": "repo-lines-v1:sha256:6080b80ae6d15bf85868bd6e0fcdda8215f6403e7c1c6d3650962ce69a99aa89:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZGZlYWQ3YjdkZGJhMDkwYmMxZDc1MTQxNjE1YTQ5NWFiNGQ3ZjllMzhjN2ZjNmM5YzkxMDU5YzY2NDVmZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4ZWU2NmE0NzM3NGU0ZTFjODMyZTUzOWI1ZTIwOTg1M2ZjOGJlODE0MjYyNGRjZWU1NGFhZjQxNTYxMWVlNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1M2ZiZTY3ZGJjOWUzZTVmYTA2NzE3YzA5ZDFhY2I3N2FiNWVhZmFkYTNiMzg0NzU3MDdkNmJiNDE2Y2JhM2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6681c6ef5974957a0ef03d7ec12b355",
+      "statement": "Erosion pairs are evaluated per parent geometry (all pieces of a subdivided polygon at once, via piece_range and pip_parent) because the boundary that erodes a piece may belong to a neighbour; shared cut edges are handled by simulating simplicity through per-piece crossing parity.",
+      "evidence": [
+        {
+          "resource": "repo://engine/buffer.cuh#L20-L22",
+          "version": "repo-lines-v1:sha256:7c9fc12b9a9c7107a8bcaa2b1309d7f813014499805202a80e1b7eeee65327de:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzdkMjMxZDg5NzBmODkyN2MwMmQyNDcxNmRiNmIxN2UyMjM5NTZhMjM2ZTI1Nzg2ZjA2Nzg3YWJhNmEyNGJkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA3MTQxYTVkYTcwZWY4OTEyNzJjNWViODFkOTdkOGE5NzcyNmEzZDZkNDRlZGRjODUwZDQyMjdkMjNkYWYzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjgyZmM0YWFjYjI2MGNkMTc0NjdhNDU4MGQ0OTFhNTM0OTc4NzY1MjQwNWJmYzViZjQxY2RhN2M1Yjc5NjBkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDMzYzljYmMxZjgwMzEzNWUzZjUzZmRlZjVhMzFjZjJmODcwNjc3NGNhYjQyNjBjOGMxYTZjYWMwOTZhZDJlOSJ9"
+        },
+        {
+          "resource": "repo://engine/buffer.cuh#L355-L389",
+          "version": "repo-lines-v1:sha256:1ffffdfa7dc51300d7639bc3b96cf1a862d1923969e3a516fcb8a31496abf0a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzNmNkNGEzZWJiNTNiMzkyZDJmMjYwMDk4NWI1MmRiMGI4OWI5ODM1MWJjZjU5N2Y1ZGJjMzVmOTg1NTRmNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0YmYxNWQyYWM4NTk0OTVhZDAzZThhZDY1ZmUzZDg0ZmQ5Yjg3NmVmNTFlMmRlOGFmMzM5NmIxZWRlNzg4YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwYmQ2NTY2ODU1MTRlZmE2NDc1OTZlZWMyNzljZWI2ZDUwYmNlYTA5ZmMxZWI5ODQ1ODM0ZTUyZWZlNWIxZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1107c45d326d4eef8e7ef7b6eaa58178",
+      "statement": "The erosion join runs as two passes: an exact intersects + area join first, then k_er_filter keeps only pairs whose overlap area could hold a disk of radius min(ra, rb) (area >= pi (0.98 r)^2, the 2% slack covering GEOS chord fillets and simplification), before k_erode_main; pairs whose shared-memory edge/element lists overflow are split into window quadrants (er_overflow, depth <= 12) or run through global-memory slab lists (k_erode_slab, re-queued up to 4 rounds).",
+      "evidence": [
+        {
+          "resource": "repo://engine/buffer.cuh#L604-L621",
+          "version": "repo-lines-v1:sha256:8339502f071c8609fc28a32c24f3d95040412977933bc555bb53c56a649c3807:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjMDgzNWQ0ZGVjMzdhZTNhNTYxNTlmMTkwMWIyZDRjZTJhMTJlOTkzZjYxYzk2YWNlOGRlZWRlZmFiYWU2OTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjMmM1Y2IyMjRkMWJhMjA3YmUwMjEzNjU5ZGUwZGNmZWZiZjhmYTY3OTAxMmRkYTk3ZmE1N2UyNDQwZGEwMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmZTJlMGFmMDM4NjdlYzFlY2E1Yzk2MWY2NDk3N2FmZDdkY2RjMzMxNjhiZjQ3ZTFkMzRkZDNhM2YwNjUwY2UifQ"
+        },
+        {
+          "resource": "repo://engine/buffer.cuh#L717-L737",
+          "version": "repo-lines-v1:sha256:2a201d38d0fb09610081ffd7aefa46df7fb71a9cf725abe3ba79d149350a2ae3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1ZGQ0ODhmNTcyNTJhYmMwZmRhOGIzYmYxNTMyNDZiMTk4ODc2MDNkMDU2ZTQ0YWUxOWM5MGJlZTFiNzJkYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZGRhZmZiMzYwNzY2MmExMjBhZWIwM2I1MjAxNGUzNjQ3NzQxYWNlODYwZGQ1YmYyZWQwOTQ4Y2ZlMGMxY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1NmVlYTAzYjYzNmEzNzhlYjg5YzEwZWQ5MWY0MDg3MTJiMTQ5NWEzNWNlYzg2MTI0NDI0ZDNhYTk0OWJmYjkifQ"
+        },
+        {
+          "resource": "repo://engine/buffer.cuh#L763-L890",
+          "version": "repo-lines-v1:sha256:31f55dd6452b492e0ad80a483064b5238f363d7ae3bc930d9a1027ad7fd0e0d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzM2YyNjhjYzU3ZDBmNTZlMWY3ODY0Y2EwMWUyYTdiMTlkZDgxYTJlZTk5MzBmMTdhMjg4MzM0YjVmNDllMDg4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiZmIyNDA5OThhNTAzYWJmNTNhOTA1ZWZlNzhjNTg5N2Q3YzJjNGIxM2U1ZDExYjRlODJjMzdiOTNhNzFkZmJjIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_3102c9faa1a043f4a50e74eee0766919",
+      "statement": "GEOS's input simplification (concavities shallower than r/100 removed before offsetting) and snap-rounding are not emulated, so results can differ from PostGIS for pairs whose eroded polygons are within ~r/100 of touching (none did on the parcel validation tests).",
+      "evidence": [
+        {
+          "resource": "repo://docs/technical-details.md#L467-L470",
+          "version": "repo-lines-v1:sha256:b1acd89916fcbfef640e4e9871cfcd9b4d9823d2672b998125e0da10bed6e65f:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRjZThhNzllNmY5ZGYyMmY2YTlhNGM5OTdmZTQ1YTQ3MjlmM2NiYjRhMjhiYzdkNmFiMjhmOGQ2YTI2MGE2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYzZWFiNDk2ZDgwMTdmNzcwNTIyZjU2YjVkZmZhYzljY2MzODRmNTlhNWU2MjVjMjhkZTdhZWJhMDE3MGZiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmQzYzYxNDJjY2FlMWI0NTgyNTliMDI5ZDJiNDgzYmU1ZGFhM2M3NDRjZmE0Zjk5OTY5ZmI5ZjA5NWZiNmI5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE2MTgyOGJiZGVhMzM2MjZkMGYzMWU3YjNlNjM0ZDA2ZmFiZDMwOTgxY2NhMzUxZDljODgxYTZlMDk5NWMxNiJ9"
+        },
+        {
+          "resource": "repo://engine/buffer.cuh#L24-L27",
+          "version": "repo-lines-v1:sha256:04bdba19ab34d934a6f6186054128da4fa52674a335a581fc289ddab7210466a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU5ODdmMTYwMGZiM2JkMTc0ZTg1M2FjNjExZDJkN2IwZjBiMjdhYWFjZGVmMWM0YTg4NzQ4ZDYwOTUzZGIxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA2MDY2NmViY2QxYWIzYWEzOTYzMWY3NDM5YzIwYzdmNTI5NTNkZjdmNjhlZWUxYTViZTk3MDQ0MTk3NDBhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmY5MTc1YmU3MjUxNjVhOGIxMTQzZDYwNDM0M2E3NGFiYTI5NTY2MzUyMmEwMDBlMmVhOTIwODY3MDI3YzNhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDUwMTc2YzNiYmEyY2FlOGJjZGU4NzhjMGJlZTU5OTg5YjcwYjA5ZTI1NjNkODExZDk0YjA5MDJiZGM2YTY0MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_edebc5309c604923a0263e6f37266c47",
+      "statement": "Point×polygon joins use dedicated kernels: k_pt_dwithin (inside by parity or within d of a real edge, with the same geography band + Vincenty re-measurement) and k_pt_erode (bits for 'inside' and 'within r of the boundary' at the UTM-emulated radius, OR-ed per (point, parent) with CUB ReduceByKey; the point is in the eroded polygon iff the OR is exactly 1).",
+      "evidence": [
+        {
+          "resource": "repo://engine/buffer.cuh#L1015-L1058",
+          "version": "repo-lines-v1:sha256:551d0b99f0ccb052911c543f48e691c046ece1aba7b37edee484abf4dc2b4463:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0OTY4NjZhYTNmNDBkM2JkYzA1MzVkZTg5Y2QxZThkMDMwMTNmYTNhMWIyMzc1YmQwMDJiY2EyM2U1MzIzNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZGU4OTk5NTA2Nzc5Yzg2MmJkN2Y2YTkxMjYxZWI0NWFlOTg2NzRmMzc4ZWM1NDJiMGYzNTYzOGRkZDhkZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmMzExYzMzZDJmNDg1MWRmZmNhMTc4NjM1MzMzZjBiYzkxZTczY2M5YjgyMzgyNGI1MTM4MzNlZmRkZjQxNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0M2I4ZDIwMTliOTBjZWYyZDk0MGIxMWMyNjYxYWNkNmM0YzQzYmZlYjFjNzQ1ZGY5NjhiZTU1OWU5ZDk0MGEifQ"
+        },
+        {
+          "resource": "repo://engine/buffer.cuh#L1084-L1133",
+          "version": "repo-lines-v1:sha256:5bbb784d285418eecfbd4eee93a0e0f7d0583e26e9c5a3add6fadb5e0864f083:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmYzcxNTljN2ZmMTUyYzgwMzY3OGViMjZmOGEzNTA2ZTUwMDNlYTNkOGZjYjZiZmQ3NzFhMmI2N2M3M2RkZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkYzdkMDMwZDY0ZmIxZmVkYmExMDk5N2U3NDNiYWYwNjA4NWE2ZmZjNjQ0MGJmNjYyYzNhMjIwODdjNGRlZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkZWRkM2E1MDA5ZTQwMzU3NGEyMWE4NTQ0ODdlYmIyYjVlMWE2MTQzOGFhMDJmMTU1MmNlZjE3ZjU0NGJhMTQifQ"
+        },
+        {
+          "resource": "repo://engine/buffer.cuh#L1183-L1201",
+          "version": "repo-lines-v1:sha256:bb411d6f6fd1b1e56e06610c588f345eee750d756e93d3fbabaa8254be8cff9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZjUwMGJmZjRlZTJkOTBkOTlmMjBjOWY1NmYyNmJmMTAyM2FiMDMyZGFlZGFlYmQyMjg1ZTQ5MDgxYTk2YTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NGFjODMxMTVhMDcyNzg4MmI2N2VkZjY0Y2M3NTEzZmFmMTM2ZDY2NzFjODZjZGQxYzIzOGFjZGQyMTA3YWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNmRiNjA4YzhkZmM3YzFlZDRjMWFhMjk2MzU1NGMwNWVmNmE2OTYyZjcxNzJlMjllNjkwNjYxOTE4OTM4ZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2MThlYzZiZGYyMzUyMTFiNDljY2RiNjllNzY0ZmJiZDViNWUyYWQ1OGQ2Yjc1MDhhZTQxNmY1YjY2YWYxNGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2653deeb04bd4f9989edeef8d39ca7d3",
+      "statement": "Both distance modes are validated against PostGIS ground truth: scripts/validate.sh compares harness pair-set output (--dwithin / --erode flags in engine/harness.cu) against CSVs produced by scripts/truth_sql.sh using st_dwithin(geography) and a GiST-indexed st_buffer(geography,-1)::geometry table.",
+      "evidence": [
+        {
+          "resource": "repo://docs/technical-details.md#L453-L457",
+          "version": "repo-lines-v1:sha256:8a9c6d8a5b3ae959d51a786538f7693103ea2c99d4aa975a8b71efe20160fb71:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmIwOWFkMmM0NWI5M2I0NDBiNWJjYzBjNjA5YjE5YjA3NzUwZTkxNzhiZmI2ZDJjYTgzZTI3NjBmZmQyZjAwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM1MzI0MDE1YzgzMDgwMmRiM2U3YTNmOGJmOTBmNjE2NjIwZTg3YjgzMjMzN2RkMjNlM2M4MDVmNzcwNDk1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGE5NzI4NjBhMTIxZWUyNzI1M2JhMjU2YzYwOTI0ZTI5YmJkOTUyNzVhNzcyYTZlYzg0MWM4NTQ5ZWRlNGI4ZCJ9"
+        },
+        {
+          "resource": "repo://engine/harness.cu#L229-L234",
+          "version": "repo-lines-v1:sha256:b1adceb7f4571e7b921b324511c99f141810f2114e1a080e9b6ac8522cb32f5f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQ3ODAxYzYwNjg0NWExOTY5Mjk4ZTg4Y2E1YzgxM2RmZDM3MzQzNjkzZmY1MGE2NTBjZjBjZTQ0NzNlNTg4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWUwZmE0ZmJmZGVhNTQ4ODMwYmQwZDlhMGViM2NkYWExZmYyMWE1ZmExMjBjOWUxYmUzYWViMDQwYmViMDZhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Y2NWZhNzA5ZTg5NWY1ODk1NjhiNzM4YjY0MjIyZDkwM2U5MjE5OGQwOWNkZDVkZmU3Zjk3OGQyN2NjNzIxYyJ9"
+        },
+        {
+          "resource": "repo://scripts/validate.sh#L48-L66",
+          "version": "repo-lines-v1:sha256:f6694af5b1f2261a5abbe5d7f30e7de5481bdd78f0ab3b07320970f66a90f641:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYWE5ZDQ0MDMzOTlmZjAzZjI3YTUxNGZhYTdhN2U3MDcyZjE1NDQ4MWM0ODgzYTQxY2Q1M2E0NjFmMGJiMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkZDllMjFlN2QwNzg4N2Q4YjM2NGVjZjRmNWJkODgwYWQ0ZjM2Mjg5MDFhOWZmM2I0ZDdjODQ3MDM0ZDE4ODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5OWU1ZTAwY2Q4NzgwM2EyYzQ5OGQyNGZmZWZjODczMzFlZGI4YjA0NzBjMzcxMDI0Y2JmNGFkYmI5NDQ2MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0OTVmYjM5MDYwYjM3Yjg4MjdhMzczOTc0M2UwMDliZTRjNDdhYjhiNzNhOTc2ZjlmYjZjMGNkYzk2Njk2YmYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T13:53:57.766Z"
+  }
+}

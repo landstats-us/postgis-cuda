@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7aefd848f428d3661e16305af624d140ff51096b75eabb85eba45640edd56e86",
+  "claims": [
+    {
+      "id": "claim_57af0388064348a5bfe9dc764352dae4",
+      "statement": "build_bvh constructs a GPU LBVH (Karras 2012 style) over the conservative float32 bboxes in DSet.bb: Morton keys of bbox centres are radix-sorted by CUB, k_build_internal computes split points with the kdelta leading-zero metric, and k_refit merges leaf boxes bottom-up with a lock-free per-node arrival flag.",
+      "evidence": [
+        {
+          "resource": "repo://engine/engine.cuh#L109-L196",
+          "version": "repo-lines-v1:sha256:1b0786de2df7eba6bc9ff5cce2674433f9154ca4bf8ab2e4d86bbfddc69cb14e:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiZTM4NTQyZDIzNmYzYTRmNjQ0ZTUxZDk5ZDc5NDlmN2U0MzRlYTYwODc4ZmZiZWUwNzUwNjRmOWM4OGNiYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0YTFkYzFjZWRlNzc5ZWI3ZjA4MGRkMTk0MzNmZmIyZjFiZGRmNTc0ODI5NjA0MWJkZTA0MmY4ODYyM2QyMWQifQ"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L19-L31",
+          "version": "repo-lines-v1:sha256:bf23253dede0864ddd18180c485ef733324c54e56a53da7f9e34f214a721db03:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNGJiNWQ3Nzg2ZTBjZmI3NTMzMmVmYmM5ODAwOWM1MjA1OGJmZmU1ODJmMDA1MDJiOWEyM2E2ODgwZmFlOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzYTQzYzg2ZGZlNDQwZWY5NGM3ZTk0MTBkMDMzMTIzOGYyNjQ3MzA4ZTkyY2M1ZWE4Nzk5ZDdjODkwOWNkMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExY2IzN2QwYzc1MjZjN2I1MmMyMzY4MjA1N2ZmNjVkMjA2NWU5MjA1NzcwYzlhNGU3NGViNzE5ZjQ4NGU1OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNmYxMDhkZTE1ZmFmYWZjZTQyZTYyNTU5NTczNzM0MGNiNjE3NmIzYTkzMWE1NzE1ZDFiZWFkY2QyZjk0ZTQifQ"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L197-L228",
+          "version": "repo-lines-v1:sha256:5505bef87ab8c708cb886bf8909f949a967a6d1f77203ba1b305628cdc9667c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMTY4Mjg4MzVmNDQ0OTcxZGI1NTEzMWU2MWVhMGMwNTU5ZDlmMTczOTA4YzM3OWM1YjY4YjQzYzliYWI1MzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5MmYzMzE5NGJkMDliMDM4MmU4YWYwZDkxYzZkNmNlMTQwZDZkZTY2ZTFiZTczMTI1OTg5YTFjMzJiMzA1YWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_623ff7e567304288b439277f5ba1a6bf",
+      "statement": "k_traverse runs one thread per probe geometry with an explicit stack: a count pass (write=0) feeds a host-side split into sub-ranges bounded by JoinOpts::max_pairs, then a write pass emits (probe, leaf) pairs at offsets from a CUB exclusive scan; with upper set for self-joins each unordered pair is emitted once (leaf >= probe).",
+      "evidence": [
+        {
+          "resource": "repo://engine/engine.cuh#L232-L258",
+          "version": "repo-lines-v1:sha256:1806c247db3213b822829f097bb4a0dac149152b148b4f5b030b07597823fe30:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NWFiNzM4MjFlYmU2MzNlZjVhMjZiOTMxOGEyZjE4MTdlNWJhMjcxZGYzMzRhNTU1ZTJhYzJlMjY4ZWY3YmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMDVmMTI2ZDFiYjNkNGE4NzNhZjllOTBiYTZmNzU0MjE2YjMyNmM4NDY2ZWYyNzBmNjU0NGVjN2IzZWEyY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5MmYzMzE5NGJkMDliMDM4MmU4YWYwZDkxYzZkNmNlMTQwZDZkZTY2ZTFiZTczMTI1OTg5YTFjMzJiMzA1YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1MjkxNWNlNjczYmU0NDcxYzFjYmU1OTk2OTY3NDAwZGNlOTk5NWY1ZjE3OTJlZDUwMzFlYmI5NmMwMjc5MjMifQ"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L908-L933",
+          "version": "repo-lines-v1:sha256:273eb37eda803b488b2aa5849b6e9e4d47cd5213c98d2657fbab3af50f17be76:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmYmU4MDI2NWQ5ZjIzOGM4MzI5MjllYjE5NDE4NmIxNTg5NWRiMDM5YTc4ODcwODM2YmYwNTM1MmY3YjNiMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNzczY2M0ZjM3ODk2M2NiMmEyMTdiN2ViNjgxMDE2ODM2ZDNiNTNmODExYjYxOTBlOTRiMDdjNGQyMmNlNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyM2QwMzZjZDFiMDZhMDM0NDMxMGJkODMxZmJkZTkyOWE4Y2UwMjQyMDQ1ZTEwMDg0NWE0OTY4Y2Q2OTljOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1MzY2ZjFkMjVlYmMzMWY2ZTEzYTY1N2M0ODBiZTdlNDdlY2ZjMmVlYjRkYmNlOGZhMjc1NzVhYWM5OTBmNDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de9916f201414d919b51ea38b1186a54",
+      "statement": "join_stream is the shared streaming driver for both the daemon and the file harness: it batches the probe set (JoinOpts::batch_q, default 2^22), checks JoinOpts::cancel between batches, refines each sub-batch, compacts hits on device, and invokes cb(pairs, areas, codes, n) per finished sub-batch so results stream before the whole join finishes; an on_device/device_only hook lets consumers (e.g. cluster union-find) take batches without a host copy.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/gpujoind.cu#L262-L286",
+          "version": "repo-lines-v1:sha256:b4bc4ad574a2a76017bfe54820c2eeef30180dde582154376905f90a6d9ac9ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNWNiZDQwMTU2NmI5YmJmZmIwZWJkMTJkZjYzY2Y0ZTY2ZTdjYjQ0MWM1OTliYjJmYjliMTY1ZTJhZjExZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxMjM5YzI4ZjJmYjA1MzQwMDM0MGJkZjBmMzRhYjc4NDkxYzkwMmFmNmMyYjQ3MGNlMjgzYzU4ZGY2MDk1MTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4YmI5MDUxNzM1ODYyMTE0MjZhNWY5YmI3YTUyMjFmNjcwNDE1YzQ5MmMzYjcyMTUxNjBlNDNjMTk5ZGZiNDQifQ"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L798-L817",
+          "version": "repo-lines-v1:sha256:5ba9feaeb2bfccb19bebd13a3a03c34bafc9b3e68810b60ba93b8327b5c4c3ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZjA0OWUzNTI0NDFkNjg4ZmE3NTczZTk5NjJhY2U5NGMyZTVlZjQzMGZhNWY1YjVmZGIyZTFjNWY5YWU5NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZWM2MTYwNDNkZmMwOGRhZjNhN2ZmMGYwMTljMmYwNjE4OGJjNGYwZGU1YjQyMTQ2MjgyNmIxZTVkMWNiNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyOWU4YTNlZjFjMjVhNmU1MjM2M2I2ODFkZGFmYjQ3YTQxOTE1ZWZlMmRkMjI2MGIxNGRhNTI4NTc1MjY1N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlYzI0YmU1YWZiYzNkY2ZiNzg5YjAyODNjMjc2N2I4NmQ5MDU3ZTZjZWEzN2VjMDY1ZGE1ZDkzMGY5NWE2NDAifQ"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L895-L1060",
+          "version": "repo-lines-v1:sha256:d5ad6c9a855792701183b57f61cd73e4decb02d8138ccbe3e50d7087b8237d26:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3ZjE2YmQ1NGQ4OWQ5YTMwODE4MjZhZjc3YTdiOTQ3MjZlOTc5MTg5MzJmOWRjZGFkMWYzZjFiM2JjZTFhNGQwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxY2QwYzlkODM2MWQwNDNhMzYxYjgwMzc3NjVlMWQ1ZDAzYTMzYjFkNWRhYTA1MDY2MTU4N2I1M2UyYzRmNjUzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiYjUzZjVjMjYwYTE5MzhhNTUxNzM5NTAzZTA0NjhjM2ZkMWZiMTc5NmQzMzQ3YWQxZTZhMTI1ZWRlNzU2MzQ0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhNTI5MTVjZTY3M2JlNDQ3MWMxY2JlNTk5Njk2NzQwMGRjZTk5OTVmNWYxNzkyZWQ1MDMxZWJiOTZjMDI3OTIzIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_05d347fab6f845c2a79e7874198c9e60",
+      "statement": "When either side is subdivided, join_stream extends batch and sub-batch boundaries so all pieces of one parent geometry stay within a single sub-batch (h_parent alignment), and a probe geometry with >= 2^32 candidates is a hard error because the pair-count scratch is 32-bit.",
+      "evidence": [
+        {
+          "resource": "repo://engine/engine.cuh#L908-L928",
+          "version": "repo-lines-v1:sha256:58fdef8f4f1e47084721c0faf896b79f2b9425e5dcd88fa2568ea10c37ed0807:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmYmU4MDI2NWQ5ZjIzOGM4MzI5MjllYjE5NDE4NmIxNTg5NWRiMDM5YTc4ODcwODM2YmYwNTM1MmY3YjNiMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNTIxZDRiMzM1ZGE0MzM1Nzc3NDk5NzE2OTVhNDY4YTM4NzNlYmM5MDNkMGVhYzc4MDJjNzIzZGUxMGI0NjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyM2QwMzZjZDFiMDZhMDM0NDMxMGJkODMxZmJkZTkyOWE4Y2UwMjQyMDQ1ZTEwMDg0NWE0OTY4Y2Q2OTljOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0NzZhMzE0ZWQ4ZjQ1YThjYmQzMzE0ZjE5YjhlMjFlZGM0Yzg3MjIyNjExNjg0MmFjZDY2YTY2YjUzNWZiMmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5d2760b540bd4b6d9b6bcc56243341f6",
+      "statement": "k_refine assigns one warp per candidate pair, expressing both polygons in the probe's origin frame via PV/make_pv; it collects local edges inside the padded overlap box into per-warp shared memory (CAP=128 edges), tests lane-parallel closed-segment intersection where touching counts, and falls back to a containment test (probe vertex per ring classified by parity crossings) when no real boundary contact exists.",
+      "evidence": [
+        {
+          "resource": "repo://engine/engine.cuh#L262-L278",
+          "version": "repo-lines-v1:sha256:2dfb29528910eb7b920e236d277e06321027cb374a9befe535b28347ac46c111:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYWE2YmRhOGRjZDA5ZWQ3ZGY1NTNhYjUxOWZhNzkxYzY5ZGZiODM1M2QzMzE4NDZhODgzNGQ1NmE2ODcwMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjOGJiYzVmYTVlNzRhM2YyZjAwOTZkMmYwNTgxNjI2YzJkYjE3MTExZGZlYTM2ZDljZjgyZThhNTk1NTIwYmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1MjkxNWNlNjczYmU0NDcxYzFjYmU1OTk2OTY3NDAwZGNlOTk5NWY1ZjE3OTJlZDUwMzFlYmI5NmMwMjc5MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmZjExZDIwMzA4YWUyZGQ0YWVhZDMyOTc5YTZlMzI1MDFmZDgxNGRhZDViNjNhZjA0OWZkZGJlODk1NGM1MDMifQ"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L304-L330",
+          "version": "repo-lines-v1:sha256:1d5102610e7bc319de9c5bf80bf2d8780a52a85e5d746c49628f0a6ad89e5148:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzY2NiZTU5ODRlODIxYWVmOTAxYjZhMWIzZjdkODJmNzMxN2NhMmMwMDc0NTZjY2YwMWU2ZDc1Njc4N2Y5YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlNDU1Y2Y5MzExOWUwODk2MmI3NWNkZDMxZmRmZjJiYTQ2ZTA2YWM5Yjk1YWZmNTI1MjIwMDRkYjIzYzI1N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkYTA0OTEzMzcyOWRkMzU2NjgyNWUxZWIwMjk3ZTExZjAyMzk3NWQ5NTUwZTZjMDA1NWExODZkMTg5OGQxNzIifQ"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L529-L635",
+          "version": "repo-lines-v1:sha256:c8b7c7eb1853bfadd3c30700d2fd26e6698b011704fda1307d54a199134931fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmYmNmMGEzZWFkYjY0MjZjNWIzMjA0Y2VjOTdiYjQwYzdmMGMyOWVjNmUzY2JiMjdjY2I5MzkzMTgzMGZhZGVjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNDc3ZGM2ZjcyNzBiNTEzYzA1ODAzOWU4MjZhMDgyNWE2MmZlY2EzYzdiYTQ3NGFmM2NkM2I3M2JkYzJlMDFjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjZWM0MTY0NTliNjY2ZTRlZTVkMzU0ZjMxNzdiNzJiM2ZhZWU5OTlmZWY2ZDkyODc0NGZhYzI2MjdjMjg0ZGUwIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0792949320341b9857066752a3fc603",
+      "statement": "Pairs whose edge lists exceed the shared-memory CAP are recorded into g_heavy_idx and re-processed by run_heavy, which sizes global-memory edge lists via CUB scans (k_heavy_count/k_heavy_fill), walks 32-edge tiles per warp with atomicAdd aggregation (k_heavy_tiles), and upgrades flags in k_heavy_final, reusing the same exact predicates as the fast path.",
+      "evidence": [
+        {
+          "resource": "repo://engine/engine.cuh#L617-L626",
+          "version": "repo-lines-v1:sha256:3bab5989e78e20983a652019fe3dc36f0a8f9f4050ece5de87668be5248ef723:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNmE1ZmRkNGY1ZDBkMDNlNmU3YmMyNzUyZTk1YzUzOWVmZmU1ZjQ4YjZlM2MzZTRhOTA2NWNhOTljMWVkMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MGE1MjIzOTUyMjM3NjNlOTUyNjE5YjVkM2UzOTI0OTY4OWNkODg3ZmQ4ODk3YzFkMzc0MjA1Zjk3ZmIwMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1NGJmZGZjMjE3YzQ1NjgxZTIzMjk5MjdiM2IyYTU3N2NjY2E3MjBlYjgxNzg2MTgwNDdlMDliNzVhYzA3MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyYTMxNjM0YzVhYjNlN2RiNjkyYmY3ZjgxODRmOGUwMGMyYjdmODM0Mjc3ODZkZmQ2MjMwYWYzZmM3ZWY5MTgifQ"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L760-L790",
+          "version": "repo-lines-v1:sha256:ea697815f1f886c5c5ba070b710cf6dcc622d4f9eb9c427186131a3b9a2271ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NDUxNjJjZGEyMjNjNDUwZmNhZjk2YmI5ODliNTk4NjhkNjBkOTkxYzJlYzZhMTljMDMwM2ZhYzg2OWVhZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0OGQ5NjM0YzM4ZmVmMDEyOGVlNDg5OWUzNzIyODBlNDEzNGFjN2QzNGU3YjNkNWEzODkyNzhjZmYxNWFkMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1Mzg2Y2RlM2JiMjc5Zjc0NGNjN2I0YTE4ZDcyMWJjNzc1MmIwYjNiOTc5NTg3OTVkYzRlN2U4OWMzMjY4OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwMzQ4NWRlNzRhMTJhMTMzNDdmZGM5MDBlZTQ2ZDM3MDQwMWQ5YmRiNzhjMjkzOWEzZmMyY2ZiZGFmMTZiZWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e5c7540eb4d415caf75c033d8bdebb0",
+      "statement": "Refinement writes a per-pair flag: 1 = real boundary contact (decides ST_Intersects of the parents), 2 = piece overlap contributing area/relate evidence only, 0 = miss; parent-level aggregation folds kept pairs with radix-sorted (parent_a<<32)|parent_b keys and ReduceByKey (summed areas, Sum4 boundary lengths, BitOr evidence bits, MinU8 flags) and keeps only parents whose folded flag is 1.",
+      "evidence": [
+        {
+          "resource": "repo://engine/engine.cuh#L626-L635",
+          "version": "repo-lines-v1:sha256:74d9d97d2f93ee98123735c74a80d2d6d5ba6c2c74a6e7dcacc6fb0655c8b666:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MGE1MjIzOTUyMjM3NjNlOTUyNjE5YjVkM2UzOTI0OTY4OWNkODg3ZmQ4ODk3YzFkMzc0MjA1Zjk3ZmIwMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5YmRhMGVkMmY3Y2Y2NjNjZTA1NjRmYTAxOWNjYTZkNDY5OTFhMWE0NzhjYzNiOWQxOGMzOGI2YjFiNTE1NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlYzQxNjQ1OWI2NjZlNGVlNWQzNTRmMzE3N2I3MmIzZmFlZTk5OWZlZjZkOTI4NzQ0ZmFjMjYyN2MyODRkZTAifQ"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L963-L1035",
+          "version": "repo-lines-v1:sha256:e8da54bd7afc667f2a93409326029274843b21766ace5b440d9a61353a76d293:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2MWQ0MjVkYWJmMzc5ZGVlZTFiZDRlNDc5NzQyODZkNTRiZTllODdmNzU5NTQ0NGVhNmZhNGZlOGI2ZjVhZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlZTlmMTZiMGQzODZhOTEwMThkODMwZGRkMjljN2Y5OGNiNjdmYTJiNzA4M2RlMWYyMWU1MzVhMjdhZGZjY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmZjZlYTI2OGIxZTVhNzk1MGRkNmNhYTk2OGRlNGVlZDRkY2E0NjY1MTU1YzM4N2UyNmIyMDQwNTFhODg0ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1Zjg5ZThmNTYyN2M3NzYwZjQ0NGMyYjNhNzUyZGJhOTE0MWM4ZDBkYTc5OWM5YTE0Zjk0MWQ1NTY2ZTY4OWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed2a8c86f938416a95acb79ad9aa4749",
+      "statement": "Exactness rests on three invariants: origin-relative FP64 storage makes vertices shared by neighbouring polygons bit-identical in every pair frame (Sterbenz-exact reconstruction in PV::v), so the compensated orient() predicate returns exactly 0 for shared/collinear inputs; synthetic-edge masking (synb bits) prevents subdivision cut edges from counting as real boundary contact, with cut endpoints allowed tol_abs (~1 ulp) slack in coincidence tests; and area signs rely on shells being CCW and holes CW, normalized at load by the daemon loader (compensated ring_area2) and dump_gset.py.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/loader.h#L55-L110",
+          "version": "repo-lines-v1:sha256:13b502f5e4e8dec5681b10c7e198da281fbdc58acb773e07df03e799cf1ce3a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkZDI5MmY0N2ZjMGEwMmU0OTdjY2Y0YzM3NGZmMzIwZjIzY2M1YWRmNjJkNDU4MjcxOTc5YjJhOTI3YTIzNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhNGYxOThkZWQzMTA4YjZjMTdmZWYyODk4OTQ1MmUxZjViNzIxMjI0N2FjOGE2NDczYjQ2MjRlNzU1ZGFlZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliYzQ0ZWYxNTZiZDFkNDE5ZmExZDQ5ZTJiYWIwOGMyMmFjZjMyNDc0M2EyYzI1MWNhYjU5NDMwY2JiYzcwY2UifQ"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L12-L31",
+          "version": "repo-lines-v1:sha256:5badf55fcec07ae0fb4dc029f3d4d4d9800945cf910c17d41bd6f0235981ce18:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzYTQzYzg2ZGZlNDQwZWY5NGM3ZTk0MTBkMDMzMTIzOGYyNjQ3MzA4ZTkyY2M1ZWE4Nzk5ZDdjODkwOWNkMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxZGI0NjM3Mjk2NGRlNGFjMGQyMGQ0NzFmZDc1MWY0Nzc2MzMyNzk4M2RkMmQ0MjdlMjRkN2NkOGRkMzQ4NzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNmYxMDhkZTE1ZmFmYWZjZTQyZTYyNTU5NTczNzM0MGNiNjE3NmIzYTkzMWE1NzE1ZDFiZWFkY2QyZjk0ZTQifQ"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L279-L292",
+          "version": "repo-lines-v1:sha256:55c79991a14e4ff91bf53502df2dfb2cf2464a84cf035f2b2650c04d8b365237:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhOGJhYjU0NmFhOWFjMjJiNjZkYTk3NmZmYmEwZWUyNzNmODQ3OTJjYzM3ZWJiYjVjOGUwMjlmMmY1MTgxMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4MTcxYTUxMzZmN2M0YjZlODIxMWExZmU3YjZlOWNhNTc4ZTNkMDAyYWY4NDM3MDY0M2MzN2ZkNjViZGNmNmIifQ"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L517-L521",
+          "version": "repo-lines-v1:sha256:ec2cfccd75413c99daa0146dd55364a890e490d168fbe9fba868a74e8aaeca46:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzMxNzAyYTZjY2Q3NjYxODg3Zjc0OGFhOWVlNGI5MDJiNjM4YjFiYTlhZGQ5YWU2YTk1NGY3ZWIzNmZlMzFjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRhMjdjMmUxZWJkYmNiN2U4ZjkyNWU4M2JmNzMyYzAwZjYyZThhOWRiODU0NzkxOTU3YzgzNjAzMGYzODU0YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDY0MDIzZWE3NWU3YjgyMDBmZmI4MjMzNDJlNTRkNzBiY2ZiYmIyNDVhNTI3YmI4YmY0MGY5MTk2MDk4ODA4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTEyY2U2M2MzZGUzNTgxNjdiOGFjY2QxNTIzNjMzNmRiOTFhZjJhZWUxNTNmODgxNjMzYzE0MWEzNjdhNTU5NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ddda19554e034f9aaf634b43b16d777b",
+      "statement": "With RefineParams::want_relate, refinement accumulates per-pair boundary-length evidence (each polygon's real boundary strictly inside vs on the other, as double4) plus REL_TOUCH/REL_COIN_SAME/REL_COIN_OPP bits; parent aggregation sums lengths and ORs bits, and de9im_code maps the evidence to the 9-cell DE-9IM matrix with boundary-outside computed as blen total minus inside minus on (correct under subdivision); de9im_transpose yields relate(b,a) and de9im_match implements T/F/*/0/1/2 pattern filtering.",
+      "evidence": [
+        {
+          "resource": "repo://engine/engine.cuh#L1037-L1042",
+          "version": "repo-lines-v1:sha256:ec9d76c1f7152d48aabcdb5fec66123b1d0c2bf0d4a8c9e9a282e2859d424ba3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWQ3NjAwZDc4NWIwNTlkNDQwNDc1MTllZWRiMjI2MDUzYjE5MGQ1YzM4MDYyNmM2YzM2Y2MzZDE3YjUzZDQ1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Q0NGIxMjExNDA4YzJkNDY5NjMzMGM5YmNhYTYzYzk2ZjVkMmNjNjMzMDBlODU0ZmYwMWI4YWM4YThlNTRlNCJ9"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L334-L340",
+          "version": "repo-lines-v1:sha256:5be413e3ed6e717e8f903f7df831cec6c133b5d890c2b17ae247a81bade1d8e3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBjYjE2MjBhOWEyOTIzMGRhMTQ5YTUwMWU0Y2E1OGFlNDMyNDg5Y2M5NjVmYzJhMjBiMWMwMjYzYzJiNDhkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWUzYTc1YWVmMjE4YjBkYzVhODg2YTAxOTNjMTAzMGU5OGFjN2ViNTQyYWEzZjE0ODc0MThjMzg4NTI1MzA5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2RhMDQ5MTMzNzI5ZGQzNTY2ODI1ZTFlYjAyOTdlMTFmMDIzOTc1ZDk1NTBlNmMwMDU1YTE4NmQxODk4ZDE3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzNkZjc4Njk3MjFjNjUxODJlYTMwODZlNDg2ZGY1NDZkN2QzMjY2ZTJiNTdjZjJjZTEwZmIxMDBjOWY3YWU5MyJ9"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L844-L885",
+          "version": "repo-lines-v1:sha256:a1a76f394953207ca27fa334459c8bc2667017de97fd86e0c2b50b5168825602:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4OTYyNGZiMDYxMjhhZGI3MDMzNDlhNWMzNTZkYWU5OWY2ZmUxMjE4ZGEwMDA4Yjg0ZTU4MzhiNTIwM2ZmOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3ZTVmOWJjMzI2MTBjNWQxYjcyZmNlZmZhOTg2NjY1YWYxYjQ3MzczZTQzY2Q3ZmMwZjQ1YTExMjg3ODQzOTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkYzdkMDMwZDY0ZmIxZmVkYmExMDk5N2U3NDNiYWYwNjA4NWE2ZmZjNjQ0MGJmNjYyYzNhMjIwODdjNGRlZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e47120b0feb6486399adf68d68212828",
+      "statement": "cluster_intersecting implements ST_ClusterIntersecting by running join_stream as an upper-triangle, area-free, device_only self-join whose on_device callback feeds each batch of intersecting pairs into a lock-free union-find (uf_find with L2-coherent __ldcg loads and path halving; atomicCAS union hooking the larger root under the smaller, so the root is the smallest index in its component), with roots read into a separate array to avoid racing path-halving stores.",
+      "evidence": [
+        {
+          "resource": "repo://engine/engine.cuh#L1180-L1234",
+          "version": "repo-lines-v1:sha256:f8b42666c67c01cc99c3c2cb8207d7fc5e5792a21252b9f52af075ea4ed369dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZjA0OWUzNTI0NDFkNjg4ZmE3NTczZTk5NjJhY2U5NGMyZTVlZjQzMGZhNWY1YjVmZGIyZTFjNWY5YWU5NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjNWQ0MDUzMjNhMTJhNGZlYjY2MmM1ZGE3NjdlNjM3ODRlNzhlNGIwZDFjMjk5Mjk2MTgxMWNkZWMwMTlkZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_19368e173a144ffab0f8a32d5644166a",
+      "statement": "dedup.h removes bit-identical geometries (stacked parcels) before GPU work: an FNV hash over ring/vertex counts and raw coordinate bytes groups candidates and every same-hash pair is verified with an exact memcmp (geom_equal) so collisions only split groups; the GPU joins distinct geometries and a hit (ua, ub) expands to members(ua) x members(ub) original rows via the moff/midx maps, with both the daemon (Layer::members) and harness (Side::members) performing the expansion plus self-join mirroring on the host.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/gpujoind.cu#L120-L128",
+          "version": "repo-lines-v1:sha256:ab77c53fe5d88bbfa60073afd7850c66afa83ac60e0382c1f9233aa308488864:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTIzZDZlZWNiZWRiMzA3YzNjMmFjNjIzOTg3NjhkYWVhYWM1MWJkZDI4ZTg1MDhmYTU5MGY1OTYwYjE1NDZhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJhMzRkNWE5ZGE5Zjc3ZGY2MDk1ZWFkNjlmMDVkMjc3OTRiMDJjMzBkNWFjYzc1NzA5NjI1Mjg2NjI0MzUwYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDMzNWQ3ODQ1MzM0MzdiMzk4MWMxMzkxNDY5YWMxNDNiZmM1MTgzMTI0MjVjZTEwZjRmZDIwMWI5YTg1ZmZjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDJiZWRkNDA4Yjc1YjBiYTAxMmRkODM3ZGM1NWY1NWYxZjc1ZTYyMDYzMzU0YTgzZDYwMjNjODdhZTNhZWIxYyJ9"
+        },
+        {
+          "resource": "repo://daemon/gpujoind.cu#L268-L284",
+          "version": "repo-lines-v1:sha256:2edcd6108fa30222269bcf041e1f1f5953e64d6e7924f8872a4634d21cdb2cd9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4MGJmMTI1NDAzNTRhNjIzYzkzOTIzN2VhYmE3MzI4ODg5YzhlY2M5NjZhM2E1ZDdkOTUwZWIxNzMyZDlmNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwODk0NmQxNTZkZTVmNWIwMTlkODNhYTEyYTY0ZTRlZWY4YzFmZGNiYTE3ZGE5NDBlZDQwMWQwNzFjOGUwYzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlZDZiMDE4MzA1YmY1YWQ3Y2Y4YWRlNWE5OTI2NzM5Zjc4ZDExMzljZmU5NTgxZGUyYzIwYTZlOTMwODBkYmEifQ"
+        },
+        {
+          "resource": "repo://engine/dedup.h#L1-L51",
+          "version": "repo-lines-v1:sha256:5b582f31e1b20c88d406ae1a70977ad2ba8fa346173c76ba30868f63d91f8b65:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzYWRmMTA2ZDk1Yjg5MzRmNjkwOTQzZjI5MjEzMDhiOTBiZTViNzY2YzRjOGJhMjUwYzc5MmRlNTY0MDAyMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0ZmJjYmRhMGI4YTlmYWI3MDEyMjVlN2RjZWQ5ZmExNDc2YWQ5NzY0Y2M4MmE2NjdmNjUxNDY4N2YzMTE2Y2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1YzBiZWY1NzJlMjA3OTllZjBmN2MwNjA5MGIyMTY4Mjc5YTVkZTUyODNkZTVjMDgwNGE4M2Q3NmUzYTU2YzEifQ"
+        },
+        {
+          "resource": "repo://engine/harness.cu#L14-L33",
+          "version": "repo-lines-v1:sha256:dea0443aef4d3bc7e7b14145e688da2443ef1e70ba612c3bffa845ef9f6625a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0YzI1NjkwMWZlMGI5ZDJiOTYyOTkyYzY3MTg1NDgwZTVlZTEwODlhOWNlMzU5NWFiOGZlYjNjNjA2MjNmZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxOTc3YWRhYzhkZWQwN2EwMGE4NGI1ODQzZGUyOTFmNzJkZWU0NDhkMDUwODQxMDJlYWFmNjYzNjJjMzQ0MzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjMDc5ZDJhMWRlYzVlZTRlMjk1NTQ5NDdjOGFhZmYxNjAwOTI0MDE0YjlkNTI1NDY5YWUwNTc1ZDA5MmEwYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1MjNlYWE3YTlmYjI2MGQyMjgxY2EyNTBjYTlmYTIwOTU4NWEzODEwYTQwNzUwNDk0OTM0NzJlZDJmZjRmMjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cfdad39a8109449fad4c6ac5c9bd109a",
+      "statement": "join_points_stream reuses the same LBVH traversal with PSetD point boxes on the probe side; k_pip_pairs decides point-in-polygon by ray casting and additionally reports hits on real boundaries (flag 2), piece results fold to parents with MaxU8 so boundary wins over interior, and hits map to the constant DE-9IM codes 0FFFFF212 (interior) or F0FFFF212 (boundary).",
+      "evidence": [
+        {
+          "resource": "repo://engine/engine.cuh#L1062-L1180",
+          "version": "repo-lines-v1:sha256:dda4ee633614c04e4ef1ceeaf9bf9f7781a3da57265063649d96509b41e6ffa8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2MWYwNDllMzUyNDQxZDY4OGZhNzU3M2U5OTYyYWNlOTRjMmU1ZWY0MzBmYTVmNWI1ZmRiMmUxYzVmOWFlOTYxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIyOGJjYzQ3OTQzZTE3ZDAwNzBhNWVhNjg1YmEzNTFjOGVjYmNmZDQzNTljY2E1ZDA2YjAyNjZjOWFhNWZjN2E3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhZjhkYjJkMWJlZmE3YTY5NWZmMzQzNWU4ZjdjMmU5ZDA3NmMzODI1ZTA4ODI4ZTM2OWY3ZGRlOWE4YjJmMDA3In0"
+        },
+        {
+          "resource": "repo://engine/engine.cuh#L1110-L1111",
+          "version": "repo-lines-v1:sha256:705720690d85bbcdf1bd96f5e8dfe0c2e4b39fb66bdba490fca776c168c4e0f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDZjNDljMTk3ZmMyNTQ1MjI0OGVjNzUwN2VhNmQ1OGIxNTUxMzBkNTcyNGY4ZjUxNTBlOTllZWY0MmRkZGMxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNlMzI3NDAzYjdiN2RhMGRmODllOWE4YWQ1NmIwMzQ2NTQwYzRkYTI1ZGU3ODlkOGQ5MDEzMmM4YzA4OTVlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGE1ZDY2YjZmYTA0ODdmOTI3ZmU4MzU4NWZmNWEyZTRiYjcxNjg4ZWEzYmIzYmNiNDNkOTZjMDYyNjllZWZjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTBjMGY1MDUyNzc0YmZjNTc2YjliNDAwZGVkYmI1ZGU2YzUzNmZmNzhmOGRhNThhM2IwNmY5OTc4ZjllNmZiMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc6f625114d84ff29245c2bf65368c23",
+      "statement": "engine/harness.cu is the file-based driver exercising the same code paths as the daemon: its Side::prepare runs the canonical order dedup -> subdivide -> upload_set, then build_bvh, then calls join_stream/join_points_stream/cluster_intersecting/buffer joins per flags (--area, --relate, --dedup, --cluster, --subdiv, --dwithin, --erode), expands results through Side::members with self-join mirroring, and reads tunables from BATCH_Q/MAX_PAIRS/NO_AGG/NO_UPPER/HEAVY_PROF environment variables.",
+      "evidence": [
+        {
+          "resource": "repo://engine/harness.cu#L14-L95",
+          "version": "repo-lines-v1:sha256:4690d194efe90586d2c2810ecc675cb25e004d3f414253998a60047fe830d1c1:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0YzI1NjkwMWZlMGI5ZDJiOTYyOTkyYzY3MTg1NDgwZTVlZTEwODlhOWNlMzU5NWFiOGZlYjNjNjA2MjNmZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMDVlODRkOTAwODExYjczNTI2MjQzNmJlYzViYjQxMGM5Mzg0ZmEzMmE0NTFhNmI1OGQwZjIzMTE4OGQ0OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjMDc5ZDJhMWRlYzVlZTRlMjk1NTQ5NDdjOGFhZmYxNjAwOTI0MDE0YjlkNTI1NDY5YWUwNTc1ZDA5MmEwYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkMWFjYTRmNTE5ZTJmMWMxMjk2YTY0YzMzODNmYWMzZWUzNGU4OTQ5NDhlMWFhYjYyZTNmMDg0MTk4ZjA0ZGIifQ"
+        },
+        {
+          "resource": "repo://engine/harness.cu#L200-L256",
+          "version": "repo-lines-v1:sha256:d0be73d10bcdf149638699e624a670cda36427d0dea92ff69b2dee97c1de7fc9:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4YjVmYWZjZWY4MWI3ZjljMmQ4YjM4ODVhZGU3NDBjY2UzMTdkMTBlYjJlNjZjYTQxNTI0NjQyYWZjMzU1YjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4YjZjZDQ3ZGVmZGJkYjYxZjlhMzA3NDIyN2M3NGJiYTA5MmFiMGY5NGFmMzIxNDdiNTAxOGNkMDNhZTQ1MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T13:53:57.766Z"
+  }
+}

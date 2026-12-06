@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c91c8dab9b41eaa0605efd84f716d301d2e4f0f88ac3b367e33ee4c79baa37bb",
+  "claims": [
+    {
+      "id": "claim_0312d6ded0e446b8a450cc1878c24b97",
+      "statement": "The gpu_spatial extension is built as a standard PGXS module (make -C ext with PG_CONFIG); ext/Makefile compiles gpu_spatial.o with -I$(srcdir)/../daemon so the extension and daemon share daemon/protocol.h as the single definition of opcodes and framing.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L100-L105",
+          "version": "repo-lines-v1:sha256:44f523a2aeb95cfa62cf37cb8df0964da7705ab53afd5411ac842f507e5abfa2:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGM0M2ZiODlkZDcxMzkxNzA2YmI2NTUzMzcxMzlhZTY2YWMxMGZhY2M0MjYyYmNkMjQ4YzIyOWNmMGUyNWQwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTFkZjU1MDk3MjI0NWVlNjhhOWNjYzA1MjViOTYyN2YyYmZmNGNkYmRjMDRkNzI3MjU4Y2UxMjJlOGZjMWZjMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWI1MWFmMDE4YjA5MzE5MTNjNzdkMTJkMTBjMDRjZjU2ODYwYzk5Njc5NmY0OTllNjg0NTcyYjBkYTNhNzc4MSJ9"
+        },
+        {
+          "resource": "repo://ext/Makefile#L1-L8",
+          "version": "repo-lines-v1:sha256:9240d4c2b46f945f0b0dbb9757e6011b870171ae1cb65c89e531a034a5db2bad:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRkZjU4MzUzZmI0NGZiYjVjMWJjY2EyZWQ0YTQwMmRkMmVhY2M4ZTA3YmI3NzdjYTg4MzY4MjBmNmZkYWI1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY0OTRhOTYyZDgyNzVmM2MwYzZkNGFmNGMxNGU2NGUyNmY2ZjRkN2Q4MWJkZjg2NWU2NDBkMDlmZjZjMmJmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_da9d88ebd5524ca18946e20634e79c70",
+      "statement": "gpu_spatial.control declares the extension relocatable with default_version 0.1 and superuser = true (installation requires a superuser); the SQL file revokes gpu_load, gpu_load_query, and gpu_unload from PUBLIC while leaving the query functions open to all roles.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial--0.1.sql#L74-L77",
+          "version": "repo-lines-v1:sha256:f7bb06fa18c4ade2a707ffd4cf339e75478f8164209d4844ca936a4f60ece1a9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA3NTRlY2FjMjRmNTk4ZTVkYjcwYTcwMmEzNDQ5Yjg2NmNkOWFhMmI5OGFmMzhiZjI5M2FlNmUwOGRhNDZjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjEyYzhiZDJmY2Q2N2YyMmNlY2Q4MWQ5ZDYwYjczMDUyNDdjNDIxYmNiMDY3NDA1Y2FmODBkOWI0ZDYyNjRmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.control#L1-L5",
+          "version": "repo-lines-v1:sha256:2ece47e1016eedd5f5838e9c9ad53bf684d34538065ba977be774df6bb5125a8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE1NGIwOTEzN2QzYzA3NTUyMGYzMzBlYzUzNWUyYzAxNWNiMmM1MmZmZjFiMWE3YTlkNjA3ZjM5N2ZmMDc1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTI0MjgxMTEwNjI3ZTg4Mjc4NzVlMjUxOGVmMjM2OGExMWIwMjNjY2QwNGIwNzY5OGVjMzAxOGRmZDNiM2Q3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2ac4146e890482283bf99e0bf250098",
+      "statement": "_PG_init defines two PGC_SUSET GUCs: gpu_spatial.daemon (default unix:/var/run/gpu_spatial/gpujoind.sock; unix:/path or tcp:host:port) and gpu_spatial.token (empty default, additionally GUC_SUPERUSER_ONLY | GUC_NO_SHOW_ALL so it is hidden from SHOW ALL), and marks the gpu_spatial prefix reserved.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial.c#L37-L51",
+          "version": "repo-lines-v1:sha256:056657b423164c452522eeaa1418447b1599bca6799ddcd7802bf4ee5be128f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxZjllYjI1Zjc5MTgwYzVmNWM0NTBhNmNhZWEyMWNjNWIwNDFlNTVkOTBmMjFmYjc2ZmUxNTM0ZmIyODFiNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2OTRkNDIzNmYwZjllMjUwMTUyOTZlMjMzZTY2NGIwNDhmZTI2ZGUxYjNlYTg1YTViZjU2ZjFhZWNkMjQ4M2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a1450afa3aa4aeb9424b2c7d6b0b4b6",
+      "statement": "gsp_connect parses gpu_spatial.daemon: unix: connects an AF_UNIX socket to the path, tcp: splits at the last colon into host/port and resolves via getaddrinfo; any connect/send/poll/read failure or premature close is mapped to ereport(ERROR) (ERRCODE_CONNECTION_FAILURE for connection failures), so a dead daemon surfaces as an ordinary SQL error.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial.c#L126-L170",
+          "version": "repo-lines-v1:sha256:4617c3435c7e2f239658f652e874d6a0283cccad6601f32454c19057ad52c0af:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZDY1ZjAzODY3NWQ5NmEzNWZhNjYwY2JjMGIxYWIzYmU0NjVmODk4ZjZjYjlmYmI3YmI5MGNhODliNWMzMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZWZjNDk0MThkMjZkY2YxMjliMjJhNmFhMjExMDhjZWVjMzc2NzdhMzJkMDhlOWQ1ZmVlMzVkZGE2NmJiOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2NGI4MTBhMjI5ZGM4MjRjOWRiMmU3NGYzZGJmYmM2Mjc0OTUzNTBmODRmMWIzMDExNTI1YWE0YTFmMTcxYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyNzg1NmNiZTM1ZjBlN2IwMDdlNjEzZTAyNmRiMDE1MzVkYTJmNDc3YWYwNjU5OTE4ZmU5OGRiOTgzZjQxY2EifQ"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L63-L124",
+          "version": "repo-lines-v1:sha256:afbfbc0efb39817598a399a35dc8e5e841281d63fb030640792ab393835c3344:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExNzRlMTE2NDU3YzA1NjVhZDk3NTJkMjI5ZTEwMmM0NjU0Y2VkZjg4ZGQ3YzBmYTU5OWQ0ZmZlMmZkZjk4OGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhYTE2MDRlNWFiODVjYzljMjZjNGQ1NzU5MmE3MGNlNjhiMjJmODc4YmNiZmY2ZWY3ZmM4NzVmYmJkYThiMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzNzhkNmI5MWMxMWQ3NjFhOWRkMGJhZTU2NTA3NWFkOWU0M2ZlYzA2N2E3YjRkYTk3ZTdlMTljMTc1MmRkNDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_43b21ec7b3934a8f81682dd148c3fcca",
+      "statement": "The socket reader gsp_fill uses a 100 ms poll timeout inside a loop that calls CHECK_FOR_INTERRUPTS() on every iteration, so query cancellation unblocks the client promptly even while waiting for daemon data.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial.c#L135-L169",
+          "version": "repo-lines-v1:sha256:5aaf22b38960fa3ae12eaf4aae59e1f7b0389b33a2581109be9af80a1321dd31:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYjA0Y2QzMmM2NzMyMzBlZmZmZGNlM2RlZDRiZTcwZjAxYmM5YWYxNDk0NWVmYjc3NTQ4NjUyYzY3OWU3OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlN2E2YmVjMTdjYjBjZGIwNGQ5MmY0YzRiNGZjNmVlYjU0MWIwNmZiZDQ0OWM0YzZjMzUzYWYwNTQ3ODhjODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2NzAwZTU0NjhjMDAyMmM3YmIxNTIzMmQ3ZDU2ZmY2NzZiNWJhZjRjMzUxYWU0ZjRkOWU3OTgwY2U5YWYzZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxYWRkZTQ3ZGU4NDQzMjQ1NzdiM2Y0OTYwNjZhNDY4NGM2YzQ0OWMzODQ5MWFiMTU3ODgzNjg2NjExM2NkMjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_df21fc3f177e40f9a4d46eca347f4d20",
+      "statement": "gsp_send_request builds every request as a 12-byte header (GSP_MAGIC 0x52505347 'GSPR', opcode, nargs+1), then the auth token from gpu_spatial.token as a length-prefixed string, then each argument as a u32-length-prefixed UTF-8 string; all arguments are strings with booleans as '1'/'0' and distances formatted %.17g after a finite check.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/protocol.h#L26-L27",
+          "version": "repo-lines-v1:sha256:d8b08c590146fa68254ef98d8f873557f0f29c5ff7b24eddf8fa2c5229a67d22:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFkNTVlMjVjMTBiYjZkODg3YmNkMmMyNDAzNzNiMTkyMjgxZGUyZmRlZjBkYTQ3MzY3YjM3YTI3ZDNiNjk4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRiZWQxNzMyODJjYjc1MWFhNTQ0ZWJkNTU1YjA0YmE2MDc2NmFmYzhkODQ3MDA0YzQ0NDUxMzM0ZDRiOWJjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzIyOTRjYjM2NDJhMzUwMWRjZTU2YThhN2RmNjJkNjVlYzMxZDQ0MGIxZDEyNDBjMGIwYjMyYjQ1OGVkMGUxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWQ5OWZlMjk0Mjk5NDRmODkyODQ1YjNiNGMwNGY1MjRlZTZiZDYwODZjZmQyNjBjMTQwYWFjNTZhZjhkNWI1ZiJ9"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L216-L240",
+          "version": "repo-lines-v1:sha256:957b97b9575c0a9f7043206acca33c2590cbe98f5f8ca643197eb1b03145c868:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNGI0MWQ4YTVhZDA0ZmE3Y2QxN2VmMzUxNjU1MWY0ZGNiYjViYmVhMWFmNjcwZmU0NTliYjI3OWZhYjkxNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhMWMyMTA4MmQwZGZlYmM1MjU3MmQ3ZDM3M2EzODllYWEwNzliMmM5YTdkODg5M2Y1OWIwNTBiOGZhMDg0NGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyNTU2ZjdjOGVmYzY5NDk2NWUzZTBiMTBhYmI0YzVlNjQ5MGUxNzU4MjAzMzE5YjYzODczNGQxMDZlMzVlNDIifQ"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L576-L585",
+          "version": "repo-lines-v1:sha256:05c1d88d89fe71c62bfe68817b2f3a1136ee13290e902ecc2b3991545e494130:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMzA5NTljNGNiYWRmZjhmNzI5MzEyZDZlMDczMGUyOTRiMjBlMTY3YWI3YjZmNmEwNDlhZDE5NWUwMmNmZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyNmJmZDYwZjllZWNhYTA3NTllM2IwOWRjYmEyOGUyZmIzNWI3MThhMzJhYmU1ZWNiYjczNjNkNzdlOTQ4YjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_906f4406646b450aa53e9a2bf0d087a3",
+      "statement": "gsp_check_status reads the response status u32 and converts a non-GSP_OK status into ereport(ERROR) carrying the daemon's message string.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial.c#L242-L248",
+          "version": "repo-lines-v1:sha256:d0bd314dc680dd0246ecca201f172d7fe1157418e9d7aa7b9c9ed1e685255e3e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM5ZGY4OGMzMDAwOTJiZTYyYzMxNDU5ODBjN2I3ZmY4YzdkYWYyOTFhOTk2ZjhiMTdkMTRhYjU4NTFhNGRkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjU2YzJiM2FlNWIzOTMyNDdmODE4ZWQwNDU5NDVkNWQ2MTQ4NzhiNzA3ZTA3NmJlYjc2Y2E2N2UwNGFkYjIwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTM4Y2Q1MmNkYzg1NWIwYmVmNDE0MDQyYmY5Mjk3YTNmMjYxNmVmNWNhYTQ4MDE1YmQwNDc5ODdhNzViZmNlNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_60a718d783274952886d08329e299cca",
+      "statement": "Simple request/response operations (gpu_load, gpu_load_query, gpu_unload, gpu_status, gpu_layers_json) go through gsp_json_call, which sends the request, checks status, reads one JSON string, converts it with jsonb_in, and closes the socket in a PG_FINALLY block so it is released even on error.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial--0.1.sql#L5-L16",
+          "version": "repo-lines-v1:sha256:5845f5d807a1366e472e00c118a54d0b63134350e8b1bcdd4b10b7f31428c0d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMzlhMjc2MGE5ZWFkNzgwOWRmYzAyYThlMWMyZjk5NTBkNTU3NWY3YmQ2OWE5MGFlNjhkZmZjYzE1OGRlZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3YTc2YTFkMzg3OWFjZWQxMWEyMmQ3OTIyMzNjMjlmZTk1MzRhNjgzYzBlNTM4OTJlZGY3N2U1MGFkMDQ1ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkNTBhMjNiMWY2NTI0Y2Q2MTBlYzNjMmEzZWRmNjI3M2EwMDUyNmJiNmM2NTkyYmU5ZmQ0N2E5ZTFiMzE1ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyNzllY2MwNTY3NzYwYTUxNDg1ZmNkYzJkZTI4MTg2YWNmMDkyODU2NjAxMWYyZDM1Yjk5ZmJkMDM3OGRlZTMifQ"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L260-L279",
+          "version": "repo-lines-v1:sha256:94b239dec58933553abfce54eb58e4bf879ad839b9faa835e4d7d8811fe6c5be:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZDE2NzI1ZDEwNmY2YzgwODMxM2NhNjc2Yzk2MTZmMzJhN2U0N2NjMzFmNTkzMTdjNGI2NjgwNTRmY2FiYmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkNmYyOWE0MzEyMWNkNDRkZGE1NDNjMzY3ZGEyNDhmZGIxOGQwOTU2MjExNGQ2MDczOTNkMjE4YzdhOGVmM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2MjhhZDBkYTVlOWFlZjIwMWZiMGUxOWE5OGEwM2MwZGU3MDg4NmNhNTgxN2Q3NWRmN2E5YmNlZGViMTlkY2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_351edc0707184c2caaf74ba8635f56de",
+      "statement": "Row-producing functions run through srf_call: InitMaterializedSRF, one fresh connection, then stream_rows reads frames whose u32 count is 0 (end), GSP_FRAME_ERR 0xFFFFFFFF (mid-stream error via ereport), or a row count decoded by per-op callbacks (join_row, relate_row, cluster_row, pair_row) that push tuples with tuplestore_putvalues; a NaN join area becomes SQL NULL and the connection is closed in PG_FINALLY so cancellation makes the daemon stop its GPU job.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial.c#L380-L405",
+          "version": "repo-lines-v1:sha256:169b2a7fc1698a5d7e0fdd6b121f87170e746102eae6f68795c479be889b7841:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwNzEzZDlkMWFkODRlYTVmZjkwNDRlZmRiMDVkMGVkYmRiNzA5M2QyYWY3ZGUwNWEyYjc5NjFlODBjNmQxZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyNDE1OGFiOWU1OWMxNmRkOWUxNzNiZmY0NWYxOTc1MmE2ZTFiMzEwNTZhYmY0N2JhYTEzZmQzZGYzOWY0ZjkifQ"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L407-L475",
+          "version": "repo-lines-v1:sha256:36e8cd3f1d13b507b49023792ee0cafc1b1bb6fb01eb2d8f910463d39da5e3c7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0MjkyMzNlMjZhYWFlZjU3YzViNzBkOTViZDg0OTZiZmM0ZWEwYTU1NTI3ODVmMGEwYTZkNmY2OGUyODNmYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkMTIxZTQ3N2MwMThjNWVhMjg0N2ZkODczYTFmZWQxZjBjOGYzNTJmMDYxYzM0NzY1ZDgzN2U0NWIwMDlhN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1Mjk0YTFiMTMwZjBlZjk5YzhhMzYzODEzYWRjZjc1OTdkMDE0ZmFmZWRlY2U3ZTAyYTRiZGNhNjAxZjMwMmIifQ"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L454-L475",
+          "version": "repo-lines-v1:sha256:cf26923e97215f82302fa656a2cecad6245bd10ca90bbd1ec1498d658df07ca2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3YWI4ZmE1MjZlMGI1NTliZjcyZjM0MDUyMjM3MjUzZjlhYjI3MWI2NDlkMDVkMDJiNjEwOGIyY2Y5MTg3M2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1Mjk0YTFiMTMwZjBlZjk5YzhhMzYzODEzYWRjZjc1OTdkMDE0ZmFmZWRlY2U3ZTAyYTRiZGNhNjAxZjMwMmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cebba730d25049ba8664ac827b3ed955",
+      "statement": "Stats-mode calls (gpu_join_stats, gpu_dwithin_stats, gpu_intersects_buffered_stats) send the normal opcodes with an extra 'stats' argument, treat any returned row frame as an error, and cache the trailing JSON statistics document in a string duplicated into TopMemoryContext; gpu_last_stats() returns that cached JSON (NULL if none yet in the backend), so it survives across sessions.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial.c#L288-L295",
+          "version": "repo-lines-v1:sha256:228428ab2b86735cb8237478c7e9b0cc96e745323930638eefdff3e6daaffd7d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2E4OWQzMWY5NWQzZGE3MDQ3YTFhOTM5MGNiYjkxNTM1MGU1ODI5NDFkNzRhZmZlNmI0NzI0YWE1YjBlMDc4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ZlOTM2NTE3ODg5MDY2MjEyOTE2MmU4MjUxNTBkYzI3MTVkNDZmNjFkYWViZDgzYTkwZTEzZjM1MmMyYjgyOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFkYTNmMjM1NjJmMGNhYzQzN2RlYjcxNjRkOGM2MWI2NGQ1MmI3MzFjZmQ2NjU2M2E4ZDJiYmNiNzlmMzgzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTBkYzgwM2IzMTU5OGJlMTgzMzQyYTIyNTFmZTM4NmM3N2Q4ZDg4NDlhM2U5MzgwODc4ZDNjM2UxM2YzNjljZiJ9"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L504-L546",
+          "version": "repo-lines-v1:sha256:5c625c8d974d3b30c45ac74f2f7e19e4e7c25ec0ccfd5394cbf56b4c3b071851:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmZTkzNjUxNzg4OTA2NjIxMjkxNjJlODI1MTUwZGMyNzE1ZDQ2ZjYxZGFlYmQ4M2E5MGUxM2YzNTJjMmI4MjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5YTgxYmQzMzkxMTcwMmUzNGMxMmY1NzM0NmRhMTUwZjZmOTc3MDgxODA5NmVhZDdiYTA5Yjg5NmRiZTM1YTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0NWMzZmNkNmQ2NjA2MjI0MzU4MDhiNDJkODJlZWVhYmRiODA2NzAwNTJkMDc1NjkxNzhiZjc1MDY1Y2NhOWEifQ"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L588-L616",
+          "version": "repo-lines-v1:sha256:e20e5ddb4050394ada8ff17c9455a7feeae92d22d6ff23cfa6a76af78d313308:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4N2RmZDA0OWNhYjY0MmQyZGYxODRjNWU0M2Q1N2JjNDI2N2JlZWZiMmEyOGY4YTUwYmI1YmRkNjI4YWZmOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2MTVmYjQ1YjUwMTllOWIyODM1ZjYwMGNlYTMwYTQxYWEyMjg2ZmQzMDBkNmE3NjgwZjU3MzY0NTBkYmRlMjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f150c92f2071475da88e9861f5c67d40",
+      "statement": "gpu_load resolves the regclass argument to a fully qualified quoted identifier and forwards it to the daemon, which reads the table through its own --conninfo connection (the daemon must point at the same database); gpu_load_query forwards an arbitrary (id, geom) query verbatim as raw SQL.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial--0.1.sql#L10-L12",
+          "version": "repo-lines-v1:sha256:79486e83f0ae328bdcb13816b7120e7de07942e86b9ff20726bae4235ce86605:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVlZDA3ZjQ1ZWQ5MWUxOTMwNmNlNWY5MTFmODJhOTMxMmViMWRiZWVmNjE4OTNjN2MwODNlMzViMzU4M2U3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzlhZDE3ZGU3ZDdkM2VhMWQ0NDkyNjBmNzFiYjU4NjU5ZDBiMzljOGQ5OTJmMTI5NTk2MzUwZjdkMTJkODU0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzI1MDVlYTg2ZDI0MGM0YTA2NDNjODk0YzEwOGFiOGNkNzAxMDAzN2Y0NmFkZWZkNmQ1NzljOWE2ZWI4ZjZiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQ4MTdhNzg4YmMyNzc2ZWRhODZkMWY1ZjA2MTVkZjkxNjM4MWFiNGE4NWZjM2VkMjQyYTkwOTkwM2M4YWMyYiJ9"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L303-L332",
+          "version": "repo-lines-v1:sha256:23bad816f743f3c0fad40c7d71db7296baaabf26952fdf73af7dfd2b2de03705:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2NDQwODFkOThlMzNkMTA4YzhiMGEzMjFhZDFkNjRjNTdjZDM1Yjc5YzA2NzZiMzBmMTAyN2ExMTYxZTc1NzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2ZDE4Y2I3NmM5OTY4ZjRlNmFjYTFiOWViNDI1OTVmM2IwYzJlMmRmZmUzMjg4ZjA5M2FlMTdjYjkxMTFjMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhNDYzNmY2YmI4MTFmN2E4Njc1YjZmODc5YzI2ZDMxYTQ5MjA3YWIxM2MyNDBhMjc1ZTY4NTkxOTkyZjNkZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlNTc2YTQ2ZDkxZmQxYTE2YjVjZThlYzI2NTFlOTM2OTlkNTA2NmZkNGE2MzM1MzlmOThiNDFjYjJjMDRlMzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_331f0c2ff35d47cba704b8d30cced2ba",
+      "statement": "gpu_join returns every intersecting pair with area = ST_Area(ST_Intersection) when with_area; self_pairs = 'distinct' (only when a = b) returns each unordered pair once with a_id ordered before b_id by load order and drops self-joins; gpu_intersects and gpu_intersection_area are SQL wrappers of gpu_join with with_area false and true.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial--0.1.sql#L29-L44",
+          "version": "repo-lines-v1:sha256:9b279c689b32282ab5e54782bc30bd395c375433cd9b0767bb7650385d550575:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzMjJjNzA3ZTkwYTgxY2M5ZjRjOTZjYTc0YmNmYjY5NzVmZTM4NWVjZWJiOTM2NWJjNWJkYmZjNTQ4ZmU4YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjMzM3MDRmMTQzOWUyYmUzZWZiOWYzYjE3NTI3YzE1N2NiMjU0NDI4ZGRjMDFkOWE0YzkwMzc5NjA2MzUwOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNmQ0YjUxOGU2YjQ4NjliODNiNzRlYWMwYTI3MDlkMGMyOWU5OTZkZjE2YWQ3NjA5OWZhODZjNzZhZGY1NDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzYzFjNzFhY2FjY2YyMTIwNTk1MTQ1OGQ0YzRiNmU4Y2JiMjlkODgzZTM3ZjAwYzc2ZmZmYTVlMzI5YTg0ODQifQ"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L477-L490",
+          "version": "repo-lines-v1:sha256:0ebeaf73fa590aaddd3a89be7faf84fb2420635a7e5d275cc1a8842f5ec6c451:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiYWVlMjhlYTgxYTdmZDZlZjUzMWI1MzIwZjJiOWNiMWYwNjA5ZmI2N2FiOGQ2ZjkxMTA4Y2Y5NDYzYjYzZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkNGU0YWJjYTkxMTJlYmViM2U0YjhjODFiNjY5ZTVkMTUyYmNlOWJkOThlZTQ1ZDkwNWYzYTEzY2RiM2Q2OGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1NzdmMWQ5MTdjNDRlYTJkZGE2YTVlNWI3OGUyNTEyODFkNTdiODAyMGZjNzMxNmI5M2Y3NTgyZTAwZDZiNDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff6f31d9480541bb9ea74035a3370a08",
+      "statement": "gpu_relate returns the 9-character DE-9IM matrix of ST_Relate for every intersecting pair; with a pattern argument only pairs matching it are returned, and disjoint pairs (FF*FF****) are never enumerated.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial--0.1.sql#L46-L52",
+          "version": "repo-lines-v1:sha256:d80b6fd23e77ec48a134a4b37f4de52fb841d599eb4c7704b140144408642e21:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODJmZjU1Yjg2YTc5NzVlMGQ2MzdkY2MwNjI1ZTMzYjM3Y2VkODY1ZDU3ZWJmMTY2ZDc2NTdmZTAyMzg0ODk5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjNiNDQ0NWE4ZjNiNWM3YWQ3YTU4Mjk2Njg4NWVkNGQ1ZWU0M2E0NmYxY2IzYzVmMTFlMWUxNzRlZDI0OTY1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzkzMzFhYTE0YTE1OWEwMzUyYzQ1MzM1OWUyMzVlZTUzOWJhOGE4OGZmMzczYjg2NWVhZGMyM2FkOWRkY2Y1OSJ9"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L548-L562",
+          "version": "repo-lines-v1:sha256:02352c7d79229014d6a492ecfabce9ac81805cc43d9b26b8e0cbc2d8af77a59b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2MGE5NWUwY2Q3NjQzODFjOWRiYjZhNzkwMzRhY2FjYjU3ZDg4YWE2OTkxZDlmOTUyYWZhOGIzMDFkOWNkMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4NTQyZWMzZGE0MGM4MGQ2ODc5YzExYjdmMzQzN2M3YzZjYTM5MzVjY2RlMjk4NDdmMTJkOWI5ODM1NzU0NDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b289334f237494792961893808ae49b",
+      "statement": "gpu_dwithin implements ST_DWithin(a::geography, b::geography, distance) in meters between boundaries on the WGS84 ellipsoid with edges straight in lon/lat, and point layers work on either side; distance functions are validated finite and formatted %.17g before being sent.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial--0.1.sql#L54-L59",
+          "version": "repo-lines-v1:sha256:998bf961168c45c069a0a382fd2990590a585a36f86187c22ead735e53c64a21:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTAzZTdlZGZhZjIzNjEzYmI0YWI2NGRkYzY1YmY0NjBmNTMxMDg2NGVmNDU2MWUzMTM0OWUzNjYyYWNiZjVmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODM4N2I4M2FiYjQyY2Q1ZjM2NmE4MDhmYzEzMGE4ZDEwNjgxMTNmMzRkOTQ1NzdmN2IzNWM4YmQ5OTAxMTkyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWVmODhmZDhiMDhmMWY5OTIxY2QxMTMxZjc4ZmI5MzI0OWFmOTFhZGVhNDE2NGYzOWQwYmExYjYzYjY1NmJjNyJ9"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L576-L585",
+          "version": "repo-lines-v1:sha256:05c1d88d89fe71c62bfe68817b2f3a1136ee13290e902ecc2b3991545e494130:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMzA5NTljNGNiYWRmZjhmNzI5MzEyZDZlMDczMGUyOTRiMjBlMTY3YWI3YjZmNmEwNDlhZDE5NWUwMmNmZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyNmJmZDYwZjllZWNhYTA3NTllM2IwOWRjYmEyOGUyZmIzNWI3MThhMzJhYmU1ZWNiYjczNjNkNzdlOTQ4YjEifQ"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L618-L632",
+          "version": "repo-lines-v1:sha256:217cd057f8c1a0d1f109badfb235cd5f15b8c9be96afef92ba3a5c4b18f6e499:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwODNjNWJmYTg2N2RjM2JiNzliYzg0NWRhYmI0ZmQzNDVlMmM2ZGU0NDhhMTdhMWE0NmRiM2M2Njc2MGJlMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxMTljYTNiZjhlMmRmYWQ4ODRkMGU2ZTc1Y2NmMzc3M2ZiNDZiMDE5NGRlNjBjZjA2OTBkOGMzMzkyNmEwMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5NDM0NThiZGNjOGMwNjlmNGU5ZWJhM2FjNjgwMjAzOTc4MWEzYzFhYzYwNjllNDhjYmJjMzRjYjk2OGVlMzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4acbc14ba3df455da50f77e06aad822d",
+      "statement": "gpu_intersects_buffered implements ST_Intersects(ST_Buffer(a::geography, buffer_a), ST_Buffer(b::geography, buffer_b)) in meters without building buffer polygons; both buffers must be <= 0 or both >= 0, negative buffers erode, 0 leaves a side unbuffered (points must be 0), and both >= 0 is computed by the daemon as gpu_dwithin(a, b, buffer_a + buffer_b) with round buffers using 8 segments per quarter circle.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/protocol.h#L22-L23",
+          "version": "repo-lines-v1:sha256:e2c1cb6d7bca3c2ca0126c93f29522087fd50b8501a640086eee243332d688fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjIwMGFiZTlhNTk0NmNiMmZmZjk5YTdlNTM0ZGE1ZDQyMzY3ZGNlYTlhZGNkOTlmOTc5MmUxMzQ4NzU4YmIxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJkMzNkNGFiZDk4NjAwNmQzNGQ3ODUxZTNkZTFhY2I2Njk3NjkxYzRlYzJhZDc5MDVjNWVkZDU1ZThiYmQ0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDUwZmFlOTFiNjNkNzAxOGRiNWQ1OWVlN2ZmNTAzN2VlZTJhMTBkMDVlYWNjZmY3YjUzZGVhZWM0NjNjM2Q4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmNkYThmZGVhZjg4NGU5NWU5NWYzZDljMWI3NTlmYzM5MmY4OTQ5NTIxNjBhMjE4MDgwY2Y5ZGU3OGY3ZTQxYiJ9"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial--0.1.sql#L61-L72",
+          "version": "repo-lines-v1:sha256:36747f63a1a2ae885005775dc63bc8f83c9f6c478127558f292872a071405e6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MzI1YTJlZGNjZDMyNTM2YjY2ZmZjOTAwNGRhOTM2Yjc0M2ViYTZmYjAxZjFhOWYzNjgwZmI5NTk2MjZiNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0YmYzZjNlYTY5ZTZhYTk3YmM1MGM2NDdjYTQxNGI5MDhlN2ZlZGQ2NDhiYTU2YTM0ZDNlOTE1ODBlZjI4NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmYWZlMDZlOTg1NjU5NjhkNWQwZGI2OTU5YmI4NTc5MTFlMjdmMjk4MTBjODFjNzMzNzE5ZDYwNDFkZTNkMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NzY4ZTA1ZGE4YWJlMzI1NjhkYmM4NjIyNWNjMWZjNDRkNzZhYzBiZjVlMTU2YThmMjJlNzI5ZDI0NDQyMjgifQ"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L634-L651",
+          "version": "repo-lines-v1:sha256:cb8e0398ea855e80735072a4542e6a081b3d28002f226a9a898a15a68ba484aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzdkNjg4ZWQ2YzY0NWM1OWE0ZjgwMDQ1ZWEwMGM1ZGRmYWMzNmVlNzFhMTc5ZDkwY2MzNDhkYmVhMGRiYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMTM4ZDUwYjE1NGFlMGQ3YTViYjVmZDY5Y2I3MmI3MDIxYzI2MTJmMGE0YWQzZDQ3Zjg4OTVmYmJkYWQ5OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNDhlOWJkZmQxYTc4NjhlMGUxMDhkMjA4OGViMDFlNjljY2ViZWNmNDU0MDFiZjgyYTZjMDMxMjYzNjRlZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4MzI0ZDUwMmQ3M2MyZjRiYjI5N2UyMTU4NGViOGE5ZmUxNWFhZTBhOWYzM2EyOGVlNTk4OGU1YzYyODVlYWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f81928aadcc84d848c6271a03e358310",
+      "statement": "gpu_dwithin, gpu_dwithin_stats, gpu_intersects_buffered, and gpu_intersects_buffered_stats all use the single wire opcode GSP_OP_DWITHIN, distinguished by a mode string argument ('dwithin' or 'buffer'), with the stats variants appending a 'stats' argument.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/protocol.h#L20-L23",
+          "version": "repo-lines-v1:sha256:4771d4a9c9232dcb0087378c36bf639d8649a6143b5f859effe0a1db6276d271:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzM3YjM5MzdkY2I2MDkyYTZkODNhZDUyNGUyNmQ5NTcwZGQyZTQ4NGZlZGFmMDQwNTBhYTUxMDRkODgxMTIyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJkMzNkNGFiZDk4NjAwNmQzNGQ3ODUxZTNkZTFhY2I2Njk3NjkxYzRlYzJhZDc5MDVjNWVkZDU1ZThiYmQ0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWU4YzJhYmVmYTAxNWY5ZmE4NTMxNGIyNmNlMmQ0OWI2MmVkNDE0OWI5NDQxNDk0OThlMTczNjFlZWE3YmJhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmNkYThmZGVhZjg4NGU5NWU5NWYzZDljMWI3NTlmYzM5MmY4OTQ5NTIxNjBhMjE4MDgwY2Y5ZGU3OGY3ZTQxYiJ9"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L618-L676",
+          "version": "repo-lines-v1:sha256:2552e7a98ca97ed630f453e745e54b082e89ff110fb6580be191bc8fec025c3d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwODNjNWJmYTg2N2RjM2JiNzliYzg0NWRhYmI0ZmQzNDVlMmM2ZGU0NDhhMTdhMWE0NmRiM2M2Njc2MGJlMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzNjRjNWE5ZjIzMjNkYTM3YTYxYzAyZGEyNGNkZjUzZWIzNDY2MjhlZTBkYTViYTk4M2YzYWZjNjhlMDg1ZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxMTljYTNiZjhlMmRmYWQ4ODRkMGU2ZTc1Y2NmMzc3M2ZiNDZiMDE5NGRlNjBjZjA2OTBkOGMzMzkyNmEwMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5YTUyZTU5MDVkNzQyYjIwNDRiOTQ3YmVlNWNmZTYwMzJjMmQ3NDk4ZWFlNjI4MjFiMWI0ZmQyNWNlODA0ZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_01ecd5654b5f49e0b5c80a786ecce702",
+      "statement": "gpu_cluster_intersecting returns connected components of ST_Intersects as (id, cluster_id) rows, decoded from a u16 length-prefixed id plus a u32 cluster number per row.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial--0.1.sql#L73-L73",
+          "version": "repo-lines-v1:sha256:ce0afb24a44f9eebc37fcae2712a41df1de2d206dccccf4b78d69067b42a04e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2UwYWZiMjRhNDRmOWVlYmMzN2ZjYWUyNzEyYTQxZGYxZGUyZDIwNmRjY2NjZjRiNzhkNjkwNjdiNDJhMDRlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2UwYWZiMjRhNDRmOWVlYmMzN2ZjYWUyNzEyYTQxZGYxZGUyZDIwNmRjY2NjZjRiNzhkNjkwNjdiNDJhMDRlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTI2YTNmNTk2NmNhOTcyYWNjMDBlOGExOTc4NTE3NzhmOTUzZGU2ODI0ODZkNDVmNmMyOWZlZTRmZDA1ZWQ5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzkzNDc0YTI0NDdiOWQ5ZjQ5ODdiZjM2OGYwYzhkNzc1MzkxZDZiZjJkMzViMDA2MWQ2Y2RlMzYyNzdjNTJhOCJ9"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L421-L433",
+          "version": "repo-lines-v1:sha256:1e185abc9dbcddc9b840ba2da7629d8253c915f1f3b8f3cd9699f6564a3a9d62:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3N2RmNmIyMzVkNTFjNTEwNTlmYjM4Y2NiMTlhNTkyNDQ0MGI0OTk1YTgwN2MyNzFmMzRmNjQ4YzM4NjYwYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4Y2MyZmRjN2U5YzgxNWQ4ZTY4OTZiMDNiZDU0MDljYWM3Y2U1YjYyOTBmMDEyMWZhMWQ5OTIzZjcxYzRjZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0YTlkM2M5M2YxOTc0YTU4NjAxNWI5MTI1YmJhYzY1NzZkNWQxYTUyNzU3ZmJiMGNkMmZkZmY5NGQ0MmE5ODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxZTkyZDA5OGQ3ZTk0MGJhZTkzZTFlMDVkYWMzZDljNWMwOTgxYTdhN2UyYjJkMWI3NWM3OGQ2NWQwMjg0OTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0370e35399364f0b804140f470bf86e6",
+      "statement": "gpu_layers is implemented in SQL (not C): a SETOF record SRF that unpacks gpu_layers_json() with jsonb_to_recordset into named columns (layer, kind, rows, distinct, gpu_geoms, vertices, subdivide, gpu_mb, copy_s, prepare_s, upload_s, source).",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial--0.1.sql#L17-L26",
+          "version": "repo-lines-v1:sha256:ef20866c4df6615cb3fee91f487f1902565951744dcb8371473a9a60cc55f995:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkNDZiZTllNTQ5ZWJmMzk1N2IzOTY5ZGJjYThhZTE3YjYxNTYyYzJhYzY5OGYzODM3ODRjNWJlZTUyZWNjYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMzQ2YjNlYzhlNDY1Zjc5MTMzZTQxYjU0NzdhNzRkZGNmNTc3YzE1YjNmNWUzZDczOTRhOTEyZDE5Zjc0ZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0ZjljOTk4OTg5NWQwM2MwMDRiNjI2YWUyMDRmYTRiN2Y2MGQzZTNiMTYxYmM3MTZkNGUwMjRkMTk0NzExZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkNDMxZjBlMWFhNzQ3MDBhMzg0ZjhiNWVkNGUwNTUyZjc2MDkwZDZiODU4MzgzMGEyMjdlZTc1OWNlMWE5Y2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a5f823694ea40edb7c3f7928018f209",
+      "statement": "All C set-returning functions are declared VOLATILE with ROWS 1000000, because daemon-side layer contents and statistics change independently of the SQL call and the planner must assume high cardinality.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial--0.1.sql#L30-L33",
+          "version": "repo-lines-v1:sha256:fab684fb5026711d85d32fed1b92ae969ef01eb60944384fc577d3ac1956fe5c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzkxMTkwYjUwYzI1MTY0MDM4NjRjZDQxMzFlZjcxNmM1YTg4YjZiNDY2NmE5NzcxYmFiYTYzMDBkMTI0OTI4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE4ZDIwZTJhZmE1MDliMTdhZmQwZGMyYzlmODhiMGRjMTU3YzBkY2Q1OGYxYzlmYjQyOGQ0ZmI1MjBiNWFkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmQ0MzFmMGUxYWE3NDcwMGEzODRmOGI1ZWQ0ZTA1NTJmNzYwOTBkNmI4NTgzODMwYTIyN2VlNzU5Y2UxYTljYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2EzYzgyYzE4MmMxNDhjMjliNjVjNmQ3NjM4OTAxMDUyMWUxMTM3MzcxODlhZWIxOGQwN2Q3ZjY2YTQwYjcxOSJ9"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial--0.1.sql#L50-L73",
+          "version": "repo-lines-v1:sha256:8aa3631baf8ef487b292940ac4cc9800a185e3a97c05489e70601510f1aae557:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5ODE5ZDcxY2VhOWZjMWVlMWIwMDg4YThjNzM2MzMyMDJlMTRmMDcyMmIxOGMxNDQ5Nzc5MDUwOGI3MGQwNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMGFmYjI0YTQ0ZjllZWJjMzdmY2FlMjcxMmE0MWRmMWRlMmQyMDZkY2NjY2Y0Yjc4ZDY5MDY3YjQyYTA0ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3MTUwNmNlMDA4MjY1YjIzZTBiM2Y1OWM2MTYzYWQzNzE3NzVmMTdlZjEyMmJhYWM2YTg3ZmI2NjdhYWM3YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5MzQ3NGEyNDQ3YjlkOWY0OTg3YmYzNjhmMGM4ZDc3NTM5MWQ2YmYyZDM1YjAwNjFkNmNkZTM2Mjc3YzUyYTgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T13:53:57.766Z"
+  }
+}

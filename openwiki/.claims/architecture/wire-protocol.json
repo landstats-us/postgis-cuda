@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2069fadaa94d99b2fae0fea8dfaab5b0a0635dea3237980fb3e205e4d12f7ae2",
+  "claims": [
+    {
+      "id": "claim_a21c3efa59924a7487ff7fe178af666f",
+      "statement": "The GSP wire protocol defined in daemon/protocol.h frames requests as u32 magic GSP_MAGIC (0x52505347, \"GSPR\"), u32 op, u32 nargs, followed by nargs length-prefixed UTF-8 string args with args[0] always the auth token; responses begin with u32 status GSP_OK (then JSON or a frame stream) or GSP_ERR (then u32 len, message).",
+      "evidence": [
+        {
+          "resource": "repo://daemon/protocol.h#L1-L23",
+          "version": "repo-lines-v1:sha256:9d4df8b935717f812fe94e901a87c2a9ab21b5ad6c68dd13bf2b66c6a2b2888a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MWJlMGI4MWE0NzZlMzViNDNkZjVjZjE1MDJlOTA5Yzc4NGMxMTNlMThlZmU1NzBlNzllNDRhZmE3ZTZkNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyZDMzZDRhYmQ5ODYwMDZkMzRkNzg1MWUzZGUxYWNiNjY5NzY5MWM0ZWMyYWQ3OTA1YzVlZGQ1NWU4YmJkNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjZGE4ZmRlYWY4ODRlOTVlOTVmM2Q5YzFiNzU5ZmMzOTJmODk0OTUyMTYwYTIxODA4MGNmOWRlNzhmN2U0MWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_adc0ce66eb584c8f94a7eef5ab5139b5",
+      "statement": "The protocol defines nine op codes: LOAD (1), LOAD_QUERY (2), DROP (3), LIST (4), STATUS (5), JOIN (6), CLUSTER (7), RELATE (8), DWITHIN (9); the scalar ops answer with one JSON document while the four spatial ops stream rows.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/protocol.h#L28-L39",
+          "version": "repo-lines-v1:sha256:f389db0d1acf6892e3add894ea29e94913c6fb09b134f609580bf3241c397c04:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMzViMjA4ZGNkNTk0MDZlODk1YzBkNGIxZjJiMDE2YTVjNDQ2YzM0NGEwOTI1NjJkMmMzN2Y2MWVmOWYzYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmYjlkNGQ3MzU4OWRlZThmZTg4YTNlYzMyYjYwMWMyNzY1MGZkNDJiY2NhOWJkMTUyOTU1MzVmODU2NmQwMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwYzE1YzU4ZjMwMzczZmMzYzMxNmVhNjIyMTZiNWQxMWVhODdkMWZlNjEzY2I5MjMzM2ZhZmMyZGUwNzc3NzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a212cf884384caf9c3850d14c73d599",
+      "statement": "Streaming ops emit frames { u32 nrows, rows... } terminated by nrows == 0, followed by a length-prefixed JSON stats document; if a failure occurs after the stream started, the daemon sends a frame with nrows == GSP_FRAME_ERR (0xFFFFFFFF) plus a length-prefixed message as the only mid-stream error channel (Conn::streaming diverts exceptions in handle()).",
+      "evidence": [
+        {
+          "resource": "repo://daemon/gpujoind.cu#L152-L176",
+          "version": "repo-lines-v1:sha256:54e57082efc11f3268186eb4f9dde5a5e85ba6de39a7ba5cec6f92f1ad10ad81:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmMTI0OWQ1M2E4OTk2NTI3YmYyODkzZDg1OWNkYjkyMWJmNjhkOTI2MmNmMDRhN2VkMjlhYWI1ZTI2ZWVhZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4MTNlZDMwNzkzM2FiNjhmYTJiODFjZWVhNGNhNGI5OWE4Nzg4ZmQ0ZDAwZTA4ZTY1YTFhMzQ5MGJhYTY2MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjNTg4YTM4YTg4ZjBiODU5YmJmYzMyYzgwOTEwNmJlN2JlZTY3OWJmNGQ3MTc4YTBiOGYwZTM3MTQ0MmIzZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlZWFjMWRkNjVlYmMxYzMxOTA3YzQ5MDc5YjNlYzdiMjhkODk0Y2ZhMDU5ZTIxYjY4OWMzMDAwZTRjZGVjM2MifQ"
+        },
+        {
+          "resource": "repo://daemon/gpujoind.cu#L207-L209",
+          "version": "repo-lines-v1:sha256:5a8804303f88afadebcf36af757601397b4a85eb2c2baa08ee23c44cbd431a81:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTYxMjU0YTRiYzc1MTY5NzhiYTE4YjA5NTNhMmY1N2NiYWQ0OTU2MTBiZGFmMDM1NTkwZTFhYjg4MmViYjllYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQ4ZDg3YjAwY2NlODQ0ODRlYTg0M2JhZjY4NGQ3N2NhMzM4Yjk4YjRiMGViOGMwZGUwYzIzMjEzYmJjZjVkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDM0NjUwNTRhMTcyZWM5ODliZTg0YzVjNzUzNDU1NTUxZTgzYjM0NzI3ZjBlODRhMWY1ODI0YzNmZDY4NGNmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDRhYTBiY2RlNzZhMTEzMTg4ZTM2ZDhiYTIzYjJmMWU0Y2ZiMjA3Y2NhYjNhMWViMjczNTg1YTliYTBjODU0MiJ9"
+        },
+        {
+          "resource": "repo://daemon/gpujoind.cu#L516-L578",
+          "version": "repo-lines-v1:sha256:56deb65bba9bfcb6011d2b44394e77069a209f82ab6b85f26638bead8f5258df:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1YmQyZTYxZjRiNTA4MmFiNjc0NjRkMmYyYTdiMDBlMzQ2YWI0NTJkMjQzOWIzMjEzN2U1MTI0ZGNlN2M3OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MWQ3ZDc1NWU0ZjIwMDUzYTBlYjBhMjZjZDA1YzY0ZDdhZTE2ZWE1ZTM2M2NiMmM3ZDRiZTExZjdmY2YwNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhMzM5NzNiN2Q0ZDIzZThkODFhMDc5MzIxOTg0ZTNmYzJkOGU5N2VkMjUwODUxNWUzYTE2Y2Y5NzI0MTFlZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxMWIxZTBiNjYwMWE3Y2Y3NjE5YTA5YmE4NTJhZDg5NTA0MDBiMGQzMmUxYjczY2FmZGJjZjg0NTQ0YzcwYjgifQ"
+        },
+        {
+          "resource": "repo://daemon/protocol.h#L6-L9",
+          "version": "repo-lines-v1:sha256:2125d9fe31889baca8a087fcf0f85225c1ad5b901996237b7f19709e32734d54:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmZTdhNTFkMTQ0NWM2OTkzMGYyZWJiOGNjNjIzMDQ4M2M5MTY2MGI1YmU4NjA2N2EzN2IxNWY1YTIzNzc2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI2MmJlYjgwMWFiM2VjYWJlZTI1MTcyNWMxM2U4YjkwMGFjMzBhNTM4NzdlMTFkZWFkNWEwMzEwYzEwOGM4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjc2YjA2NDExYTgyYmRiYmM5OWU4NDFjM2ZmODkzOGJlNDRiZWZhYzU5ODcxMTcwM2FmYTYyOGZmODM2ZDgzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmYxZTUwOGMxMmNhODJkZmMwNGZjOWQwMzI5M2NlYmRmYmUwZTUzZTJiNjk1YjJkMTA4NTg1ZjQyZjk2MTZiZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fb1436d27ea417db4b238a794605554",
+      "statement": "Row layouts are per-op and little endian with u16 length-prefixed ids: JOIN rows are la_id, a_id, lb_id, b_id, f64 area (NaN when area was not requested, always NaN for DWITHIN); CLUSTER rows are id plus u32 dense cluster number numbered from 0 in order of first row; RELATE rows carry two ids plus a 9-character ASCII DE-9IM matrix.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/gpujoind.cu#L178-L189",
+          "version": "repo-lines-v1:sha256:ba4cd74b81dafe0f298dda369e103b6116448f31758458b65934f7472b03492e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzZmZlYjk5OTFhNTgwMmMzNWY1MTQ3ZGUzNzBiYmUyMjVkZGM3MjY3N2M5MTE4YzJhZjhiZjk5OTgwYmQ5MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZTJjNDFiNTExODlmZWNiODgxMzZlMTA2OWVjYzRiMDA2YmM3OWE0OWQ0MzY2OTcyYjQzNzBjMWMyYjMzN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhYThmYmMxN2Y4NTk2MjA4Y2RhY2NmZmRhYjA5ZTEwZDU5ZDc5NWQ4M2MzMzU2NDlmNzQyNTJhYmM3NDNlMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwYzlkY2VkZmY0ZWMyZjVmMTNlZTRjZjJhNzQ2Nzc4ZmMxZDNkY2M0ODYzMzQxZjcwNjg1M2NjZDQ1YmNiNjgifQ"
+        },
+        {
+          "resource": "repo://daemon/gpujoind.cu#L320-L333",
+          "version": "repo-lines-v1:sha256:fab90767035d2d77af2ea4aba17e24a0444ade689dc0b02493a2b81f389202e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExYzIzNDRhOTdiMWE1NDAzZDdkYjFlZGZhNTEwYWNhODk3ZTdiZmNmZTc3Y2MxOTA3MzNkMGExY2E1ZGRmY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyZDExM2FmOTE3ZjAzN2VkY2MxZGI5MWIzMjRmMzIwMTEzMGNkYTk2YWU3NDZhNjJkMmY1MWI5MjY3ZDA2MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwZmI3MzNiNDU3Y2RmMDdmMjY1ZDE1NWE5ZDY0NGQ1YjJlZjI5ZjYxNDc5MWZmMmViMmQ1ZGYwMDAwYmI5NzYifQ"
+        },
+        {
+          "resource": "repo://daemon/gpujoind.cu#L341-L347",
+          "version": "repo-lines-v1:sha256:868644cd9a9945d6d44b59cff57ec3a97e1773ec52a79a2b939bf007577c41e1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUzZDExYjM5OGQxOTcyMjNlMzgwZGNiY2I0ZmFkYjFkNjcxZTE3Y2I5MDFiMTc2Y2ViMTIxODNhZTMyZjZjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDYyMjU2ZWUwNzhlYWViMjhhODZhOGNjMDNiMDhkZWM0OTRhODUyYmJkNzkyZTA3NmYzNDU2ZDc4OWFlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODI3ZDI2ODhhNmViY2ZhY2E2MTI0ZjE2OGUzNjBlZjkzNmFkODRlNGE1ZWMyMmIwNzA2MmVmODdhZjhlMGY5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGNlN2VmMzQ2MzlmYjYwOTRiY2RmNmQzNWQ4OTQ0MjcyNjJlZWQwMzAyMmQ5MTJkOGE2Yzk4MjcwMDA2YzE2MSJ9"
+        },
+        {
+          "resource": "repo://daemon/protocol.h#L8-L10",
+          "version": "repo-lines-v1:sha256:072279cf20740233b760d16d2c4720f63d94ae56b22b39be943b02cce1dd19dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjUwZTc2OGI1ZjEwMTU4YTBhNGYzYjYyYjg0MDZjZjA3ZmZmODgzODE0OThiYTVmZDkwMzZlZWQ5ZjA1Y2E2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGYzNGM4MWFhZDQyZjVjZmJlZGExZDk4MmQ3ZDA3MjUxMzRhMDA3OGM3ZGRhNjIwZWU3NzI3N2I0YzczZTI1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjUyMWYwNmJiOTAyYmVkODgzZTdmYjg4MjM2OTU1YTAzMzEyYWQ0YWQzOTdhOTBiM2Q3YzU1NDk0ZDdiZWIwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOThmMWUzZmE5Y2UwNDNjNTYzNGVmNmJjYzZiMTAzOWIwZDM5NzJmNzYzYTI1ZDAwMTQwYWM0NTk5NjI5ODVlZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8189a948a1bc42abad148d977e8b33eb",
+      "statement": "Daemon handle() enforces request limits before dispatch: at most 64 args and 64 MB per string arg, with the connection closed silently on violations or a bad magic; each connection is served by one detached thread handling exactly one request.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/gpujoind.cu#L516-L529",
+          "version": "repo-lines-v1:sha256:111e02febdf8198123115f12273b56c64f87b323eefc3596358372337e0877c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1YmQyZTYxZjRiNTA4MmFiNjc0NjRkMmYyYTdiMDBlMzQ2YWI0NTJkMjQzOWIzMjEzN2U1MTI0ZGNlN2M3OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0YTM3NGZhNjIzNzc3Y2Q1NWFhMWE0NTdlMDlmZDY1MTllOWNkODc3OTU0YmYzNTk3OTAxMDYwZTNlZGFiMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhMzM5NzNiN2Q0ZDIzZThkODFhMDc5MzIxOTg0ZTNmYzJkOGU5N2VkMjUwODUxNWUzYTE2Y2Y5NzI0MTFlZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjZjdlZWNmMGI4ODM0ZTVmMTUwMDZlZDQwY2E1NmZmOThkNmE0OWFhMTBkZjlmOGY0NThhMzg2ZjZhMjFkOWUifQ"
+        },
+        {
+          "resource": "repo://daemon/gpujoind.cu#L611-L621",
+          "version": "repo-lines-v1:sha256:b610be048675512d4faa100b3a1df830330f7546874f250e73bc5cecdd4c2ec5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzOTYyNWM2NGE3ZGI2YjcxNmQ5Y2VkM2Q2OWRlMWM0NTQ1M2Q3NTJmNWNmOTQzZmY5ZmQ0ODk2OWQzN2I2NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZjA3YTAzOWU2MWM5MzFlZGYxMTIxMGYxN2EyNjczYTJlMDNmMTdmMDRlMjhiNzkyMDM2YTNkMWViODI3ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_82b58660ce364d25930a282f8cba224a",
+      "statement": "Token authentication on the daemon side compares args[0] against g_token in constant time (length XOR folded over all token bytes) and rejects mismatches with a GSP_ERR \"authentication failed\" response before dispatching; the token argument is erased from the arg vector after the check.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/gpujoind.cu#L530-L539",
+          "version": "repo-lines-v1:sha256:32908162b8517bdbc36824d410f80316ee7a38d76ef59be874fb8fef2c2cbcfd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ZjJjZmYzOTc2NDMwZjc5N2FlNWNkMWE0NTQyODE1YjE1NDNmNTQzN2M0NDRhZGJlZDhhMjhkZGI1MmZjZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxNzQ4NTE3NzAyZTg3NWRkNWUyOWI3YmIwMjdhZjQ4MjI3NjcwY2I4YTQ4OGEyOTc0MGY1ZTlhYTg2OTAwMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiNTdiNzkzNmQxYTY0YmI0YWYwNGEwMzg5MWY4Y2RmNmJmYzg2MzYxNGQ4MjZiOTRhNGYzOTNmZTI5NjNiNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhODA1MDIyNGZjMWU1NWNiMDkyMzM4NWNhYjliOGM0MGUyMGE1NGQxZWQ1Zjk3N2NkZmVhYjBjNjAwZjRhNjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2ede927c3fc47daa1aa859929ee89a4",
+      "statement": "Stream rows are encoded for throughput: send_parallel splits a result batch across OpenMP threads, each building independent FrameBuf buffers of complete frames (a buffer closes and restarts at 1 MiB), and the buffers are written to the socket in order; Conn tracks a broken flag via failed sends that JoinOpts::cancel uses to abort in-flight GPU joins when the client goes away.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/gpujoind.cu#L152-L207",
+          "version": "repo-lines-v1:sha256:6e3c14928d9c4e98480ca9bd79dbabe3b2656ad901613989f72b097b81bc4d4f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmMTI0OWQ1M2E4OTk2NTI3YmYyODkzZDg1OWNkYjkyMWJmNjhkOTI2MmNmMDRhN2VkMjlhYWI1ZTI2ZWVhZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MTI1NGE0YmM3NTE2OTc4YmExOGIwOTUzYTJmNTdjYmFkNDk1NjEwYmRhZjAzNTU5MGUxYWI4ODJlYmI5ZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjNTg4YTM4YTg4ZjBiODU5YmJmYzMyYzgwOTEwNmJlN2JlZTY3OWJmNGQ3MTc4YTBiOGYwZTM3MTQ0MmIzZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxMTMwOGJlMTY5YzllNjNjMmE0MWFhNDM3NjkwNzBhNDk2MTJlNDg5ZmMyMDgyZGI2NTJkMTk4ZWMyNDExOTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e02f06747adb4892a79fb27396795fc3",
+      "statement": "Security rule: main() refuses to start when --tcp is given without --token-file (the daemon runs SQL with its own credentials), and the unix listener chmods its socket to 0666, so TCP exposure always requires the shared secret while unix sockets are left open to local users.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/gpujoind.cu#L570-L577",
+          "version": "repo-lines-v1:sha256:4e2a8be7f8be5ff3646f69fe84b3396a3654c2ec2c5d9bfd666005455e4b9875:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTllZmI4NjgxMDRjNGY2NDFkOWE2NDI3NWI2NjI0OGM1ZTY3MzNlNDdmOGRlNDllODk1Yzg5MTAzMmJjZWI2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmRjNGIwYzBhYzE0MTQ0ZWI2YzU2ZmNjYzRlOGY1YjgzMWEyYmM4ZTI4MGNlZDc1OTdiODQ3ODNlMzUyOGFhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWYxYTY5NDA1NjZjNjAxNzllMjA5YzM2NDMyMGM0YmZiMTMxODAxZjhkZmZjMDg0MTdmM2MxOGRkNGU4OWEzMCJ9"
+        },
+        {
+          "resource": "repo://daemon/gpujoind.cu#L589-L610",
+          "version": "repo-lines-v1:sha256:b4be3487838bd88cad706411ce4abd8154cd2b64f00f479f500a0e507e21f040:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MjRiYjI2M2IxYTYwNGNhNWY0YmMyM2QzY2NmY2M2NWI0Nzg4YzViNThhZGJiM2M1NzI4YWE1MzI2MzQyMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmOTlhMWFlNjRmYmVlMmI1NWFkNWJmNTM4Yjc1NjdmYjllZWYzOTkzOGUzNTE5MzNmYzQ0ZTM1OTMzNDQ0NDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNGJhZjVlNjgxNTczNDUyNzQ2MDBjOWFhM2VjMWM1ZDI4ZmRlNDhlMTRmYTc2NzAyZDgzZTZkNjI0MDU4NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3OGJlMmY1ODU2ZjhhMWQ5N2ZkYjM0MDdjNWY3MWM2ZjQwZDczMGQ2OGMyNWI2YjIzZmVlOTRiNDIyNTJjNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_371df32a8e284f0fa5dea355b58debf8",
+      "statement": "The Postgres extension client (GspConn in ext/gpu_spatial.c) connects per request to the address given by the gpu_spatial.daemon GUC (unix: or tcp:), sends args[0] from the superuser-only gpu_spatial.token GUC, and decodes responses with a poll-based, CHECK_FOR_INTERRUPTS-aware 1 MiB buffer so query cancellation interrupts a stalled stream.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial.c#L218-L239",
+          "version": "repo-lines-v1:sha256:de0abbb5b5cd9a22019389bab57dd7c5384d5671523b4f3dffc8d54d0d23664b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNzU3Njg3MDliYzY4NmQ5MDMyOThmYWNmYzI1ODEwNGQ0MTQ4ZmI3MTk3YmVlNjliNmZmNGRjMGE1Y2JhZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjMWQ0MDk3MzE1Mjk2N2Y3YTQxN2MwY2UyODM1MmEyMGJiZDkyNjk5MjE2NmQwZDFhMGY2ZWZhODI5ZGI4MTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiN2MxNTRiZjlhOTNiYWExYzM4YWJkZjBhMTE4ZGNhMWRkZWY5MGYzMzE0ZDI3YTM2NzI4YzhmNGU0NDUzNDQifQ"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L41-L51",
+          "version": "repo-lines-v1:sha256:07219012272f6eca3b5370d1d33bd1844e23bed52d392cedd47703bc6e0c2b9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZjJiNmYwZGM5NWQ4NWVlMGRiYjI0OGZmZGYwNjVmNmUyNmFiMDVlZDk4OGQxMzA4YjIwNjE4MTRlZDIwNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4ZTlkMzcxNzdmNDQzMzcyMDg3NGQwZDRkODcwMjg5MGRmMGZkMDRjMWFmYWI4NDI5NmUxZmQ4YjQ5NjBiZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2OTRkNDIzNmYwZjllMjUwMTUyOTZlMjMzZTY2NGIwNDhmZTI2ZGUxYjNlYTg1YTViZjU2ZjFhZWNkMjQ4M2IifQ"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L64-L128",
+          "version": "repo-lines-v1:sha256:b1146779b31a2842aca5e473a97091a577a7b46584d41ae81f1031cf3b331a7e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljZTE0N2EzMzZlNzRhMzBiMjhkM2NlZjUzZDA0ZjEyZWQ5OWNmYThlZDkyNzY4NDY3NzY1YzQ2ZDJmYjU3ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmMzhiMGUwMTcwZTZiN2FlOTMyNmYzMmRlMTEwOGU5MDU4NTE5MjkwYjdjOWFmOTcwYTJmYzE1NzY3NmM1YTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b033989f1d64f469e2af7742b7473d1",
+      "statement": "The extension maps wire rows to SQL datums: stream_rows loops frames until nrows == 0, raising on GSP_FRAME_ERR, then saves the trailing stats JSON in TopMemoryContext for gpu_last_stats(); join_row converts a NaN area to SQL NULL and relate_row produces 9-character text; srf_call closes the socket in PG_FINALLY so a cancelled query makes the daemon see the closed connection and stop.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial.c#L372-L455",
+          "version": "repo-lines-v1:sha256:0a0937f14d6b8d0b829e8d71ad66af77dc6e719639b0a3cd6e31dc0979e06f1d:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ODIyNTNkMmNkYTRmZWIzOWMzNzdkNjYxZjU5N2NlYTRlMWZlMzA5ODg2ZmE1ZWNiY2U4YzgwYjc3NjQyOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNGI0MWQ4YTVhZDA0ZmE3Y2QxN2VmMzUxNjU1MWY0ZGNiYjViYmVhMWFmNjcwZmU0NTliYjI3OWZhYjkxNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkMmJkNmQ2MzNiODA3OTI3OGIxYWRjMjFmN2MwNDcxNDBjNGU4OWYwODRmMWFkNTI1YTkzNjg1ZjIxZTU0ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MDg1ZWY4YWFiMmEzNzMwNzgyZTZmNzZjMWFjZWNhNjMzNmU3ZTRjNzM1MjY0YTcyZjBjZjAxZDU1ZjA4NjYifQ"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L520-L546",
+          "version": "repo-lines-v1:sha256:726a32d86bfe55938c4f36b06537b53d7e43fbe5c9c62479858bed7ff4b29017:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMTBmODJjMjE2MjNlNWUwODU0MDcwY2NkMDc3NDY0YWZmNDljMDAxNDYxZWM5YTQxY2U3MGJlNWU5YWYzNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyZDg1YmJmYzE2ZDE5OGE1YTI2NTQzMzJjMGFmOTQzY2M1NGU1ZTAxOWEyY2Y4ODZkNTM2Mjk1MWQzM2FjMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0NWMzZmNkNmQ2NjA2MjI0MzU4MDhiNDJkODJlZWVhYmRiODA2NzAwNTJkMDc1NjkxNzhiZjc1MDY1Y2NhOWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb0dca304c6a47ed85d3dbbaeb3f515b",
+      "statement": "The \"stats\" request variants (gpu_join_stats, gpu_dwithin_stats, gpu_intersects_buffered_stats) append a \"stats\" argument and assert the daemon returns zero rows, treating any row in stats mode as an error.",
+      "evidence": [
+        {
+          "resource": "repo://ext/gpu_spatial.c#L548-L583",
+          "version": "repo-lines-v1:sha256:747f25b60c1ff0bfae9d28f4cd0136d1049b350882a71bd49a0f8e20c0ab611c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlN2UxYzJmMDQwMzNkZmE5ODMzYWQzMTQ0NzdkZjRjMGY4MmZlOWI2ZTEyMmIxYWZjOGJhNzQxYmJhNTUwNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2MGE5NWUwY2Q3NjQzODFjOWRiYjZhNzkwMzRhY2FjYjU3ZDg4YWE2OTkxZDlmOTUyYWZhOGIzMDFkOWNkMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5MDUxZDBlYWFjMDVhNGMyNDJlYThjZTcxNmQ5MWMzOWEwNDM4MzYyYTJiYmQ0ZTYyMjY3MmZiMmVjMTNiYjYifQ"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L655-L680",
+          "version": "repo-lines-v1:sha256:de045e72d18b1b05b71cfee79035ec8dedb41562fddca3444c60febbe4f1415d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYmRjMTM3YmU1NzdmZTlhN2E0YTY4YTEzYTU1ZDBjYWRiODA1OTJlMjdlOTAwYmJhZjVlOWU3ZWIxNTYzZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4MzI0ZDUwMmQ3M2MyZjRiYjI5N2UyMTU4NGViOGE5ZmUxNWFhZTBhOWYzM2EyOGVlNTk4OGU1YzYyODVlYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4b1eb7d50814cf59a5acd6a6b36bd0f",
+      "statement": "tools/gsp_cat.c is a raw debugging/throughput client that speaks the protocol directly over a unix socket (token from GSP_TOKEN env), drains JOIN/CLUSTER/DWITHIN streams, handles GSP_FRAME_ERR, and reports rows, Mrows/s, MB/s, and the stats JSON without involving Postgres.",
+      "evidence": [
+        {
+          "resource": "repo://tools/gsp_cat.c#L1-L42",
+          "version": "repo-lines-v1:sha256:e7ab0284537871cb2971d450adac5ce375f0ec516b5b0e09316175959988925f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwM2Q3NzAwOTVlZWIxYzk4NWIxZTU3NzcxOTM1YWEzYWE5ZTYyNzBkNTQ5ZjI4NDgzNDk2YTNjNDAxYmVlMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_52ab514afdc148a999c0e1d5a1e5f77c",
+      "statement": "The token is read from the first line of --token-file and an empty token file aborts startup; without the flag the daemon runs unauthenticated (empty g_token) and clients send an empty args[0], which is why protocol.h documents the token as empty when the daemon runs without --token.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/gpujoind.cu#L530-L539",
+          "version": "repo-lines-v1:sha256:32908162b8517bdbc36824d410f80316ee7a38d76ef59be874fb8fef2c2cbcfd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ZjJjZmYzOTc2NDMwZjc5N2FlNWNkMWE0NTQyODE1YjE1NDNmNTQzN2M0NDRhZGJlZDhhMjhkZGI1MmZjZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxNzQ4NTE3NzAyZTg3NWRkNWUyOWI3YmIwMjdhZjQ4MjI3NjcwY2I4YTQ4OGEyOTc0MGY1ZTlhYTg2OTAwMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiNTdiNzkzNmQxYTY0YmI0YWYwNGEwMzg5MWY4Y2RmNmJmYzg2MzYxNGQ4MjZiOTRhNGYzOTNmZTI5NjNiNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhODA1MDIyNGZjMWU1NWNiMDkyMzM4NWNhYjliOGM0MGUyMGE1NGQxZWQ1Zjk3N2NkZmVhYjBjNjAwZjRhNjUifQ"
+        },
+        {
+          "resource": "repo://daemon/gpujoind.cu#L596-L600",
+          "version": "repo-lines-v1:sha256:aef7a8c45c9ec3fa232b4657c295464d5b592d8e2002f9e7c9dde6f5c4616136:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTU4Njk5MjRlY2Y0N2RkM2Y5YWE0N2I1NDM4Zjk0OTgwMTY4OGU4NDVjNmNlOGMzNGQ5ZDk5MDY3YmIzNWUzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Y4NGNlNDdiYmVhNmZiNDA1ZjJjMTUxNjQxZTA2ZDhjMjRiNDVjOTcwMjkxOThhNjJkMzM2OGUwMzU0NWZiYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjRmMmYzMjE0OGUwYTIxYjUxZTg3MjUwMDZmMWFiYWY5NzVkNjI5OTc5YjI3MTdmMGZhMDIzYjAwOGFmYmRhZSJ9"
+        },
+        {
+          "resource": "repo://daemon/protocol.h#L5-L5",
+          "version": "repo-lines-v1:sha256:43c02eae4141118f1976bfd315ff900ac548228236603a044f1d56fd30070d6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNjMDJlYWU0MTQxMTE4ZjE5NzZiZmQzMTVmZjkwMGFjNTQ4MjI4MjM2NjAzYTA0NGYxZDU2ZmQzMDA3MGQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNjMDJlYWU0MTQxMTE4ZjE5NzZiZmQzMTVmZjkwMGFjNTQ4MjI4MjM2NjAzYTA0NGYxZDU2ZmQzMDA3MGQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTFkMzMzNjE5YTBiMGE3MWYzOTYyNDIzOTI1MTA0NjE1OTVmNmE3YmM1MjU2ODM3MjczZGQ5YzJlOTFjMjg3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQ4YTNlNTM2YWM1NzE4NjcxNTNkYWM2MWRlMDk2Nzg4M2E3ZWM2MDAzYWVhZTI0Y2NhNzc2MmMyZGJiY2NiNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d42203fd2abd45dfb1d12f92ab5025a3",
+      "statement": "Scalar protocol arguments are interpreted by the daemon with to_int/to_bool: an empty string yields the default, and the truthy strings for booleans are \"1\", \"t\", \"true\", \"on\"; DWITHIN distances are serialized by the extension with psprintf(\"%.17g\") after a finiteness check.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/gpujoind.cu#L513-L515",
+          "version": "repo-lines-v1:sha256:fa33973b7d4d23e8d81a079321984e3fc2d8e97ed2508515e3a16cf972411eeb:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmIyZTdkY2MxNWY5OGE0NzdkMGQwZjg5MjdkZmI1YjhiZTE4ZGFmMDgzMDBiOWI3OTAxZTY5ZDEyMjExM2QwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmM0YzQ0ZjM4MjI4NTE0OTQ3Njg3NzYxYzdhZjY0N2RlMGUxMDA0YjljY2JmMDY3NDE3MmFjNTA5M2Y3OTJiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjk3NzJmYWJjYjRjZWE5ZmRmZjFlMTZjMTNmOGNlYWYzZjA4NTdlN2QyNDRmNzM3NmEyMmI0NzFjYmJiZDI1MCJ9"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L607-L618",
+          "version": "repo-lines-v1:sha256:bac977c90530f86f828f5ee182f0e97eedb2e9ce3d6e6234cc674e0e1ec9fdbf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwODNjNWJmYTg2N2RjM2JiNzliYzg0NWRhYmI0ZmQzNDVlMmM2ZGU0NDhhMTdhMWE0NmRiM2M2Njc2MGJlMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3NDY0NDYzMjk0Nzc0NWIxZDM2MTk2NjY4MTQ3MDJmYzFjMjQyOGM1N2E4YjA5MGZjZGFhYWNkZGZmYjU0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5MTEyMzI3NmExMzA5N2VlZmIyN2EyOWZlN2RlOGU2Mzg5OWNjOGUyNDdkODg5YTY5ODUxZmQwODU3NTA3MzIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T13:53:57.766Z"
+  }
+}

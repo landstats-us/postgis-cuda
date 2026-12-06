@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/gpujoind-daemon.md": {
+      "pageVersion": "sha256:c1ac5ce997d12042838d431db88adc223d3117329d49d732ce8d39b41e2333c9",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "28bf764b-f44d-4a48-9765-73d7db893a28",
+      "gitHead": "43fbd87c90e225ab49d6ff16a55ec7f8d00c3edf",
+      "sourceFingerprint": "sha256:0bb9cc0ce1331aa7d1b2398e9b1947c9b61f560d756b98508a900de48352730e"
+    },
+    "/openwiki/architecture/overview.md": {
+      "pageVersion": "sha256:85776841f06f4c8a669f5dfac0b1cd9941ce50fed3c246acd8a7780aaa6b7ddb",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "28bf764b-f44d-4a48-9765-73d7db893a28",
+      "gitHead": "43fbd87c90e225ab49d6ff16a55ec7f8d00c3edf",
+      "sourceFingerprint": "sha256:0bb9cc0ce1331aa7d1b2398e9b1947c9b61f560d756b98508a900de48352730e"
+    },
+    "/openwiki/architecture/postgres-extension.md": {
+      "pageVersion": "sha256:c91c8dab9b41eaa0605efd84f716d301d2e4f0f88ac3b367e33ee4c79baa37bb",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "28bf764b-f44d-4a48-9765-73d7db893a28",
+      "gitHead": "43fbd87c90e225ab49d6ff16a55ec7f8d00c3edf",
+      "sourceFingerprint": "sha256:0bb9cc0ce1331aa7d1b2398e9b1947c9b61f560d756b98508a900de48352730e"
+    },
+    "/openwiki/architecture/wire-protocol.md": {
+      "pageVersion": "sha256:2069fadaa94d99b2fae0fea8dfaab5b0a0635dea3237980fb3e205e4d12f7ae2",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "28bf764b-f44d-4a48-9765-73d7db893a28",
+      "gitHead": "43fbd87c90e225ab49d6ff16a55ec7f8d00c3edf",
+      "sourceFingerprint": "sha256:0bb9cc0ce1331aa7d1b2398e9b1947c9b61f560d756b98508a900de48352730e"
+    },
+    "/openwiki/concepts/distance-and-buffer-joins.md": {
+      "pageVersion": "sha256:b2dfa84782a00cfcbd4a8a4ec3a42e8ba97821a41c53e4bd357f6f9835c236c9",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "28bf764b-f44d-4a48-9765-73d7db893a28",
+      "gitHead": "43fbd87c90e225ab49d6ff16a55ec7f8d00c3edf",
+      "sourceFingerprint": "sha256:0bb9cc0ce1331aa7d1b2398e9b1947c9b61f560d756b98508a900de48352730e"
+    },
+    "/openwiki/concepts/geometry-data-model.md": {
+      "pageVersion": "sha256:facec63baa629c92d31c1886c7b459ee86d9733b17ea0c72fc15deba7a341fb5",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "28bf764b-f44d-4a48-9765-73d7db893a28",
+      "gitHead": "43fbd87c90e225ab49d6ff16a55ec7f8d00c3edf",
+      "sourceFingerprint": "sha256:0bb9cc0ce1331aa7d1b2398e9b1947c9b61f560d756b98508a900de48352730e"
+    },
+    "/openwiki/concepts/join-engine.md": {
+      "pageVersion": "sha256:7aefd848f428d3661e16305af624d140ff51096b75eabb85eba45640edd56e86",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "28bf764b-f44d-4a48-9765-73d7db893a28",
+      "gitHead": "43fbd87c90e225ab49d6ff16a55ec7f8d00c3edf",
+      "sourceFingerprint": "sha256:0bb9cc0ce1331aa7d1b2398e9b1947c9b61f560d756b98508a900de48352730e"
+    },
+    "/openwiki/operations/build-deploy.md": {
+      "pageVersion": "sha256:78b2522064d8ea23bfb3487e64d6127a375e39d954eb78a855436ae5c58e2c9d",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "28bf764b-f44d-4a48-9765-73d7db893a28",
+      "gitHead": "43fbd87c90e225ab49d6ff16a55ec7f8d00c3edf",
+      "sourceFingerprint": "sha256:0bb9cc0ce1331aa7d1b2398e9b1947c9b61f560d756b98508a900de48352730e"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:80c96f7b98f15f28dceaf0ae6ce5b7a0bc413ffaed2fe0ee2741a39e368ce0f5",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "28bf764b-f44d-4a48-9765-73d7db893a28",
+      "gitHead": "43fbd87c90e225ab49d6ff16a55ec7f8d00c3edf",
+      "sourceFingerprint": "sha256:0bb9cc0ce1331aa7d1b2398e9b1947c9b61f560d756b98508a900de48352730e"
+    },
+    "/openwiki/testing/validation-and-benchmarks.md": {
+      "pageVersion": "sha256:f221c809677845361217d8301a57df1db7d79e180fa7a7a5b793e4c4d8c51ceb",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "28bf764b-f44d-4a48-9765-73d7db893a28",
+      "gitHead": "43fbd87c90e225ab49d6ff16a55ec7f8d00c3edf",
+      "sourceFingerprint": "sha256:0bb9cc0ce1331aa7d1b2398e9b1947c9b61f560d756b98508a900de48352730e"
+    },
+    "/openwiki/workflows/layer-loading.md": {
+      "pageVersion": "sha256:49ede2cdbdd19af9bc736ff7393b882f3127dcf591e165554e4d5972d2f2de71",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "28bf764b-f44d-4a48-9765-73d7db893a28",
+      "gitHead": "43fbd87c90e225ab49d6ff16a55ec7f8d00c3edf",
+      "sourceFingerprint": "sha256:0bb9cc0ce1331aa7d1b2398e9b1947c9b61f560d756b98508a900de48352730e"
+    },
+    "/openwiki/workflows/sql-query-execution.md": {
+      "pageVersion": "sha256:7b0bf36d608869c3181468bcda3675d31b21e00d747ba342e42028ad03e571fa",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "28bf764b-f44d-4a48-9765-73d7db893a28",
+      "gitHead": "43fbd87c90e225ab49d6ff16a55ec7f8d00c3edf",
+      "sourceFingerprint": "sha256:0bb9cc0ce1331aa7d1b2398e9b1947c9b61f560d756b98508a900de48352730e"
+    }
+  }
+}

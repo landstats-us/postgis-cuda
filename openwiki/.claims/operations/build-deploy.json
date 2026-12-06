@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:78b2522064d8ea23bfb3487e64d6127a375e39d954eb78a855436ae5c58e2c9d",
+  "claims": [
+    {
+      "id": "claim_579c67a5b91e46cc93a2f04c54a4ed5d",
+      "statement": "The repository builds three main artifacts via separate paths: scripts/build_daemon.sh compiles daemon/gpujoind.cu with nvcc to build/gpujoind linking libpq (-lpq) and OpenMP (-lgomp); scripts/build_engine.sh compiles engine/harness.cu to build/harness; ext/Makefile builds the gpu_spatial extension as a plain PGXS C module; tools/gsp_cat can be built with a single cc -O2 line.",
+      "evidence": [
+        {
+          "resource": "repo://Makefile",
+          "version": "repo-file-v1:sha256:54b5743c88e93b7a3eb5b9dea3aebed038c58b99de98b33a969fa43b727c13d1"
+        },
+        {
+          "resource": "repo://docs/technical-details.md#L100-L110",
+          "version": "repo-lines-v1:sha256:9003a5454508a48ad2ce49cdc02a8982591f16b5af5e8ea926293ce88e5cd3cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZDhlNTg1ZTc2OGY3NDY1Yzg2MjM5ODU5ZTA3MmNmZmYxYzcyYWQ2OTNjYzcxYmQyYzAzNDE0NDc5OWVmYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0MWNiZGIzNWY2NTM2ZDcwNjY4NWRiODk3ZGY1ZDQxOTYxY2ViZGMzZDZmMTlkNTEzMzMwNjVlODZmNzhhNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0MDY2NTM1ZTJmNjk1NzNjNThmODA2MDYzOGQ2ZjM1YjgyZmZkOWE2ZTFlZDQ1YjAzNWVlNmVjYWFmNmU4NDMifQ"
+        },
+        {
+          "resource": "repo://ext/Makefile",
+          "version": "repo-file-v1:sha256:9240d4c2b46f945f0b0dbb9757e6011b870171ae1cb65c89e531a034a5db2bad"
+        },
+        {
+          "resource": "repo://scripts/build_daemon.sh",
+          "version": "repo-file-v1:sha256:1c510a7da2d25eeb24c30e3054875e3b4d9849702d0aa87792a4d8b71ec551d4"
+        },
+        {
+          "resource": "repo://scripts/build_engine.sh",
+          "version": "repo-file-v1:sha256:94173e2e3487a6f6706c3c60a618b26ab5ec357bade7676997ac0e0d75cb2814"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ae65e8d6466457b8fcd19ff4ebf35bb",
+      "statement": "scripts/build_env.sh resolves overridable NVCC (default toolchain/cuda/bin/nvcc, else nvcc on PATH, else /usr/local/cuda/bin/nvcc), CCBIN (g++-13 when installed), and ARCH (default sm_90a; the code needs compute capability 8.0+ for warp reductions), and sets fixed nvcc flags -std=c++17 -O3 -lineinfo -arch=$ARCH --expt-relaxed-constexpr -Xcompiler -fopenmp.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L70-L75",
+          "version": "repo-lines-v1:sha256:6b17af0f229023ad4d489acd648a90e6a10a99cdfe7dae40cfc9a2e9003b1c49:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2U1NGU2NmQwMGEzYzI4YzgyMGJjZWFkNzM5YjFjMWE0MjY4NzA5ZGQwNGI4M2EwMWUyNGM3MDJjNmY3ZTNlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYxZTM2NjdlNDM3NzBjOTcxY2I5OWEyNDhlOTdkYTgzMTc1YjkzYTI2YTgzNzdlYWVjNWY2YTZlNjQxMDIxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWVmYTIwYjA0ODBmZDE3ZTk3Y2I4YWEyY2Q5M2I0ZjlhYTlhNzZiMGZmNzBjMWIzYjcwOTNkZjU5MzRhZWRkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzFkOTQwN2U2ZDYzOTcxMTQ1NDI0MzA5NzYyODZlM2E4ZTI4NWFmYWE2MjVlYjcxZDRkMmVjMTFiNDhlMWZlMSJ9"
+        },
+        {
+          "resource": "repo://scripts/build_env.sh",
+          "version": "repo-file-v1:sha256:0a7ed011377213a0686839b8a1f619b14d018b0c65d017d2f8b4a55bf42459fc"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0456db8f8514b059661169d7d9a59f4",
+      "statement": "scripts/setup_cuda.sh works around nvcc failing on glibc >= 2.41 with CUDA <= 12.9 (glibc declares cospi/sinpi/rsqrt noexcept and CUDA's math_functions.h does not): it copies the toolkit's bin/nvvm/headers into a private toolchain/cuda tree and sed-patches noexcept(true) onto the six declarations; the build scripts use toolchain/cuda/bin/nvcc automatically once it exists.",
+      "evidence": [
+        {
+          "resource": "repo://docs/technical-details.md#L258-L262",
+          "version": "repo-lines-v1:sha256:76ca17268fe439554e5c99398555230d4e1d65be9d40474faf9b3a45cc17501d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYxY2Y3ZDAxYWQ3MGMyOWMyNDg4OGEyMjMxNzc3MTRkMDhlZTVmNTcwNGJlZDAyNGNlOTcyNzBmNDc0ZTNiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk5OWRiZTg3ODkwODUyYWNmYjBkMGIwYzM1MWQ0Mzk3N2MwY2M3ODhkNGRmNTIyMDM4NzI4YjdhNGQ5ODJjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDEzZjUwM2I1NjZjZGI5ZGM0M2Y4YWU0YWQzMDgxMjRkMTE2NDU4MDFhYWRhNDI3N2M3YjkyZGE3YmJlNzMwNCJ9"
+        },
+        {
+          "resource": "repo://scripts/build_env.sh#L5-L9",
+          "version": "repo-lines-v1:sha256:459c41232eee56b6c3a87a97d0fe3b5ead8b842ac02f1a5eb0b66fc521c4724e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMzNWE3MWM4MGQxN2UyMzJmZGQ1Y2RlYjAxODQ2NTk2YmU4OTZmMGFmMDQ5NzVlYzc5YzNhYTNmMzA4MjU1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDRlZDEwMDExNmEyYTRiMzRmYmVjOWEwYjRlMGVlYTM0ZWY2ZTg3YzMxMjc1OTg2MTQwMTZmMmU1MTNkNDdjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTA3OGJjYjQ5YmI2ZWVjZTExOThmMjVkZmM1NWZiYmU0MmRkMmQxM2YwMWU0MmI0NDg0YmIwZjczNmZhZTE4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODM0MzliNjdmYjE4YTlkMDliYzUxNzEwMjIxNzNmZjYzMDMxOTE1NTVmZjc1ODAyMGQ2OTVmY2E3ODVjZjJjYSJ9"
+        },
+        {
+          "resource": "repo://scripts/setup_cuda.sh",
+          "version": "repo-file-v1:sha256:094831501e58c3c411d3d99d9bcdd428f9c3c34ed7579b5c59d757cb70d9dc0f"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2b309c3f25649cc861dd056af5ec180",
+      "statement": "scripts/build_daemon.sh locates libpq through PG_CONFIG (pg_config on PATH, falling back to /usr/include/postgresql and /usr/lib/x86_64-linux-gnu, overridable via PQ_INC/PQ_LIB) and compiles daemon/gpujoind.cu to ${OUT:-build/gpujoind} with -lpq -lgomp.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/build_daemon.sh",
+          "version": "repo-file-v1:sha256:1c510a7da2d25eeb24c30e3054875e3b4d9849702d0aa87792a4d8b71ec551d4"
+        }
+      ]
+    },
+    {
+      "id": "claim_9fef6dce81ad41a786ebba22390f3da2",
+      "statement": "ext/Makefile is a PGXS module that adds -I$(srcdir)/../daemon to PG_CPPFLAGS so the extension compiles against the shared daemon/protocol.h wire format, and uses PG_CONFIG (default pg_config) to locate PGXS; the extension itself is plain C with no CUDA or PostGIS linkage.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/protocol.h#L1-L2",
+          "version": "repo-lines-v1:sha256:028de628bdbdf06b142a5ec1721f14d24c74f7f758cbd5668389720ec093c229:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODUxYmUwYjgxYTQ3NmUzNWI0M2RmNWNmMTUwMmU5MDljNzg0YzExM2UxOGVmZTU3MGU3OWU0NGFmYTdlNmQ0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjIzY2I0YzEzZDY3NzU5ZDU0Zjc2NzFkNDQwMzQ5NzJkMDkwM2EzOWQwOGFmYWU3M2JiOTgxZWI5YWIwZGNmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjc2YjA2NDExYTgyYmRiYmM5OWU4NDFjM2ZmODkzOGJlNDRiZWZhYzU5ODcxMTcwM2FmYTYyOGZmODM2ZDgzNyJ9"
+        },
+        {
+          "resource": "repo://docs/technical-details.md#L24-L28",
+          "version": "repo-lines-v1:sha256:d2ce3c29c443ef0bc00bab018a8f2e7ade97c301d90d9626043cdfe45553417e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2IwYmMwZTBhNzk2ZTg0YTIyZGM3MDlkZTI3NGE4YzJiMmM2MjllMDZmOGRmNDA4NTFjMTgzMDU5NDg3Mzc2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk4NDllMzE5NWIwYjJkZDg0MzQxMGNhYWRhMGU4ZDZjM2JhYzZlZWE1Nzk3OGM4NjQ2MDc3NmYyOWUzMmQxOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2JiNzcxM2U1ZmYzZDMwYzYxMzQwNzEzYjkwYTFiY2QwN2MwYmQ1ZWQ4NTNmMTIwZjMyNjliYzM0ZjQyYmY1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2RmZGRkOTI3MTJiMTQ3OWE0OTZiN2Q5MGM3MTg3YTIyNTBiMTQzZmI0YjliNTY5OTA3NDgyZTExYjYxYTlkOSJ9"
+        },
+        {
+          "resource": "repo://ext/Makefile",
+          "version": "repo-file-v1:sha256:9240d4c2b46f945f0b0dbb9757e6011b870171ae1cb65c89e531a034a5db2bad"
+        }
+      ]
+    },
+    {
+      "id": "claim_dbb03f004b7b44a0a2ef02d0f1662de1",
+      "statement": "The top-level Makefile only forwards all/install/installcheck/uninstall/clean to ext/ (what `make install` of the extension runs); the daemon is built separately by scripts/build_daemon.sh.",
+      "evidence": [
+        {
+          "resource": "repo://Makefile",
+          "version": "repo-file-v1:sha256:54b5743c88e93b7a3eb5b9dea3aebed038c58b99de98b33a969fa43b727c13d1"
+        }
+      ]
+    },
+    {
+      "id": "claim_d922a4512ed84f0c85debdce61b5bd23",
+      "statement": "gpujoind requires --conninfo (it exits without it), accepts --socket (default /tmp/gpujoind.sock, created mode 0666), --tcp HOST:PORT, --threads N (default 16, parallel COPY connections per load), and --token-file (first line is the token; an empty token file is a startup error); the GPU is selected with CUDA_VISIBLE_DEVICES.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/gpujoind.cu#L32-L34",
+          "version": "repo-lines-v1:sha256:d5d3f7be1bbc28aba20bb858a397a5f2c5c2a40d218d2fcfc81cc54e9ac99a03:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzI5MTdiNjdkZjBhZGJiMjBiYWY5MzNiOTFiOTI3YWM5ZmUxODI3MzIxMjRhMzFhZTFmNDEyOWNlNWJhN2E0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIyZWZkOTgxYmMyNWFmMTA5Y2M5OTNkZDVjYzhmOTFiOTEzMWMyNWExY2ZhYTNhNzY0MWEyZTAzOWUzMzkwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzRmYjI2OTM1M2FjNGEyZWQ2ODZlMjNjYTU4NzBjMTlkYzZlMTcxZjc3ZDM0N2IxZmJmM2FjNjJlYTY0M2IxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDk2ZGFhY2M2YzgwZDNlNGExMGQxMjVmYjIzNjBlMjFlZmUwYTI3MjA3ZTFjZjkwNzNmMDBmMjJlYTM5NmIxMyJ9"
+        },
+        {
+          "resource": "repo://daemon/gpujoind.cu#L588-L610",
+          "version": "repo-lines-v1:sha256:92224e01cf7080e833355caad21af5c5655ce7fbab9e027ce2b64db1032de84b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmOTlhMWFlNjRmYmVlMmI1NWFkNWJmNTM4Yjc1NjdmYjllZWYzOTkzOGUzNTE5MzNmYzQ0ZTM1OTMzNDQ0NDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkMjQ1YjhlYzExY2FkMTZkNWE1ZjhkYTExODUzZWQ4ODE4NGZmNGQzYTk5NmY0MWVjNzYxNjY3MmZlZTM3M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3OGJlMmY1ODU2ZjhhMWQ5N2ZkYjM0MDdjNWY3MWM2ZjQwZDczMGQ2OGMyNWI2YjIzZmVlOTRiNDIyNTJjNzUifQ"
+        },
+        {
+          "resource": "repo://docs/technical-details.md#L295-L305",
+          "version": "repo-lines-v1:sha256:27abd87d1b0466c9326d51526c5f727578a26c66b0e200e5c006e9dba83036b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZGEwOTMwMDI5NzdjYjM4MzM1Y2M3NTM2ZDM4ZDVmNGExODU2ZjJlMjkxOTFlZTg0NWY4MTBiNDQ2ZjQ2NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjNWY5NDMzNTU2MjdjNWVhMGM1ZGMzOGVmMmE2NTUxMjhmZWU1NThlNjRhYjRhYzY0MTdiODI3ODAxZmE0MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4ZDE3YjUwYWM0NGQxZmU1YjZlOGI2NzIyNTllNWE5Yjc5MzA3OTg0YzQ5YzMwYjc2ZDQ3OWM1Mjc0MzI1MTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9b5f0c484f8437db4a636eb84495738",
+      "statement": "The daemon refuses to start when --tcp is given without --token-file, because the daemon runs SQL with its own credentials; the extension sends gpu_spatial.token (empty when unset) as the first argument of every request, and the daemon compares it in constant time and closes the connection on mismatch.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/gpujoind.cu#L526-L531",
+          "version": "repo-lines-v1:sha256:efe334151a70a5a4d30ec02e8793ff9fc1662519e10c52b0cefa8f879a03c978:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQxMDgxMzEyZTAwOGU1YzAwYWI3ZGFjOGZiOWVkN2RmMzBhNjgxOTZhOTQwYWVkNDhhNzlmNGRkZTgzZWFkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjAwN2M4OTJiMTJlMjQ1NTRmYTVhOTRjYjEzMGEyNDcyOGE1YTY4MzFhYTVjYzliM2E1YTNhMzZiY2U2MzcyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTBkYWUxNWU2Y2E3ZDM2MmE1NmQ1YzdlMDhkZTMwYTYxYWE0ZWNmMzAyYzRjMWNjYzQ5NzQzNzYwNzljYjRlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJhMzhkZTI2MDU1YWNiMDUyYTY3YTQyZjhjNmZkOTM5YTNjZTM1ZWExNGY4MjBiMDFjYzA0MzZiY2M1ZmYwMyJ9"
+        },
+        {
+          "resource": "repo://daemon/gpujoind.cu#L604-L604",
+          "version": "repo-lines-v1:sha256:e629557bb8aacb512a0d158732bb47bafb9a85a968a469062120c9369fcc3d5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTYyOTU1N2JiOGFhY2I1MTJhMGQxNTg3MzJiYjQ3YmFmYjlhODVhOTY4YTQ2OTA2MjEyMGM5MzY5ZmNjM2Q1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTYyOTU1N2JiOGFhY2I1MTJhMGQxNTg3MzJiYjQ3YmFmYjlhODVhOTY4YTQ2OTA2MjEyMGM5MzY5ZmNjM2Q1ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjRmMmYzMjE0OGUwYTIxYjUxZTg3MjUwMDZmMWFiYWY5NzVkNjI5OTc5YjI3MTdmMGZhMDIzYjAwOGFmYmRhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzljYzI4Y2MyN2FhZGRjZDVkMGQ2NDMwMjNjOWRiODQ2YWQ4ZTBiYzRjOTljNWFjYjc1OWE0ODdhZjRmZTFiOCJ9"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L217-L237",
+          "version": "repo-lines-v1:sha256:6fd15aa73fc125ef4ed7ed0898d6e901ad064ee7cc069da3e14d29804347e9d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNGI0MWQ4YTVhZDA0ZmE3Y2QxN2VmMzUxNjU1MWY0ZGNiYjViYmVhMWFmNjcwZmU0NTliYjI3OWZhYjkxNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiZTNhMzcyMmMzY2YwMTE0NzA0NGQ4NmFkZTk4MWY3NmE4YmY2Zjk5ZmEwNWZhN2IxMmRmYTA5YmUzY2IxY2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3MWZmY2E5NzhlYjdlZmFjNTNiMWYxZTRlYWRhZWI4MTQ2ZDcxYjQxNWFmN2VjNWNhZjE5NDNlY2E1NGE0ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjMWQ0MDk3MzE1Mjk2N2Y3YTQxN2MwY2UyODM1MmEyMGJiZDkyNjk5MjE2NmQwZDFhMGY2ZWZhODI5ZGI4MTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c91de23b75254d36ba98e8d049e4d929",
+      "statement": "The daemon connects to the source database with a dedicated read-only role (granted pg_read_all_data): layer loads are read-only parallel binary COPY (COPY (SELECT id::text, geom ...) TO STDOUT FORMAT binary) and TID range scans, and the daemon's conninfo must point at the same database the extension is installed in.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/loader.h#L1-L2",
+          "version": "repo-lines-v1:sha256:f7b055efe90f621a9b0ede39dc5754582eb687b1e012bebea6295650c86f9946:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjNhZGYxMDZkOTViODkzNGY2OTA5NDNmMjkyMTMwOGI5MGJlNWI3NjZjNGM4YmEyNTBjNzkyZGU1NjQwMDIwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y1NzBkZDM0NjhhYzhkMWFkNDI5Mjk0YmFkODU2OTI5NzBhNzU5NjM1OWVhMjQ4OGRhZjEwMmJlMzg5M2NkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODY1MTJhYmM1NThiMTBkOTY5ODBkOTk4OGU1NTQ2NGYyMmE4YTRkNDgyNDBmODViNjEyMDkxOTNjMTQ1ZjkyMSJ9"
+        },
+        {
+          "resource": "repo://daemon/loader.h#L181-L182",
+          "version": "repo-lines-v1:sha256:f34501df806f456dd3686ea6b9a7ef423a4c1cfb1d9a6d62ee668e9d6d57298e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY5YTgxMDI4NzVlNTY4NzFjYjY5OWI1OGQ4YjNiYzUyN2UwOGU2MjI1ZjIyYjJiMmMxNjBjNjgyYjY5N2Q0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJkNzQ1NGIwZTg2N2Q3MGM4YmRjZGQwY2JkN2NkMzIwZmI3MTBlMWJjZWM3NDA2Njc1YTgzNDM4ZmRlNWMzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjJlMGM1ODdjNTMzY2E1NDc1ZjViNjkxMmI1YTQyZGZkNDliODFhMWNhMjhiZDdhZGRmN2RkOWUyYjVkYWE1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWNhYTA2MzI1YjU3ZTJjMTE1ZWY5N2I4YmJhY2MzNzAwZmJmOGI4ZjE2YmE3NTNjNjE3YTE1ZDhlNjRlMTc3OCJ9"
+        },
+        {
+          "resource": "repo://docs/technical-details.md#L270-L285",
+          "version": "repo-lines-v1:sha256:da8521fc8fab7f43f19476e4cf165106399ba2d4a841f70b560f96317b1bc14c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2YzAwOTYxOGI0MzYyY2ExYTU3ZDFkNmQxMGJjM2U3M2QxNjQ0NWRhZGNlMDI3YWQxMDA3ZmJhMmNmNzllMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkMjM0NmEyYjY1MGI2NTQ2MTE1Njg5MmVlZDRiNzgxNjEwZjk4YjQ0NjA1ZTlmYTNiYjQ2NzcyZmE4ZTBmMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwYmQ1OGM3MjBiZmJhMzA1YzBmMTdlMWNlZDY1MTQ4MzM1ZTAxZGIxNjIzM2FhNDdkZWJjMWM2NGMwNjY1NmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_caa59556ccc14268b01ea0d2fc4230fe",
+      "statement": "The extension defines two superuser-only GUCs in _PG_init: gpu_spatial.daemon (PGC_SUSET, default 'unix:/var/run/gpu_spatial/gpujoind.sock', must start with unix: or tcp:) and gpu_spatial.token (PGC_SUSET with GUC_SUPERUSER_ONLY | GUC_NO_SHOW_ALL); both are applied with pg_reload_conf and gpu_status() serves as the health check.",
+      "evidence": [
+        {
+          "resource": "repo://docs/technical-details.md#L340-L355",
+          "version": "repo-lines-v1:sha256:8bb99ac0cff61be56226426203d3e346c9a511925427ed28f9919b648b694397:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3YjZjMjU0NDg2NDQ0YmExMTcyODJjNDY1YzI0MDkxODBjMTU5MDM0NGQyZmYyY2YwYmEzN2JiZWQ1YjhlZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjMWQ1MmNlNGE0OWYyZWJkYmZiY2MyOTU4NjRkYTVkZDNhNzQzMGY0NWZhMThhMGI1NTFiZWMyODE1ZDgwOGYifQ"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L115-L119",
+          "version": "repo-lines-v1:sha256:7cc59471f30ddfa43c47048ed8414e73bb7154fae6f56b83da4d061889e98b35:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEzZjY1Yjk3MzJmZWIwM2E0NGRhOTFmNjU3Zjg3ODA0NzFmMDhjM2VhM2IxMzJmZGVkMGU5NDUxMjg3ODczOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U5NmE0MDkzYzZhZjk1ZjI0YWM2MzRlOWFjYWM1NDA0NWQ5OGM0MmU4NGIzNmFkZTVmYmFjMDUzZjA5MmQ3ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWNkYmE3ZDE3ZDVlZTQ2MGJiMzRiMWQ2MjdmOTg1ODg0OTRhMDk1NmRkYzlkZWExNzNkOTRhZjY2MDE3NmMyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmMxZDQwOTczMTUyOTY3ZjdhNDE3YzBjZTI4MzUyYTIwYmJkOTI2OTkyMTY2ZDBkMWEwZjZlZmE4MjlkYjgxMSJ9"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.c#L38-L50",
+          "version": "repo-lines-v1:sha256:8bfc5821ad81bfa48c7dcbf6a6f406fd33f7ca61801a852636d43dc3cbb87e12:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlODIxYTA3YjhiYjJhNjhmZDRhYmZkM2JmZjg5YWM1Mjk3MmExYjUzNTBhNWMwMTU1MTAyNDg5NTljNjZmNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmYWFjNzQ2Mjg3NGU2ZjgxM2VjNzhiNzhlYjJmMDk5YzJlMTU5MDg0MTNkMjdhOThkOWM4YmIwOTAwNmQwZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlNGVlMmRmNzM1MWNhOWQwOTRkMWU1NDIyYjc3ZmQ3NzlhZjllZmEwYmYxZDUzZjRhZGM0YTIzZDNjMTRkM2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cdbe5154e23e42d39d263b887c44ced6",
+      "statement": "The extension is installed as a plain PGXS module that needs no shared_preload_libraries entry and no server restart (the library loads on first use); its control file marks it superuser = true, and it must be built against the exact server it runs in (e.g. inside the Postgres Docker image).",
+      "evidence": [
+        {
+          "resource": "repo://docs/technical-details.md#L245-L260",
+          "version": "repo-lines-v1:sha256:c4792f3ec19aade3b70f8234ed7601e3720faf0451e2bc2a23bbff214db2cc92:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3ZWYyOGU2ZTQ1MWY1ZDg5YTNjZTU0MzQzZjk0MzcxNTdjYjZkNjMwNmMwNzdhNWNhODI3ZWZhZGNhYzliNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwODEzOTc4OWUzZDlhZTYxZTNiNjFiNTkxYmU2Y2RiYTdlZWQxODdjYzViZDIyYzAyODBmN2E2NTA0YzZiZDcifQ"
+        },
+        {
+          "resource": "repo://docs/technical-details.md#L305-L330",
+          "version": "repo-lines-v1:sha256:300735083ee7842470cf40e8c857af07ce8e250b22dff947bbaa511be2199e98:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZGEwOTMwMDI5NzdjYjM4MzM1Y2M3NTM2ZDM4ZDVmNGExODU2ZjJlMjkxOTFlZTg0NWY4MTBiNDQ2ZjQ2NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4Yzc3NmU5YzZkNzM2NTQyNmVmMGI3MDQ2MjQxMTc0MTk3MWIzZWNlNzViOTk3YTlmN2I5YmE3YmI4YmZmYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhOGRkYzE4MTlmMTI2MDhjNTU0NzhlOGJjODE5Y2YxM2RlMGQ2NDJhZTVkMDIxYTAwOGNmZGQwNzdmZDU1YzYifQ"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial.control",
+          "version": "repo-file-v1:sha256:2ece47e1016eedd5f5838e9c9ad53bf684d34538065ba977be774df6bb5125a8"
+        }
+      ]
+    },
+    {
+      "id": "claim_405872cc6fed438396996f42453d7ffb",
+      "statement": "gpu_load, gpu_load_query, and gpu_unload are REVOKEd from PUBLIC in the extension SQL (superuser-only), while the query functions (gpu_join, gpu_intersects, gpu_relate, gpu_dwithin, gpu_cluster_intersecting, gpu_intersects_buffered) are open to all roles.",
+      "evidence": [
+        {
+          "resource": "repo://docs/technical-details.md#L355-L360",
+          "version": "repo-lines-v1:sha256:3343d2680e21e708e7e372ea451f1ef65b369138446b54c36b866676e051b920:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmY5NDU4ZWM0M2UwYWE5NzMyNjc1MzQ4YzA0YTllZWY5YTAyZDdjMThmZmM0MzU4MmZlNjU2YTM0ZTBmNjdlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzJhZjQxODRkNTU1MTlhNjM3ZmQxZDdjYzI5ZDk0ZWEyNjc0MTM1MGQ1MDY2NDBkMDQ0MDM1OTFhNWMwYWJmNCJ9"
+        },
+        {
+          "resource": "repo://ext/gpu_spatial--0.1.sql#L74-L77",
+          "version": "repo-lines-v1:sha256:f7bb06fa18c4ade2a707ffd4cf339e75478f8164209d4844ca936a4f60ece1a9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA3NTRlY2FjMjRmNTk4ZTVkYjcwYTcwMmEzNDQ5Yjg2NmNkOWFhMmI5OGFmMzhiZjI5M2FlNmUwOGRhNDZjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjEyYzhiZDJmY2Q2N2YyMmNlY2Q4MWQ5ZDYwYjczMDUyNDdjNDIxYmNiMDY3NDA1Y2FmODBkOWI0ZDYyNjRmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc09df713bd6494dadc926e741b5b269",
+      "statement": "The daemon serializes all GPU work behind a single mutex (g_gpu, 'one GPU job at a time') and serves one GPU: scaling means running separate daemons on separate GPUs, not parallel requests.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L78-L80",
+          "version": "repo-lines-v1:sha256:ce070d8d7d930ba2f9d7ca1d3894a594157ecbaca24eab23c35ee26ffd79fd0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQyOGI3YTg2MGVlZTVjN2MzMmQ3MjVmYjI1OTczMWNkM2YxNDIyY2VmMTNlZWY2MTJmODgyNDEzY2YyZTI2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM2ZGU5MDgyYjc4Mjg0MDI4ZWY1MGRmNmY1OTRjOTVhOTE2NzY4N2YwNzgyZmI2OGE5ZjI1MDI1YjIwN2JlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2E4YjM5MGY0MGNiOGVlNzY5ODUxZDZjZDUwNDliNTNiZjhlNTM2ZDczNTM4MzIwODI0YjRlMjM4ZWZhNzI4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzU4N2VkMmU0NTZiMDM2YTQ5MDRmYzE4NGY0Yzc0ZTRiNjJmZDJmZDZkYTlkNWM3NTUwMzI0MjNiOTRjNTVjOCJ9"
+        },
+        {
+          "resource": "repo://daemon/gpujoind.cu#L35-L35",
+          "version": "repo-lines-v1:sha256:934f68fa41254eae47c19e6b2a8b28864e62284d626d79d5e5ae389de15c7bec:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM0ZjY4ZmE0MTI1NGVhZTQ3YzE5ZTZiMmE4YjI4ODY0ZTYyMjg0ZDYyNmQ3OWQ1ZTVhZTM4OWRlMTVjN2JlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM0ZjY4ZmE0MTI1NGVhZTQ3YzE5ZTZiMmE4YjI4ODY0ZTYyMjg0ZDYyNmQ3OWQ1ZTVhZTM4OWRlMTVjN2JlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDVkM2Y3YmUxYmJjMjhhYmEyMGJiODU4YTM5N2E1ZjJjNWMyYTQwZDIxOGQyZmNmYzgxY2M1NGU5YWM5OWEwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGMyNTllMDE2MTY5MWFjODM0MDI4YTYzNDZhODQ1ZTk4YzM2MDBlNGFlODU3MDlhZDYzYmNjYjY1NzgxNzcwOCJ9"
+        },
+        {
+          "resource": "repo://docs/technical-details.md#L480-L483",
+          "version": "repo-lines-v1:sha256:3c388ac60d5c6d3f388aae2081f514473aa0f815b801084b6baf851e5bdcff22:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQ5NmQxY2UyMTViN2ZiNmQwYWQzN2RmMmI5N2M1YzY3MTJjNWI4ZWZiNDNmNzJhNDhlN2E0MDlmMDVjNzIxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkxZWNlNmE4YzVmMzY3YzFiYjkwN2YwNTg0YTA2ZGYwZjBkMDkxNzFhNjRmOTQ0YmVkOWM3YjE3ODFkNmRiMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzA3OWQ4M2NlNDM5ZTk3YTM3ZjQwNTY5NzBkYmU5NzEyNTBhOWUwYTkxYTZlYjA0NjJhYTI3MTFlYTIyMzg2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQ4NGExNDgwODQzMTE1MDdmZTAwYmJlM2QwMTkwMmFiYTljODRmMjRiMzIxZDNmZmUwNDhhODgyMWU3NjYwNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba2139857cad4113b17f3f4963644840",
+      "statement": "Operational memory budgets: layer load staging costs about 0.75 KB per polygon row on the host at peak (the full 162M-row parcel load peaked at 119 GB RSS); resident layers cost roughly 16 bytes per vertex + ~100 bytes per polygon + 32 bytes per point; join scratch is bounded by JoinOpts::max_pairs (128M candidate pairs per batch) at up to ~30 GB, so the full US parcel table plus scratch needs a 96 GB+ GPU or lower max_pairs on an 80 GB part.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L70-L75",
+          "version": "repo-lines-v1:sha256:6b17af0f229023ad4d489acd648a90e6a10a99cdfe7dae40cfc9a2e9003b1c49:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2U1NGU2NmQwMGEzYzI4YzgyMGJjZWFkNzM5YjFjMWE0MjY4NzA5ZGQwNGI4M2EwMWUyNGM3MDJjNmY3ZTNlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYxZTM2NjdlNDM3NzBjOTcxY2I5OWEyNDhlOTdkYTgzMTc1YjkzYTI2YTgzNzdlYWVjNWY2YTZlNjQxMDIxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWVmYTIwYjA0ODBmZDE3ZTk3Y2I4YWEyY2Q5M2I0ZjlhYTlhNzZiMGZmNzBjMWIzYjcwOTNkZjU5MzRhZWRkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzFkOTQwN2U2ZDYzOTcxMTQ1NDI0MzA5NzYyODZlM2E4ZTI4NWFmYWE2MjVlYjcxZDRkMmVjMTFiNDhlMWZlMSJ9"
+        },
+        {
+          "resource": "repo://docs/technical-details.md#L225-L235",
+          "version": "repo-lines-v1:sha256:e7b809da8fb5f0e423c468ecb9c40572698518160d9617468da3481e34a08e9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1YzNhNGJhYjc5NTQ5Mjk4MTI0YzA2NWI5NTAzMGFlZDI0ZjNhMDFhMjVkZWUzNGMzYWRjMDU1YzA1ZTgyYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwM2I2Y2QzOWQ4MTM5OTExMGM0OTAwMzk2NGNlODMyNGU5NTVlMjkzOTAyNmY1YWZhYWUyMzYwOTk5ZmNlMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyMTk1OGUxNDI2NWQyYmUwYTg0NDVmZjU0ODZkMTBhNzA2N2ZjZDdkNjU0ZjYxYTAxMzNmODU1OGI1ZDBjNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzZTFkOThiMTIwMDFiNzMzOTU0Yjk0ODhkYTY5M2Y1MzUyZDFiNjhjYTM4YWVlNGY4NDQzY2IwMDRkM2VhNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc21b5b6c8204ffb8a9e296e5d371ad0",
+      "statement": "Layers live only in GPU memory: after a daemon restart they must be re-loaded via gpu_load, and a layer is a snapshot that is not synced with later base-table changes (re-run gpu_load with the same name to refresh, the old copy serving queries until the new one is ready).",
+      "evidence": [
+        {
+          "resource": "repo://docs/technical-details.md#L330-L332",
+          "version": "repo-lines-v1:sha256:56364d8cdfeb0a201ed94f8d26c6d9b643e665d0ee3a2ef277d8537caa65031d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk3NDljMzFiYjdkYzM4MTAyZDFmZmNkYTUyNmU1ZTVlNmY2NmNiOTVkYzNkMTg3MjdhYTg0MzhlZTFhMmI1ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGFlYzY1ZGEzNzIwYTQ5ODFmOGM2NGI3MDgzMTViYjc5YmI4YjljNTFkNWVlNzcxMzUzYmFkY2RhY2UwODVkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjgyZmU2Njk5MzIwNDkyMzE2ZTE0MjM0ZDg3OWM2ZmVjYmY4ZThmZjVlZmY5NDIyYWM4ODhjMWU1MjRmMTEwMSJ9"
+        },
+        {
+          "resource": "repo://docs/technical-details.md#L448-L455",
+          "version": "repo-lines-v1:sha256:3c150c041c23e83eae0118dbd3f9e7c6684fad8417a6c0210f0d2a5f75baee75:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY5MTA2NzMyNGRmZmRlZDFjNWVkZmQ0NjE2MTcyZjA1NjNlMTA2YjE0NzgwMjMyNWM5ZjA0YjJlMThmYTQ5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWJhNWE5MTA5ZmVjMDRhOTI0YTJkZGNlZTAyOGRkZDJmYWE0YmQ5ZGQwNTAxZjA2MDViMWE4MmYyNTRhNzdhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmEzYjc4MjJhMjgzNjQxNGViNmU3ZDY1ZTIwNzhjMjY5NmY3MDM2YWYxYjk3OTljYzc2MzQ5NzljYWY2ODI1MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_170962eeb561496cbea1b80703e19bbc",
+      "statement": "scripts/dev_daemon.sh restarts gpujoind on GPU 3 (GPU= override) against the dev instance (port 5434), reuses run/gpujoind.token when present (exporting PGOPTIONS with gpu_spatial.token), waits for the socket plus a successful gpu_status(), then loads the standard parcels/counties/addresses test layers.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/dev_daemon.sh",
+          "version": "repo-file-v1:sha256:2e71b452cc40c24c63fa70af144d0cba4230bf0a3878e1259a72ceb5c2bf5f9e"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e908f9ec12f4f4486edf1894bf7c6b5",
+      "statement": "The unix socket is created with chmod 0666, so filesystem permissions do not gate access — the shared token is the actual access control for both socket and TCP listeners.",
+      "evidence": [
+        {
+          "resource": "repo://daemon/gpujoind.cu#L526-L531",
+          "version": "repo-lines-v1:sha256:efe334151a70a5a4d30ec02e8793ff9fc1662519e10c52b0cefa8f879a03c978:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQxMDgxMzEyZTAwOGU1YzAwYWI3ZGFjOGZiOWVkN2RmMzBhNjgxOTZhOTQwYWVkNDhhNzlmNGRkZTgzZWFkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjAwN2M4OTJiMTJlMjQ1NTRmYTVhOTRjYjEzMGEyNDcyOGE1YTY4MzFhYTVjYzliM2E1YTNhMzZiY2U2MzcyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTBkYWUxNWU2Y2E3ZDM2MmE1NmQ1YzdlMDhkZTMwYTYxYWE0ZWNmMzAyYzRjMWNjYzQ5NzQzNzYwNzljYjRlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJhMzhkZTI2MDU1YWNiMDUyYTY3YTQyZjhjNmZkOTM5YTNjZTM1ZWExNGY4MjBiMDFjYzA0MzZiY2M1ZmYwMyJ9"
+        },
+        {
+          "resource": "repo://daemon/gpujoind.cu#L569-L577",
+          "version": "repo-lines-v1:sha256:de70941c458d9f9d8a4bdd4620e6914dc4d2c2cb7845e84e88997777580c642c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWEyMjE5MDJhNTQwN2ZkZmEyZjJjOTU1MTMwNmQyZjc2ZDg5ZDI5MDAzMzk0OGJiZDllOTNjZjk1Y2YyNmI1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGE3ZTg1MTQ4MjNmYjM0NDNhZTliZjRiMTJmODcyOTRmYmI2MGRjZGYxZjQ2OWM0YmJkODFlNzE3ZTk4ZDRkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWYxYTY5NDA1NjZjNjAxNzllMjA5YzM2NDMyMGM0YmZiMTMxODAxZjhkZmZjMDg0MTdmM2MxOGRkNGU4OWEzMCJ9"
+        },
+        {
+          "resource": "repo://docs/technical-details.md#L285-L290",
+          "version": "repo-lines-v1:sha256:d04eda7adcc01bf17bc70a7fdd659d97c3aecc376b4d9d103bbb9fec84befe47:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjRjMzM4NmU4MGVhMjQxZmViYzUyMjQyZDE5ODZjNDc5YTE0MzBiN2RjOWRiNDllOGIwM2VkNGE4YmE0MzY0YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWI5ZDBmYjg2MDBiNzliOTIxZjM1ZTAzNzE3MDM2Yzk4NDc3NmQyYzU5YjkxZGE3MGIyNmM5ZTgxZTEyYjZjMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQyOThhODQ2YmNjZTc4MzZkZjI5MzA5ZTI3M2U0Njg5YTc5YjY2YjAzYzQxNTFjNjkyN2M5MWU3MWY1MjI2NCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T13:53:57.766Z"
+  }
+}
